@@ -1,0 +1,8 @@
+SDDP 250 sv 681 s tunet froe 7: ['14.3373'] (70 s)
+SDDP 350 sv 1060 s tunet froe 7: ['14.3377'] (134 s)
+kaskade n=16, referanse: SDDP 350 sv 1060 s
+  nett/kas16_P_s*.npy                    froe 71 -0.0370  froe 73 -0.0364  se 0.0007  alle [-0.0367, -0.0363, -0.025, -0.0357, -0.051]
+  nett/kas16_P_s*.npy +korr              froe 71 +0.0247  froe 73 +0.0253  se 0.0006  alle [0.0242, 0.0252, 0.0294, 0.0221, 0.0225]
+  SDDP 250 sv 681 s                      froe 71 -0.0024  froe 73 -0.0021  se 0.0005  alle [-0.0024, -0.0526]
+  SDDP 350 sv 1060 s                     froe 71 +0.0000  froe 73 +0.0000  se 0.0004  alle [0.0, -0.044]
+204 s

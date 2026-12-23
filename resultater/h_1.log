@@ -1,0 +1,12 @@
+  60s it 41 sats 5.01e-06 val pool 7.5e-06/1.1e-06 (vegg-del 2.2e-05/2.7e-06) boks 5.6e-05/7.4e-06 lam 4e-04 ka 1.00 V 15.65
+ 121s it 82 sats 2.82e-06 val pool 5.2e-06/5.9e-07 (vegg-del 1.4e-05/1.4e-06) boks 3.0e-05/4.7e-06 lam 4e-04 ka 0.75 V 15.67
+ 180s it 126 sats 2.21e-06 val pool 3.8e-06/4.7e-07 (vegg-del 8.8e-06/1.2e-06) boks 2.6e-05/4.0e-06 lam 4e-04 ka 0.38 V 15.69
+ 240s it 169 sats 1.78e-06 val pool 3.0e-06/2.6e-07 (vegg-del 5.8e-06/8.8e-07) boks 2.5e-05/3.3e-06 lam 2e-04 ka 0.05 V 15.69
+ 301s it 212 sats 1.61e-06 val pool 2.9e-06/2.9e-07 (vegg-del 1.2e-05/8.8e-07) boks 3.3e-05/3.4e-06 lam 1e-04 ka 0.05 V 15.69
+ 360s it 256 sats 1.55e-06 val pool 2.9e-06/3.5e-07 (vegg-del 9.5e-06/8.1e-07) boks 2.6e-05/3.1e-06 lam 1e-04 ka 0.05 V 15.69
+ 421s it 300 sats 1.44e-06 val pool 3.1e-06/2.8e-07 (vegg-del 9.6e-06/6.0e-07) boks 2.1e-05/2.9e-06 lam 1e-04 ka 0.05 V 15.69
+ 481s it 343 sats 1.37e-06 val pool 2.1e-06/3.0e-07 (vegg-del 6.1e-06/7.1e-07) boks 1.8e-05/2.4e-06 lam 3e-04 ka 0.05 V 15.69
+ 541s it 390 sats 1.16e-06 val pool 2.4e-06/3.3e-07 (vegg-del 3.3e-06/6.3e-07) boks 2.1e-05/2.3e-06 lam 3e-04 ka 0.05 V 15.69
+ 601s it 434 sats 3.09e-06 val pool 3.7e-06/5.0e-07 (vegg-del 7.9e-06/1.5e-06) boks 2.2e-05/3.0e-06 lam 5e-05 ka 0.05 V 15.69
+{'J': 0.398, 'gram': 0.37, 'sol': 0.596, 'ls': 0.381} P 2493 N 6144 it 434
+8_w28_s1M siste val mse 8.89e-06 vs korr. SDDP (froe 7): a=.25 +0.123 a=.5 +0.205 a=.75 +0.247 a=1 +0.255 se 0.007 flom 0.11%/0.12%

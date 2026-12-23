@@ -1,0 +1,6 @@
+SDDP 800 sv 611 s tunet froe 7: ['14.2822'] (24 s)
+kaskade n=4, referanse: SDDP 800 sv 611 s
+  nett/fp8/kas4_d1_t90_s1*.npy           froe 71 -0.0335  froe 73 -0.0339  se 0.0004  alle [-0.0038, -0.0633]
+  nett/fp8/kas4_d1_t90_s1*.npy +korr     froe 71 +0.0138  froe 73 +0.0139  se 0.0004  alle [0.0137, 0.0139]
+  SDDP 800 sv 611 s                      froe 71 +0.0000  froe 73 +0.0000  se 0.0002  alle [0.0, -0.0184]
+36 s

@@ -1,0 +1,21 @@
+n=4 froe 31, 1024 baner 40 aar (122s); referanse model_head_n4_K5_E8_long_it3000.json
+  model_head_n4_K5_E8_long_it3000.json       5393.8s  grense/V0 15.734  raa +0.000 (0.000) %   korrigert +0.000 (0.000) %
+  model_head_n4_K5_E8_long_it1000.json       1049.7s  grense/V0 15.773  raa -0.229 (0.003) %   korrigert -0.061 (0.002) %
+  rask_n4_M16_s0_40.json                       17.3s  grense/V0 15.772  raa -0.073 (0.006) %   korrigert -0.124 (0.005) %
+  rask_n4_M16_s1_20.json                        9.8s  grense/V0 15.764  raa -0.157 (0.007) %   korrigert -0.166 (0.006) %
+  rask_n4_M16_s1_40.json                       32.3s  grense/V0 15.756  raa -0.023 (0.005) %   korrigert -0.085 (0.005) %
+  rask_n4_M16_s2_20.json                        6.1s  grense/V0 15.786  raa -0.179 (0.008) %   korrigert -0.246 (0.008) %
+  rask_n4_M16_s2_40.json                       20.0s  grense/V0 15.768  raa -0.050 (0.005) %   korrigert -0.086 (0.004) %
+  rask_n4_M48_s0_25.json                       57.3s  grense/V0 15.681  raa +0.090 (0.005) %   korrigert -0.043 (0.004) %
+n=8 froe 31, 1024 baner 40 aar (98s); referanse model_head_n8_K5_E8_long_it3000.json
+  model_head_n8_K5_E8_long_it3000.json       7148.9s  grense/V0 15.756  raa +0.000 (0.000) %   korrigert +0.000 (0.000) %
+  model_head_n8_K5_E8_long_it1000.json       1256.7s  grense/V0 15.798  raa -0.256 (0.003) %   korrigert -0.051 (0.002) %
+  rask_n8_M16_s0_20.json                       17.0s  grense/V0 15.850  raa -0.075 (0.006) %   korrigert -0.306 (0.008) %
+  rask_n8_M16_s0_40.json                       43.2s  grense/V0 15.808  raa -0.100 (0.006) %   korrigert -0.209 (0.006) %
+  rask_n8_M48_s0_15.json                       47.0s  grense/V0 15.735  raa +0.155 (0.008) %   korrigert -0.166 (0.006) %
+  rask_n8_M48_s0_25.json                       98.7s  grense/V0 15.732  raa +0.253 (0.008) %   korrigert -0.165 (0.007) %
+SDDP 25 it, 46s: raa -0.009 % mot beste korreksjon (nr 1), enkel regel -7.990 (0.024) %
+  kask_4_s0b.npy               mot beste SDDP +0.139 (0.005) %, mot raa SDDP +0.148
+  kask_4_s1b.npy               mot beste SDDP +0.154 (0.005) %, mot raa SDDP +0.163
+  kask_4_s0.npy                mot beste SDDP -0.168 (0.007) %, mot raa SDDP -0.159
+flom: PINN [0.0009 0.001  0.0014] SDDP 0.0025566963013261557 (245s)

@@ -1,0 +1,107 @@
+python -u gpucpu.py 32 kas
+python -u gpucpu.py 4,8,16,32 par
+python -u nkorr.py kas 8 nett/kas8_A_s0.npy
+cp natt/korr_kas8_A_s0.json natt/korr_kas8.json
+python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125" "A;B" natt/korr_kas8.json
+python -u ntren.py par 4 A 0,1,2,3,4 "sek=5,N0=4096,N1=6144,lslutt=1e-5"
+python -u ntren.py par 4 B 0,1,2,3,4 "sek=15,N0=4096,N1=12288,lslutt=1e-5"
+python -u ntren.py par 8 A 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5"
+python -u ntren.py par 8 B 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5"
+python -u simsjekk.py kas 16 nett/kas16_A_s0.npy nett/kas16_A_s1.npy nett/kas16_A_s3.npy
+python -u simsjekk.py kas 8 nett/kas8_B_s0.npy
+python -u ndiag.py kas 16 0,2 "sek=40,N0=8192,N1=8192,adv=2,lslutt=1e-5" "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,KA=.6" "sek=40,N0=8192,N1=8192,adv=2,plan='howard',KA=.6,hv=8" "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5"
+python -u nkorr.py par 4 nett/par4_B_s0.npy; cp natt/korr_par4_B_s0.json natt/korr_par4.json
+VIS=1 python -u ndiag.py kas 16 0 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5"
+python -u ndiag.py kas 16 0,2,4 "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,vakt=4." "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,eget=.3" "sek=40,N0=6144,N1=6144,adv=2,lmin=3e-5"
+python -u nslutt.py par 4 37,47 "par_n4_K5_W52_125;par_n4_K9_W52_125;par_n4_K15_W52_125" "A;B" natt/korr_par4.json
+python -u ndiag.py kas 16 0,2,4 "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3" "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,hub=8" "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3,vakt=3."
+python -u nkorr.py par 8 nett/par8_B_s0.npy; cp natt/korr_par8_B_s0.json natt/korr_par8.json
+python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125;par_n8_K9_W52_125" "A;B" natt/korr_par8.json
+python -u ntren.py kas 4 C 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lmin=1e-5,flk=.3"
+python -u ntren.py kas 4 D 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lmin=1e-5,flk=.3"
+python -u nkorr.py kas 4 nett/kas4_D_s0.npy; cp natt/korr_kas4_D_s0.json natt/korr_kas4C.json
+python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125;kas_n4_K9_W52_125" "C;D" natt/korr_kas4C.json
+python -u ntren.py kas 8 C 0,1,2,3,4 "sek=20,N0=4096,N1=6144,lmin=1e-5,flk=.3"
+CORES=03 python -u npinn.py kas 4 kutt/kas_n4_K5_W52_125.json 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5" "sek=10,N0=4096,N1=6144,lslutt=1e-5,vakt=4." "sek=10,N0=4096,N1=6144,lslutt=1e-5,flk=.3,flh=.25" "sek=10,N0=4096,N1=6144,lslutt=1e-5,flk=.3,flh=.25,vakt=4."
+echo VENT
+python -u ntren.py kas 16 V 0,1,2,3,4 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,vakt=4."
+BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125" "V" natt/korr_kas8.json
+python -u ntren.py kas 16 W 0,1,2,3,4 "sek=120,N0=6144,N1=12288,adv=2,lslutt=1e-5,vakt=4."
+python -u nkjsjekk.py 4,16
+python -u npinn.py kas 16 kutt/kas_n16_K5_W52_125.json 1,3,4 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,plan='howard',KA=1.1,hv=8" "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3" "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=1.,hp=6"
+echo VENT
+python -u npinn.py kas 4 kutt/kas_n4_K5_W52_125.json 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3" "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.1" "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3,snitt=.7" "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.1,snitt=.7,hp=2"
+python -u ntren.py kas 4 P 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py kas 4 PP 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+python -u nkorr.py kas 4 nett/kas4_PP_s0.npy; cp natt/korr_kas4_PP_s0.json natt/korr_kasP.json
+python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125;kas_n4_K9_W52_125" "P;PP" natt/korr_kasP.json
+python -u ntren.py kas 16 P 0,1,2,3,4 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125" "P" natt/korr_kasP.json
+python -u ntren.py kas 8 P 0,1,2,3,4 "sek=20,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py kas 8 PP 0,1,2,3,4 "sek=40,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125" "P;PP" natt/korr_kasP.json
+python -u ntren.py par 4 P 0,1,2,3,4 "sek=5,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py par 8 P 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py par 16 P 0,1,2,3,4 "sek=20,N0=4096,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+python -u ntren.py par 32 P 0,1,2,3,4 "sek=60,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+python -u ntun.py kutt/par_n16_K9_W52_125.json kutt/par_n32_K5_W52_125.json
+BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K9_W52_125" "P" natt/korr_par4.json
+BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125" "P" natt/korr_par8.json
+BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K9_W52_125" "P" natt/korr_par8.json
+BANER=2048 python -u nslutt.py par 32 37,47 "par_n32_K5_W52_125" "P" natt/korr_par8.json
+BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125" "cpuP60;cpuP180" natt/korr_kasP.json
+BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K9_W52_125" "cpu30;cpu60;cpu180" natt/korr_par4.json
+BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125" "cpu90;cpu180" natt/korr_par8.json
+BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125" "cpuP400" natt/korr_kasP.json
+python -u ntren.py kas 32 P 0,1,2,3,4 "sek=150,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+python -u ntun.py kutt/kas_n32_K5_W52_125.json
+BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125" "P" natt/korr_kasP.json
+python -u ntun.py kutt/kas_n4_K9_W52_b0.3_1_125.json kutt/kas_n4_K9_W52_b0.5_1.5_125.json
+BETA=.3,1. python -u ntren.py kas 4 Pb1 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+BETA=.3,1. python -u nkorr.py kas 4 nett/kas4_Pb1_s0.npy
+BETA=.3,1. python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.3_1_125" "Pb1" natt/korr_kas4_Pb1_s0.json
+BETA=.5,1.5 python -u ntren.py kas 4 Pb15 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+BETA=.5,1.5 python -u nkorr.py kas 4 nett/kas4_Pb15_s0.npy
+BETA=.5,1.5 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.5_1.5_125" "Pb15" natt/korr_kas4_Pb15_s0.json
+python -u npareto.py par 4
+python -u npareto.py kas 4
+python -u npareto.py par 8
+python -u npareto.py kas 8
+python -u ntun.py kutt/kas_n16_K9_W52_125.json
+python -u ntren.py kas 16 PP 0,1,2,3,4 "sek=80,N0=6144,N1=12288,adv=2,lslutt=1e-5,tau=.3"
+python -u ntren.py par 4 F 0,1,2 "sek=5,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py par 8 F 0,1,2 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py par 16 F 0,1 "sek=20,N0=4096,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+python -u ntren.py par 32 F 0 "sek=60,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+python -u ntren.py kas 4 F 0,1,2 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py kas 8 F 0,1,2 "sek=20,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+python -u ntren.py kas 16 F 0,1 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+python -u ntren.py kas 32 F 0 "sek=150,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+GEN=3 python -u ntun.py kutt/par_n16_K5_W52_250.json kutt/kas_n16_K5_W52_250.json
+BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K5_W52_250" "P;F" natt/korr_par8.json
+BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125;kas_n16_K9_W52_125;kas_n16_K5_W52_250" "P;F" natt/korr_kasP.json
+GEN=3 python -u ntun.py kutt/par_n32_K5_W52_250.json
+BANER=2048 python -u nslutt.py par 32 37,47 "par_n32_K5_W52_125;par_n32_K5_W52_250" "P;F" natt/korr_par8.json
+BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K9_W52_125" "F" natt/korr_par4.json
+BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125" "F" natt/korr_par8.json
+BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125" "F" natt/korr_kasP.json
+BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125" "F" natt/korr_kasP.json
+MY=400 BANER=1024 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125" "P" natt/korr_kasP.json
+python -u simsjekk.py kas 32 nett/kas32_P_s0.npy
+python -u npareto.py par 16
+python -u npareto.py kas 16
+until [ -f natt/koe6.ferdig ]; do sleep 2; done; GEN=3 python -u ntun.py kutt/kas_n32_K5_W52_250.json
+BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125;kas_n32_K5_W52_250" "P;F" natt/korr_kasP.json
+python -u ntren.py kas 32 L 0 "sek=240,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"; python -u ntren.py kas 16 L 0,1 "sek=80,N0=6144,N1=12288,adv=2,lslutt=1e-5,tau=.3"
+until [ -f natt/koe7.ferdig ]; do sleep 1; done; GEN=3 python -u ntun.py kutt/par_n4_K5_W52_250.json kutt/kas_n4_K5_W52_250.json kutt/par_n8_K5_W52_250.json kutt/kas_n8_K5_W52_250.json
+BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K5_W52_125;par_n4_K9_W52_125;par_n4_K5_W52_250" "P;F;cpu30;cpu180" natt/korr_par4.json
+BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125;kas_n4_K9_W52_125;kas_n4_K5_W52_250" "P;PP;F;cpuP60;cpuP180" natt/korr_kasP.json
+BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125;par_n8_K9_W52_125;par_n8_K5_W52_250" "P;F;cpu90;cpu180" natt/korr_par8.json
+BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125;kas_n8_K5_W52_250" "P;PP;F;cpuP400" natt/korr_kasP.json
+until [ -f natt/cpu6.ferdig ]; do sleep 1; done; BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K5_W52_250" "cpuP300" natt/korr_par8.json
+BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125;kas_n16_K9_W52_125;kas_n16_K5_W52_250" "cpuP500;L" natt/korr_kasP.json
+BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125;kas_n32_K5_W52_250" "L" natt/korr_kasP.json
+until [ -f natt/koe8.ferdig ]; do sleep 1; done; GEN=3 python -u ntun.py kutt/kas_n4_K9_W52_b0.3_1_250.json kutt/kas_n4_K9_W52_b0.5_1.5_250.json
+BETA=.3,1. BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.3_1_125;kas_n4_K9_W52_b0.3_1_250" "Pb1" natt/korr_kas4_Pb1_s0.json
+BETA=.5,1.5 BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.5_1.5_125;kas_n4_K9_W52_b0.5_1.5_250" "Pb15" natt/korr_kas4_Pb15_s0.json
+slutt

@@ -1,0 +1,1060 @@
+### 06:24:29 python -u gpucpu.py 32 kas
+kas 32 fordelK 7e-08 | resK(ka=0.0) R 4e-04 J 9e-05 | resK(ka=0.4) R 4e-04 J 8e-05 | flokk maks 1e+00 99% 6e-01 | nett/LA0 3e-02 | nettk/LA0 4e-02 | kutt/LA0 2e-05 | heur/LA0 2e-07 | nett/LA1 2e-02 | nettk/LA1 1e-02 | kutt/LA1 3e-05 | heur/LA1 2e-07
+### ferdig 1 06:25:08
+### 06:25:08 python -u gpucpu.py 4,8,16,32 par
+par 4 fordelK 4e-07 | resK(ka=0.0) R 2e-05 J 7e-05 | resK(ka=0.4) R 2e-05 J 7e-05 | flokk maks 7e-05 99% 6e-06 | nett/LA0 7e-07 | nettk/LA0 7e-07 | kutt/LA0 3e-05 | heur/LA0 2e-07 | nett/LA1 8e-07 | nettk/LA1 1e-06 | kutt/LA1 3e-05 | heur/LA1 2e-07
+par 8 fordelK 2e-07 | resK(ka=0.0) R 2e-05 J 4e-05 | resK(ka=0.4) R 2e-05 J 3e-05 | flokk maks 3e-04 99% 2e-05 | nett/LA0 1e-06 | nettk/LA0 1e-06 | kutt/LA0 2e-05 | heur/LA0 2e-07 | nett/LA1 9e-07 | nettk/LA1 4e-06 | kutt/LA1 3e-05 | heur/LA1 2e-07
+par 16 fordelK 9e-08 | resK(ka=0.0) R 3e-05 J 7e-05 | resK(ka=0.4) R 3e-05 J 6e-05 | flokk maks 1e-04 99% 1e-05 | nett/LA0 8e-07 | nettk/LA0 9e-07 | kutt/LA0 4e-05 | heur/LA0 2e-07 | nett/LA1 5e-07 | nettk/LA1 8e-07 | kutt/LA1 9e-06 | heur/LA1 2e-07
+par 32 fordelK 7e-08 | resK(ka=0.0) R 2e-05 J 6e-05 | resK(ka=0.4) R 2e-05 J 5e-05 | flokk maks 5e-04 99% 5e-05 | nett/LA0 1e-06 | nettk/LA0 8e-07 | heur/LA0 2e-07 | nett/LA1 1e-06 | nettk/LA1 2e-06 | heur/LA1 2e-07
+### ferdig 2 06:26:11
+### 06:26:11 python -u nkorr.py kas 8 nett/kas8_A_s0.npy
+   gen 0 best +0.0815 snitt +0.0000
+   gen 1 best +0.0896 snitt +0.0608
+   gen 2 best +0.0998 snitt +0.0878
+   gen 3 best +0.1069 snitt +0.0959
+   gen 4 best +0.1139 snitt +0.1040
+   gen 5 best +0.1174 snitt +0.1104
+kas8_A_s0 +0.1174 % [ 0.002  0.758  0.984  0.061 -0.065  0.008 -0.07   0.075 -0.114 -0.01
+ -0.069]
+### ferdig 3 06:33:15
+### 06:33:15 cp natt/korr_kas8_A_s0.json natt/korr_kas8.json
+### ferdig 4 06:33:15
+### 06:33:15 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125" "A;B" natt/korr_kas8.json
+kas n=8: beste SDDP paa froe 7: kas_n8_K5_W52_125, fremsyn 1 kas_n8_K5_W52_125/LA0 14.3193 kas_n8_K9_W52_125/LA0 14.3189 kas_n8_K5_W52_125/LA1 14.3197 kas_n8_K9_W52_125/LA1 14.3191
+  froe 37: SDDP 14.3261 (utunet -0.033), flom SDDP 0.0021
+    A              uten      snitt -0.0856 %  verste -0.1239  (standardfeil 0.0009)  alle [-0.124 -0.113 -0.063 -0.067 -0.061]
+    A              med korr  snitt +0.0024 %  verste -0.0122  (standardfeil 0.0008)  alle [-0.006 -0.012  0.009  0.005  0.016]
+    B              uten      snitt -0.0470 %  verste -0.0737  (standardfeil 0.0008)  alle [-0.023 -0.072 -0.038 -0.028 -0.074]
+    B              med korr  snitt +0.0220 %  verste +0.0063  (standardfeil 0.0008)  alle [0.029 0.016 0.028 0.032 0.006]
+  froe 47: SDDP 14.3151 (utunet -0.034), flom SDDP 0.0021
+    A              uten      snitt -0.0872 %  verste -0.1252  (standardfeil 0.0009)  alle [-0.125 -0.115 -0.065 -0.07  -0.061]
+    A              med korr  snitt +0.0009 %  verste -0.0134  (standardfeil 0.0008)  alle [-0.008 -0.013  0.007  0.004  0.015]
+    B              uten      snitt -0.0481 %  verste -0.0748  (standardfeil 0.0008)  alle [-0.025 -0.073 -0.038 -0.029 -0.075]
+    B              med korr  snitt +0.0207 %  verste +0.0052  (standardfeil 0.0007)  alle [0.027 0.014 0.027 0.03  0.005]
+### ferdig 5 06:38:49
+### 06:38:49 python -u ntren.py par 4 A 0,1,2,3,4 "sek=5,N0=4096,N1=6144,lslutt=1e-5"
+par4_A_s0 5.0 s, 404 steg, mse 1.7e-06
+par4_A_s1 5.0 s, 411 steg, mse 1.8e-06
+par4_A_s2 5.0 s, 414 steg, mse 1.3e-06
+par4_A_s3 5.0 s, 408 steg, mse 1.6e-06
+par4_A_s4 5.0 s, 406 steg, mse 1.0e-06
+### ferdig 6 06:40:03
+### 06:40:04 python -u ntren.py par 4 B 0,1,2,3,4 "sek=15,N0=4096,N1=12288,lslutt=1e-5"
+par4_B_s0 15.0 s, 1032 steg, mse 3.3e-07
+par4_B_s1 15.0 s, 1020 steg, mse 3.8e-07
+par4_B_s2 15.0 s, 1022 steg, mse 5.1e-07
+par4_B_s3 15.0 s, 1016 steg, mse 5.2e-07
+par4_B_s4 15.0 s, 1028 steg, mse 4.9e-07
+### ferdig 7 06:43:51
+### 06:43:51 python -u ntren.py par 8 A 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5"
+par8_A_s0 10.0 s, 639 steg, mse 1.6e-06
+par8_A_s1 10.0 s, 631 steg, mse 1.1e-06
+par8_A_s2 10.0 s, 626 steg, mse 8.6e-07
+par8_A_s3 10.0 s, 627 steg, mse 1.2e-06
+par8_A_s4 10.0 s, 631 steg, mse 1.1e-06
+### ferdig 8 06:46:25
+### 06:46:25 python -u ntren.py par 8 B 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5"
+par8_B_s0 30.0 s, 1465 steg, mse 8.1e-07
+par8_B_s1 30.0 s, 1450 steg, mse 4.0e-07
+par8_B_s2 30.0 s, 1458 steg, mse 9.1e-07
+par8_B_s3 30.0 s, 1459 steg, mse 5.0e-07
+par8_B_s4 30.0 s, 1461 steg, mse 8.2e-07
+### ferdig 9 06:54:09
+### 06:54:09 python -u simsjekk.py kas 16 nett/kas16_A_s0.npy nett/kas16_A_s1.npy nett/kas16_A_s3.npy
+nett/kas16_A_s0.npy LA0 maks 2e-03 snitt 5e-06 LA1 maks 2e-02 snitt 4e-05
+nett/kas16_A_s1.npy LA0 maks 1e-04 snitt 6e-08 LA1 maks 2e-05 snitt 1e-07
+nett/kas16_A_s3.npy LA0 maks 1e-04 snitt 3e-07 LA1 maks 1e-03 snitt 3e-06
+### ferdig 10 06:54:17
+### 06:54:18 python -u simsjekk.py kas 8 nett/kas8_B_s0.npy
+nett/kas8_B_s0.npy LA0 maks 2e-05 snitt 4e-08 LA1 maks 1e-05 snitt 8e-08
+### ferdig 11 06:54:23
+### 06:54:23 python -u ndiag.py kas 16 0,2 "sek=40,N0=8192,N1=8192,adv=2,lslutt=1e-5" "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,KA=.6" "sek=40,N0=8192,N1=8192,adv=2,plan='howard',KA=.6,hv=8" "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5"
+sek=40,N0=8192,N1=8192,adv=2,lslutt=1e-5                       s0 it 708 | ka=1 7e-05 .5-.8 1e-05 .2-.5 1e-05 0-.2 5e-06 0 5e-04
+sek=40,N0=8192,N1=8192,adv=2,lslutt=1e-5                       s2 it 713 | ka=1 5e-05 .5-.8 2e-05 .2-.5 2e-05 0-.2 6e-06 0 5e-04
+sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,KA=.6                 s0 it 838 | ka=1 5e-05 .5-.8 1e-05 .2-.5 1e-05 0-.2 3e-06 0 7e-04
+sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,KA=.6                 s2 it 843 | ka=1 5e-05 .5-.8 9e-06 .2-.5 9e-06 0-.2 3e-06 0 3e-06
+sek=40,N0=8192,N1=8192,adv=2,plan='howard',KA=.6,hv=8          s0 it 701 | ka=1 1e-05 .5-.8 - .2-.5 - 0-.2 - 0 3e-05
+sek=40,N0=8192,N1=8192,adv=2,plan='howard',KA=.6,hv=8          s2 it 716 | ka=1 5e-05 .5-.8 - .2-.5 - 0-.2 - 0 2e-05
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5                         s0 it 832 | ka=1 7e-05 .5-.8 2e-05 .2-.5 8e-06 0-.2 9e-06 0 6e-06
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5                         s2 it 834 | ka=1 7e-05 .5-.8 2e-05 .2-.5 1e-05 0-.2 6e-06 0 3e-05
+### ferdig 12 07:10:40
+### 07:10:40 python -u nkorr.py par 4 nett/par4_B_s0.npy; cp natt/korr_par4_B_s0.json natt/korr_par4.json
+   gen 0 best +0.0010 snitt +0.0000
+   gen 1 best +0.0012 snitt +0.0009
+   gen 2 best +0.0014 snitt +0.0014
+   gen 3 best +0.0016 snitt +0.0014
+   gen 4 best +0.0017 snitt +0.0015
+   gen 5 best +0.0017 snitt +0.0016
+par4_B_s0 +0.0017 % [-0.002  0.993  0.01   0.008  0.022 -0.061  0.896]
+### ferdig 13 07:11:13
+### 07:11:13 VIS=1 python -u ndiag.py kas 16 0 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5"
+  1.1s it 5 mse 4.2e-02 lam 2e-04 ka 1.00
+  1.3s it 10 mse 1.5e-03 lam 5e-04 ka 1.00
+  1.5s it 15 mse 1.6e-04 lam 1e-03 ka 1.00
+  1.8s it 20 mse 2.1e-04 lam 7e-04 ka 1.00
+  2.0s it 25 mse 2.9e-04 lam 4e-04 ka 1.00
+  2.2s it 30 mse 1.2e-04 lam 9e-04 ka 1.00
+  2.4s it 35 mse 1.3e-04 lam 5e-04 ka 1.00
+  2.7s it 40 mse 1.2e-04 lam 1e-03 ka 1.00
+  2.9s it 45 mse 9.4e-05 lam 6e-04 ka 1.00
+  3.1s it 50 mse 1.0e-04 lam 3e-04 ka 1.00
+  3.4s it 55 mse 6.0e-05 lam 8e-04 ka 1.00
+  3.6s it 60 mse 9.1e-05 lam 4e-04 ka 1.00
+  3.8s it 65 mse 5.5e-05 lam 1e-03 ka 1.00
+  4.0s it 70 mse 5.9e-05 lam 6e-04 ka 1.00
+  4.3s it 75 mse 8.6e-05 lam 3e-04 ka 1.00
+  4.5s it 80 mse 7.1e-05 lam 8e-04 ka 1.00
+  4.7s it 85 mse 5.5e-05 lam 4e-04 ka 0.99
+  5.0s it 90 mse 9.9e-05 lam 2e-04 ka 0.97
+  5.2s it 95 mse 6.5e-05 lam 5e-04 ka 0.94
+  5.4s it 100 mse 5.1e-05 lam 3e-04 ka 0.92
+  5.6s it 105 mse 1.1e-04 lam 1e-04 ka 0.90
+  5.9s it 110 mse 4.4e-05 lam 3e-04 ka 0.87
+  6.1s it 115 mse 2.4e-05 lam 9e-04 ka 0.85
+  6.3s it 120 mse 3.9e-05 lam 5e-04 ka 0.82
+  6.6s it 125 mse 2.6e-05 lam 2e-04 ka 0.80
+  6.8s it 130 mse 5.6e-05 lam 1e-04 ka 0.77
+  7.0s it 135 mse 4.8e-05 lam 6e-05 ka 0.75
+  7.3s it 140 mse 2.7e-05 lam 2e-04 ka 0.72
+  7.5s it 145 mse 4.5e-05 lam 8e-05 ka 0.70
+  7.7s it 150 mse 3.7e-05 lam 2e-04 ka 0.67
+  7.9s it 155 mse 1.7e-05 lam 5e-04 ka 0.65
+  8.2s it 160 mse 2.2e-05 lam 3e-04 ka 0.62
+  8.4s it 165 mse 1.3e-05 lam 1e-04 ka 0.60
+  8.6s it 170 mse 1.2e-05 lam 4e-04 ka 0.57
+  8.9s it 175 mse 1.9e-05 lam 2e-04 ka 0.55
+  9.1s it 180 mse 1.6e-05 lam 1e-04 ka 0.53
+  9.3s it 185 mse 9.3e-06 lam 3e-04 ka 0.50
+  9.6s it 190 mse 1.1e-05 lam 7e-04 ka 0.48
+  9.8s it 195 mse 8.9e-06 lam 3e-04 ka 0.45
+  10.0s it 200 mse 1.2e-05 lam 2e-04 ka 0.43
+  10.3s it 205 mse 7.9e-06 lam 4e-04 ka 0.40
+  10.5s it 210 mse 1.8e-05 lam 2e-04 ka 0.38
+  10.7s it 215 mse 8.1e-06 lam 6e-04 ka 0.35
+  10.9s it 220 mse 8.5e-06 lam 3e-04 ka 0.33
+  11.2s it 225 mse 9.0e-06 lam 8e-04 ka 0.30
+  11.4s it 230 mse 1.3e-05 lam 4e-04 ka 0.28
+  11.6s it 235 mse 1.4e-05 lam 2e-04 ka 0.25
+  11.9s it 240 mse 1.6e-05 lam 5e-04 ka 0.23
+  12.1s it 245 mse 1.4e-05 lam 3e-04 ka 0.20
+  12.3s it 250 mse 7.0e-06 lam 4e-03 ka 0.18
+  12.6s it 255 mse 7.6e-06 lam 2e-03 ka 0.15
+  12.8s it 260 mse 6.6e-06 lam 9e-04 ka 0.13
+  13.0s it 265 mse 1.3e-05 lam 5e-04 ka 0.10
+  13.3s it 270 mse 9.8e-06 lam 1e-03 ka 0.08
+  13.5s it 275 mse 6.9e-06 lam 6e-04 ka 0.05
+  13.7s it 280 mse 2.6e-06 lam 2e-03 ka 0.03
+  14.0s it 285 mse 1.6e-06 lam 8e-04 ka 0.00
+  14.2s it 290 mse 2.2e-06 lam 4e-04 ka 0.00
+  14.4s it 295 mse 1.3e-06 lam 6e-03 ka 0.00
+  14.7s it 300 mse 2.1e-06 lam 6e-04 ka 0.00
+  14.9s it 305 mse 2.7e-06 lam 1e-03 ka 0.00
+  15.1s it 310 mse 3.1e-03 lam 9e-04 ka 0.00
+  15.4s it 315 mse 1.9e-05 lam 1e-02 ka 0.00
+  15.6s it 320 mse 1.3e-04 lam 6e-03 ka 0.00
+  15.9s it 325 mse 3.3e-04 lam 8e-02 ka 0.00
+  16.1s it 330 mse 1.4e-03 lam 2e-01 ka 0.00
+  16.4s it 335 mse 2.0e-03 lam 5e-01 ka 0.00
+  16.6s it 340 mse 2.8e-03 lam 3e-01 ka 0.00
+  16.8s it 345 mse 2.6e-03 lam 1e-01 ka 0.00
+  17.1s it 350 mse 1.0e-03 lam 1e-02 ka 0.00
+  17.3s it 355 mse 1.0e-04 lam 7e-03 ka 0.00
+  17.5s it 360 mse 5.1e-05 lam 4e-03 ka 0.00
+  17.8s it 365 mse 4.4e-05 lam 2e-03 ka 0.00
+  18.0s it 370 mse 4.6e-05 lam 1e-03 ka 0.00
+  18.2s it 375 mse 1.8e-05 lam 2e-03 ka 0.00
+  18.5s it 380 mse 3.0e-05 lam 1e-03 ka 0.00
+  18.7s it 385 mse 1.9e-05 lam 3e-03 ka 0.00
+  18.9s it 390 mse 2.7e-05 lam 2e-03 ka 0.00
+  19.2s it 395 mse 6.9e-05 lam 4e-03 ka 0.00
+  19.4s it 400 mse 8.8e-05 lam 1e-02 ka 0.00
+  19.6s it 405 mse 4.8e-05 lam 3e-02 ka 0.00
+  19.9s it 410 mse 4.9e-04 lam 6e-04 ka 0.00
+  20.1s it 415 mse 9.1e-05 lam 8e-03 ka 0.00
+  20.3s it 420 mse 2.0e-04 lam 2e-02 ka 0.00
+  20.6s it 425 mse 3.2e-05 lam 2e-03 ka 0.00
+  20.8s it 430 mse 1.1e-04 lam 3e-02 ka 0.00
+  21.1s it 435 mse 9.9e-05 lam 3e-03 ka 0.00
+  21.3s it 440 mse 4.3e-05 lam 7e-03 ka 0.00
+  21.5s it 445 mse 1.9e-04 lam 2e-02 ka 0.00
+  21.8s it 450 mse 1.5e-04 lam 2e-03 ka 0.00
+  22.0s it 455 mse 9.2e-05 lam 2e-02 ka 0.00
+  22.2s it 460 mse 1.1e-04 lam 1e-02 ka 0.00
+  22.5s it 465 mse 1.5e-04 lam 6e-03 ka 0.00
+  22.7s it 470 mse 3.0e-05 lam 6e-04 ka 0.00
+  23.0s it 475 mse 1.4e-04 lam 1e+00 ka 0.00
+  23.2s it 480 mse 1.6e-04 lam 3e+00 ka 0.00
+  23.4s it 485 mse 2.2e-04 lam 7e+00 ka 0.00
+  23.7s it 490 mse 2.7e-04 lam 3e+00 ka 0.00
+  23.9s it 495 mse 1.5e-04 lam 7e-02 ka 0.00
+  24.1s it 500 mse 2.2e-05 lam 1e-03 ka 0.00
+  24.3s it 505 mse 5.7e-06 lam 4e-03 ka 0.00
+  24.6s it 510 mse 4.3e-06 lam 2e-03 ka 0.00
+  24.8s it 515 mse 3.5e-06 lam 1e-03 ka 0.00
+  25.0s it 520 mse 4.4e-06 lam 3e-03 ka 0.00
+  25.3s it 525 mse 5.3e-06 lam 7e-03 ka 0.00
+  25.5s it 530 mse 1.2e-05 lam 7e-04 ka 0.00
+  25.7s it 535 mse 1.4e-05 lam 9e-03 ka 0.00
+  26.0s it 540 mse 2.1e-05 lam 9e-04 ka 0.00
+  26.2s it 545 mse 2.1e-05 lam 2e-03 ka 0.00
+  26.4s it 550 mse 8.4e-05 lam 6e-03 ka 0.00
+  26.7s it 555 mse 1.3e-04 lam 2e-02 ka 0.00
+  26.9s it 560 mse 3.4e-04 lam 4e-02 ka 0.00
+  27.2s it 565 mse 1.2e-04 lam 8e-04 ka 0.00
+  27.4s it 570 mse 1.1e-04 lam 2e-03 ka 0.00
+  27.6s it 575 mse 3.4e-04 lam 1e-03 ka 0.00
+  27.9s it 580 mse 3.2e-04 lam 3e-03 ka 0.00
+  28.1s it 585 mse 6.0e-05 lam 7e-03 ka 0.00
+  28.3s it 590 mse 3.8e-05 lam 4e-03 ka 0.00
+  28.6s it 595 mse 1.3e-05 lam 2e-03 ka 0.00
+  28.8s it 600 mse 2.6e-05 lam 5e-03 ka 0.00
+  29.0s it 605 mse 2.5e-05 lam 2e-03 ka 0.00
+  29.3s it 610 mse 3.9e-05 lam 6e-03 ka 0.00
+  29.5s it 615 mse 2.8e-05 lam 3e-03 ka 0.00
+  29.8s it 620 mse 1.3e-04 lam 4e-02 ka 0.00
+  30.0s it 625 mse 3.3e-04 lam 5e-01 ka 0.00
+  30.2s it 630 mse 4.5e-04 lam 1e+00 ka 0.00
+  30.5s it 635 mse 7.2e-04 lam 1e-01 ka 0.00
+  30.7s it 640 mse 5.7e-04 lam 2e+00 ka 0.00
+  31.0s it 645 mse 8.4e-04 lam 1e+00 ka 0.00
+  31.2s it 650 mse 5.5e-04 lam 5e-01 ka 0.00
+  31.4s it 655 mse 1.4e-04 lam 3e-01 ka 0.00
+  31.6s it 660 mse 1.9e-05 lam 5e-03 ka 0.00
+  31.9s it 665 mse 5.3e-06 lam 3e-03 ka 0.00
+  32.1s it 670 mse 3.5e-06 lam 7e-03 ka 0.00
+  32.3s it 675 mse 4.9e-06 lam 7e-04 ka 0.00
+  32.6s it 680 mse 4.3e-06 lam 2e-03 ka 0.00
+  32.8s it 685 mse 4.6e-06 lam 9e-04 ka 0.00
+  33.0s it 690 mse 3.8e-06 lam 2e-03 ka 0.00
+  33.2s it 695 mse 4.0e-06 lam 1e-03 ka 0.00
+  33.5s it 700 mse 4.3e-06 lam 3e-03 ka 0.00
+  33.7s it 705 mse 2.8e-06 lam 2e-03 ka 0.00
+  33.9s it 710 mse 3.3e-06 lam 8e-04 ka 0.00
+  34.2s it 715 mse 3.0e-06 lam 2e-03 ka 0.00
+  34.4s it 720 mse 4.5e-06 lam 1e-03 ka 0.00
+  34.6s it 725 mse 3.1e-06 lam 6e-04 ka 0.00
+  34.9s it 730 mse 2.8e-06 lam 1e-03 ka 0.00
+  35.1s it 735 mse 3.5e-06 lam 8e-04 ka 0.00
+  35.3s it 740 mse 3.5e-06 lam 2e-03 ka 0.00
+  35.6s it 745 mse 4.2e-06 lam 1e-03 ka 0.00
+  35.8s it 750 mse 3.1e-06 lam 3e-03 ka 0.00
+  36.0s it 755 mse 2.6e-06 lam 1e-03 ka 0.00
+  36.3s it 760 mse 2.1e-06 lam 3e-03 ka 0.00
+  36.5s it 765 mse 2.8e-06 lam 2e-03 ka 0.00
+  36.7s it 770 mse 3.4e-06 lam 9e-04 ka 0.00
+  36.9s it 775 mse 2.0e-06 lam 2e-03 ka 0.00
+  37.2s it 780 mse 2.7e-06 lam 1e-03 ka 0.00
+  37.4s it 785 mse 2.7e-06 lam 6e-04 ka 0.00
+  37.7s it 790 mse 2.5e-06 lam 2e-03 ka 0.00
+  37.9s it 795 mse 2.8e-06 lam 8e-04 ka 0.00
+  38.1s it 800 mse 2.9e-06 lam 4e-04 ka 0.00
+  38.4s it 805 mse 2.3e-06 lam 1e-03 ka 0.00
+  38.6s it 810 mse 1.6e-06 lam 3e-03 ka 0.00
+  38.8s it 815 mse 2.0e-06 lam 1e-03 ka 0.00
+  39.1s it 820 mse 2.8e-06 lam 7e-04 ka 0.00
+  39.3s it 825 mse 4.0e-06 lam 2e-03 ka 0.00
+  39.5s it 830 mse 2.7e-06 lam 1e-03 ka 0.00
+  39.8s it 835 mse 2.4e-06 lam 2e-03 ka 0.00
+  40.0s it 840 mse 2.1e-06 lam 1e-03 ka 0.00
+
+sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5                       s0 it 840 | ka=1 7e-05 .5-.8 1e-05 .2-.5 1e-05 0-.2 7e-06 0 3e-06 vakt 0
+### ferdig 14 07:13:18
+### 07:13:18 python -u ndiag.py kas 16 0,2,4 "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,vakt=4." "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,eget=.3" "sek=40,N0=6144,N1=6144,adv=2,lmin=3e-5"
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,vakt=4.                 s0 it 842 | ka=1 7e-05 .5-.8 3e-05 .2-.5 1e-05 0-.2 1e-05 0 3e-06 vakt 39
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,vakt=4.                 s2 it 837 | ka=1 7e-05 .5-.8 1e-05 .2-.5 8e-06 0-.2 5e-06 0 4e-06 vakt 27
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,vakt=4.                 s4 it 835 | ka=1 7e-05 .5-.8 2e-05 .2-.5 1e-05 0-.2 5e-06 0 5e-05 vakt 47
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,eget=.3                 s0 it 824 | ka=1 7e-05 .5-.8 2e-05 .2-.5 5e-05 0-.2 - 0 - vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,eget=.3                 s2 it 833 | ka=1 7e-05 .5-.8 1e-05 .2-.5 4e-04 0-.2 - 0 - vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,eget=.3                 s4 it 831 | ka=1 7e-05 .5-.8 2e-05 .2-.5 4e-04 0-.2 - 0 - vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=3e-5                         s0 it 831 | ka=1 7e-05 .5-.8 2e-05 .2-.5 1e-05 0-.2 6e-06 0 4e-05 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=3e-5                         s2 it 837 | ka=1 7e-05 .5-.8 2e-05 .2-.5 9e-06 0-.2 5e-06 0 3e-06 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=3e-5                         s4 it 844 | ka=1 7e-05 .5-.8 3e-05 .2-.5 2e-05 0-.2 4e-06 0 8e-04 vakt 0
+### ferdig 15 07:31:50
+### 07:31:51 python -u nslutt.py par 4 37,47 "par_n4_K5_W52_125;par_n4_K9_W52_125;par_n4_K15_W52_125" "A;B" natt/korr_par4.json
+par n=4: beste SDDP paa froe 7: par_n4_K9_W52_125, fremsyn 1 par_n4_K5_W52_125/LA0 13.5443 par_n4_K9_W52_125/LA0 13.5444 par_n4_K15_W52_125/LA0 13.5443 par_n4_K5_W52_125/LA1 13.5445 par_n4_K9_W52_125/LA1 13.5445 par_n4_K15_W52_125/LA1 13.5444
+  froe 37: SDDP 13.5675 (utunet -0.068), flom SDDP 0.0000
+    A              uten      snitt +0.0510 %  verste +0.0489  (standardfeil 0.0008)  alle [0.051 0.049 0.051 0.053 0.051]
+    A              med korr  snitt +0.0519 %  verste +0.0502  (standardfeil 0.0008)  alle [0.051 0.05  0.052 0.054 0.052]
+    B              uten      snitt +0.0523 %  verste +0.0497  (standardfeil 0.0008)  alle [0.053 0.053 0.053 0.05  0.053]
+    B              med korr  snitt +0.0535 %  verste +0.0510  (standardfeil 0.0008)  alle [0.054 0.054 0.054 0.051 0.054]
+  froe 47: SDDP 13.5576 (utunet -0.066), flom SDDP 0.0000
+    A              uten      snitt +0.0508 %  verste +0.0487  (standardfeil 0.0008)  alle [0.05  0.049 0.051 0.053 0.051]
+    A              med korr  snitt +0.0515 %  verste +0.0498  (standardfeil 0.0008)  alle [0.051 0.05  0.051 0.054 0.052]
+    B              uten      snitt +0.0522 %  verste +0.0496  (standardfeil 0.0008)  alle [0.053 0.053 0.053 0.05  0.053]
+    B              med korr  snitt +0.0532 %  verste +0.0508  (standardfeil 0.0008)  alle [0.054 0.054 0.054 0.051 0.053]
+### ferdig 16 07:32:21
+### 07:32:21 python -u ndiag.py kas 16 0,2,4 "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3" "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,hub=8" "sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3,vakt=3."
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3                  s0 it 848 | ka=1 7e-05 .5-.8 1e-05 .2-.5 8e-06 0-.2 8e-06 0 1e-06 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3                  s2 it 848 | ka=1 7e-05 .5-.8 1e-05 .2-.5 1e-05 0-.2 3e-06 0 1e-06 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3                  s4 it 849 | ka=1 7e-05 .5-.8 2e-05 .2-.5 9e-06 0-.2 3e-06 0 7e-07 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,hub=8                   s0 it 842 | ka=1 1e-04 .5-.8 3e-05 .2-.5 2e-05 0-.2 1e-05 0 6e-06 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,hub=8                   s2 it 833 | ka=1 1e-04 .5-.8 3e-05 .2-.5 2e-05 0-.2 9e-06 0 5e-04 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,hub=8                   s4 it 841 | ka=1 2e-04 .5-.8 2e-05 .2-.5 2e-05 0-.2 1e-05 0 6e-06 vakt 0
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3,vakt=3.          s0 it 847 | ka=1 7e-05 .5-.8 2e-05 .2-.5 9e-06 0-.2 3e-06 0 1e-06 vakt 6
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3,vakt=3.          s2 it 848 | ka=1 7e-05 .5-.8 2e-05 .2-.5 7e-06 0-.2 3e-06 0 2e-06 vakt 9
+sek=40,N0=6144,N1=6144,adv=2,lmin=1e-5,flk=.3,vakt=3.          s4 it 849 | ka=1 7e-05 .5-.8 1e-05 .2-.5 1e-05 0-.2 3e-06 0 8e-07 vakt 21
+### ferdig 17 07:50:30
+### 07:50:30 python -u nkorr.py par 8 nett/par8_B_s0.npy; cp natt/korr_par8_B_s0.json natt/korr_par8.json
+   gen 0 best +0.0004 snitt +0.0000
+   gen 1 best +0.0005 snitt +0.0005
+   gen 2 best +0.0007 snitt +0.0007
+   gen 3 best +0.0007 snitt +0.0006
+   gen 4 best +0.0009 snitt +0.0008
+   gen 5 best +0.0009 snitt +0.0009
+par8_B_s0 +0.0009 % [ 0.     0.999  0.005  0.007  0.036 -0.026  0.824]
+### ferdig 18 07:51:09
+### 07:51:09 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125;par_n8_K9_W52_125" "A;B" natt/korr_par8.json
+par n=8: beste SDDP paa froe 7: par_n8_K5_W52_125, fremsyn 1 par_n8_K5_W52_125/LA0 13.5578 par_n8_K9_W52_125/LA0 13.5576 par_n8_K5_W52_125/LA1 13.5582 par_n8_K9_W52_125/LA1 13.5578
+  froe 37: SDDP 13.5650 (utunet -0.087), flom SDDP 0.0000
+    A              uten      snitt +0.0640 %  verste +0.0590  (standardfeil 0.0009)  alle [0.059 0.064 0.066 0.066 0.065]
+    A              med korr  snitt +0.0646 %  verste +0.0583  (standardfeil 0.0009)  alle [0.058 0.065 0.067 0.067 0.066]
+    B              uten      snitt +0.0683 %  verste +0.0651  (standardfeil 0.0008)  alle [0.067 0.07  0.068 0.07  0.065]
+    B              med korr  snitt +0.0692 %  verste +0.0661  (standardfeil 0.0009)  alle [0.068 0.071 0.069 0.071 0.066]
+  froe 47: SDDP 13.5535 (utunet -0.087), flom SDDP 0.0000
+    A              uten      snitt +0.0635 %  verste +0.0583  (standardfeil 0.0008)  alle [0.058 0.064 0.065 0.066 0.064]
+    A              med korr  snitt +0.0642 %  verste +0.0577  (standardfeil 0.0009)  alle [0.058 0.064 0.066 0.067 0.066]
+    B              uten      snitt +0.0678 %  verste +0.0645  (standardfeil 0.0008)  alle [0.067 0.07  0.068 0.07  0.064]
+    B              med korr  snitt +0.0687 %  verste +0.0656  (standardfeil 0.0008)  alle [0.068 0.071 0.069 0.07  0.066]
+### ferdig 19 07:51:46
+### 07:51:46 python -u ntren.py kas 4 C 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lmin=1e-5,flk=.3"
+kas4_C_s0 10.0 s, 570 steg, mse 1.5e-06
+kas4_C_s1 10.0 s, 566 steg, mse 1.4e-06
+kas4_C_s2 10.0 s, 561 steg, mse 1.9e-06
+kas4_C_s3 10.0 s, 563 steg, mse 1.1e-06
+kas4_C_s4 10.0 s, 560 steg, mse 1.8e-06
+### ferdig 20 07:54:07
+### 07:54:07 python -u ntren.py kas 4 D 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lmin=1e-5,flk=.3"
+kas4_D_s0 30.0 s, 1488 steg, mse 8.6e-07
+kas4_D_s1 30.0 s, 1479 steg, mse 4.2e-07
+kas4_D_s2 30.0 s, 1481 steg, mse 1.0e-06
+kas4_D_s3 30.0 s, 1483 steg, mse 6.4e-07
+kas4_D_s4 30.0 s, 1479 steg, mse 8.2e-07
+### ferdig 21 08:01:25
+### 08:01:25 python -u nkorr.py kas 4 nett/kas4_D_s0.npy; cp natt/korr_kas4_D_s0.json natt/korr_kas4C.json
+   gen 0 best +0.1568 snitt +0.0000
+   gen 1 best +0.2345 snitt +0.1139
+   gen 2 best +0.2496 snitt +0.2149
+   gen 3 best +0.2658 snitt +0.2570
+   gen 4 best +0.2756 snitt +0.2644
+   gen 5 best +0.2830 snitt +0.2733
+kas4_D_s0 +0.2830 % [ 0.002  0.729  0.993  0.03  -0.007  0.174 -0.053  0.167 -0.134 -0.016
+ -0.017]
+### ferdig 22 08:04:41
+### 08:04:41 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125;kas_n4_K9_W52_125" "C;D" natt/korr_kas4C.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K5_W52_125, fremsyn 1 kas_n4_K5_W52_125/LA0 14.2848 kas_n4_K9_W52_125/LA0 14.2843 kas_n4_K5_W52_125/LA1 14.2851 kas_n4_K9_W52_125/LA1 14.2845
+  froe 37: SDDP 14.3094 (utunet -0.021), flom SDDP 0.0024
+    C              uten      snitt -0.6513 %  verste -0.8507  (standardfeil 0.0040)  alle [-0.746 -0.46  -0.851 -0.617 -0.583]
+    C              med korr  snitt -0.2870 %  verste -0.4634  (standardfeil 0.0034)  alle [-0.314 -0.159 -0.463 -0.291 -0.207]
+    D              uten      snitt -0.3783 %  verste -0.7481  (standardfeil 0.0026)  alle [-0.382 -0.26  -0.748 -0.317 -0.184]
+    D              med korr  snitt -0.1460 %  verste -0.2946  (standardfeil 0.0020)  alle [-0.098 -0.094 -0.295 -0.154 -0.089]
+  froe 47: SDDP 14.2988 (utunet -0.021), flom SDDP 0.0024
+    C              uten      snitt -0.6475 %  verste -0.8448  (standardfeil 0.0039)  alle [-0.743 -0.456 -0.845 -0.611 -0.582]
+    C              med korr  snitt -0.2843 %  verste -0.4582  (standardfeil 0.0033)  alle [-0.313 -0.158 -0.458 -0.285 -0.207]
+    D              uten      snitt -0.3768 %  verste -0.7429  (standardfeil 0.0025)  alle [-0.382 -0.26  -0.743 -0.315 -0.185]
+    D              med korr  snitt -0.1452 %  verste -0.2915  (standardfeil 0.0020)  alle [-0.098 -0.094 -0.291 -0.152 -0.09 ]
+### ferdig 23 08:07:06
+### 08:07:06 python -u ntren.py kas 8 C 0,1,2,3,4 "sek=20,N0=4096,N1=6144,lmin=1e-5,flk=.3"
+### ferdig 24 08:07:31
+### 08:07:31 CORES=03 python -u npinn.py kas 4 kutt/kas_n4_K5_W52_125.json 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5" "sek=10,N0=4096,N1=6144,lslutt=1e-5,vakt=4." "sek=10,N0=4096,N1=6144,lslutt=1e-5,flk=.3,flh=.25" "sek=10,N0=4096,N1=6144,lslutt=1e-5,flk=.3,flh=.25,vakt=4."
+SDDP kas_n4_K5_W52_125 186s verdi 14.2851
+sek=10,N0=4096,N1=6144,lslutt=1e-5                                     it 558, 18 ms mse 2e-06 1e-06 2e-06 2e-06 5e-06
+     @slutt  snitt -0.034 verste -0.071  alle [-0.028 -0.071 -0.045 -0.013 -0.013]
+sek=10,N0=4096,N1=6144,lslutt=1e-5,vakt=4.                             it 557, 18 ms mse 1e-06 1e-06 2e-06 2e-06 3e-06
+     @slutt  snitt -0.026 verste -0.045  alle [-0.014 -0.024 -0.032 -0.014 -0.045]
+sek=10,N0=4096,N1=6144,lslutt=1e-5,flk=.3,flh=.25                      it 552, 18 ms mse 1e-05 3e-06 5e-06 2e-06 3e-06
+     @slutt  snitt -0.065 verste -0.196  alle [-0.196 -0.    -0.042 -0.06  -0.027]
+sek=10,N0=4096,N1=6144,lslutt=1e-5,flk=.3,flh=.25,vakt=4.              it 552, 18 ms mse 6e-06 2e-06 4e-06 1e-06 2e-06
+     @slutt  snitt -0.027 verste -0.074  alle [-0.074 -0.015 -0.022 -0.015 -0.011]
+### ferdig 25 08:17:35
+### 08:17:35 echo VENT
+VENT
+### ferdig 26 08:17:35
+### 08:17:56 python -u ntren.py kas 16 V 0,1,2,3,4 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,vakt=4."
+kas16_V_s0 40.0 s, 843 steg, mse 1.9e-06
+kas16_V_s1 40.0 s, 836 steg, mse 1.1e-05
+kas16_V_s2 40.0 s, 839 steg, mse 2.3e-06
+kas16_V_s3 40.0 s, 837 steg, mse 6.4e-04
+kas16_V_s4 40.0 s, 836 steg, mse 1.2e-04
+### ferdig 27 08:27:59
+### 08:27:59 BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125" "V" natt/korr_kas8.json
+kas n=16: beste SDDP paa froe 7: kas_n16_K5_W52_125, fremsyn 1 kas_n16_K5_W52_125/LA0 14.3262 kas_n16_K5_W52_125/LA1 14.3267
+  froe 37: SDDP 14.3222 (utunet -0.056), flom SDDP 0.0022
+    V              uten      snitt -3.4437 %  verste -7.1448  (standardfeil 0.0151)  alle [-0.14  -7.145 -0.128 -6.371 -3.435]
+    V              med korr  snitt -2.7272 %  verste -6.7036  (standardfeil 0.0146)  alle [-0.04  -6.704 -0.008 -4.953 -1.931]
+  froe 47: SDDP 14.3348 (utunet -0.057), flom SDDP 0.0022
+    V              uten      snitt -3.4677 %  verste -7.1598  (standardfeil 0.0149)  alle [-0.139 -7.16  -0.127 -6.439 -3.474]
+    V              med korr  snitt -2.7571 %  verste -6.7198  (standardfeil 0.0147)  alle [-0.04  -6.72  -0.008 -5.044 -1.974]
+### ferdig 28 08:30:55
+### 08:30:55 python -u ntren.py kas 16 W 0,1,2,3,4 "sek=120,N0=6144,N1=12288,adv=2,lslutt=1e-5,vakt=4."
+### ferdig 29 08:31:33
+### 08:31:33 python -u nkjsjekk.py 4,16
+cuda par 4 R 5.4e-06  J 4.0e-06  R uten J mot med J 0.0e+00
+cuda kas 4 R 2.2e-05  J 3.6e-06  R uten J mot med J 0.0e+00
+cuda par 16 R 3.7e-06  J 6.2e-06  R uten J mot med J 0.0e+00
+cuda kas 16 R 9.0e-06  J 2.4e-06  R uten J mot med J 0.0e+00
+### ferdig 30 08:32:19
+### 08:32:19 python -u npinn.py kas 16 kutt/kas_n16_K5_W52_125.json 1,3,4 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,plan='howard',KA=1.1,hv=8" "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3" "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=1.,hp=6"
+SDDP kas_n16_K5_W52_125 282s verdi 14.3267
+sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,plan='howard',KA=1.1,hv=8     it 832, 48 ms mse 2e-05 1e-05 5e-05
+     @slutt  snitt -9.935 verste -13.338  alle [ -7.379 -13.338  -9.086]
+sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3                        it 843, 47 ms mse 1e-06 2e-06 1e-06
+     @slutt  snitt -0.007 verste -0.016  alle [-0.016 -0.    -0.005]
+sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=1.,hp=6                   it 842, 48 ms mse 3e-06 2e-06 3e-06
+     @slutt  snitt -0.075 verste -0.115  alle [-0.028 -0.083 -0.115]
+### ferdig 31 08:51:12
+### 08:51:12 echo VENT
+VENT
+### ferdig 32 08:51:12
+### 08:51:27 python -u npinn.py kas 4 kutt/kas_n4_K5_W52_125.json 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3" "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.1" "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3,snitt=.7" "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.1,snitt=.7,hp=2"
+SDDP kas_n4_K5_W52_125 186s verdi 14.2851
+sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3                              it 567, 18 ms mse 1e-06 1e-06 2e-06 6e-07 1e-06
+     @slutt  snitt -0.010 verste -0.036  alle [ 0.008 -0.009 -0.007 -0.005 -0.036]
+sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.1                              it 562, 18 ms mse 3e-06 4e-06 1e-05 3e-06 5e-06
+     @slutt  snitt -0.010 verste -0.031  alle [-0.009  0.009 -0.013 -0.031 -0.004]
+sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3,snitt=.7                     it 559, 18 ms mse 8e-07 7e-07 2e-06 1e-06 9e-07
+     @slutt  snitt -0.014 verste -0.059  alle [-0.059 -0.017  0.018  0.002 -0.013]
+sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.1,snitt=.7,hp=2                it 559, 18 ms mse 5e-06 7e-06 7e-06 2e-06 2e-05
+     @slutt  snitt -0.071 verste -0.159  alle [ 0.005 -0.065 -0.159  0.003 -0.141]
+### ferdig 33 09:01:21
+### 09:01:46 python -u ntren.py kas 4 P 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+kas4_P_s0 10.0 s, 558 steg, mse 2.1e-06
+kas4_P_s1 10.0 s, 559 steg, mse 1.6e-06
+kas4_P_s2 10.0 s, 553 steg, mse 3.0e-06
+kas4_P_s3 10.0 s, 547 steg, mse 1.7e-06
+kas4_P_s4 10.0 s, 549 steg, mse 1.8e-06
+### ferdig 34 09:03:57
+### 09:03:57 python -u ntren.py kas 4 PP 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+kas4_PP_s0 30.0 s, 1452 steg, mse 4.9e-07
+kas4_PP_s1 30.0 s, 1445 steg, mse 7.3e-07
+kas4_PP_s2 30.0 s, 1447 steg, mse 9.1e-07
+kas4_PP_s3 30.0 s, 1449 steg, mse 6.0e-07
+kas4_PP_s4 30.0 s, 1446 steg, mse 7.2e-07
+### ferdig 35 09:11:09
+### 09:11:09 python -u nkorr.py kas 4 nett/kas4_PP_s0.npy; cp natt/korr_kas4_PP_s0.json natt/korr_kasP.json
+   gen 0 best +0.0195 snitt +0.0000
+   gen 1 best +0.0244 snitt +0.0186
+   gen 2 best +0.0252 snitt +0.0236
+   gen 3 best +0.0265 snitt +0.0254
+   gen 4 best +0.0270 snitt +0.0270
+   gen 5 best +0.0276 snitt +0.0276
+kas4_PP_s0 +0.0278 % [-0.005  0.795  0.981  0.009 -0.065 -0.001 -0.042  0.048 -0.076  0.015
+ -0.042]
+### ferdig 36 09:14:29
+### 09:14:29 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125;kas_n4_K9_W52_125" "P;PP" natt/korr_kasP.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K5_W52_125, fremsyn 1 kas_n4_K5_W52_125/LA0 14.2848 kas_n4_K9_W52_125/LA0 14.2843 kas_n4_K5_W52_125/LA1 14.2851 kas_n4_K9_W52_125/LA1 14.2845
+  froe 37: SDDP 14.3094 (utunet -0.021), flom SDDP 0.0024
+    P              uten      snitt -0.0205 %  verste -0.0421  (standardfeil 0.0007)  alle [-0.033 -0.037 -0.042  0.01  -0.   ]
+    P              med korr  snitt +0.0271 %  verste +0.0263  (standardfeil 0.0006)  alle [0.028 0.027 0.026 0.027 0.027]
+    PP             uten      snitt -0.0108 %  verste -0.0260  (standardfeil 0.0007)  alle [ 0.002 -0.007 -0.007 -0.026 -0.016]
+    PP             med korr  snitt +0.0277 %  verste +0.0263  (standardfeil 0.0006)  alle [0.028 0.027 0.028 0.029 0.026]
+  froe 47: SDDP 14.2988 (utunet -0.021), flom SDDP 0.0024
+    P              uten      snitt -0.0219 %  verste -0.0440  (standardfeil 0.0007)  alle [-0.035 -0.038 -0.044  0.008 -0.002]
+    P              med korr  snitt +0.0263 %  verste +0.0256  (standardfeil 0.0006)  alle [0.027 0.026 0.026 0.026 0.026]
+    PP             uten      snitt -0.0121 %  verste -0.0275  (standardfeil 0.0006)  alle [ 0.001 -0.008 -0.009 -0.027 -0.017]
+    PP             med korr  snitt +0.0269 %  verste +0.0257  (standardfeil 0.0006)  alle [0.028 0.026 0.027 0.028 0.026]
+### ferdig 37 09:16:54
+### 09:16:54 python -u ntren.py kas 16 P 0,1,2,3,4 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+kas16_P_s0 40.0 s, 842 steg, mse 1.3e-06
+kas16_P_s1 40.0 s, 838 steg, mse 1.3e-06
+kas16_P_s2 40.0 s, 839 steg, mse 5.9e-07
+kas16_P_s3 40.0 s, 840 steg, mse 1.1e-06
+kas16_P_s4 40.0 s, 842 steg, mse 1.4e-06
+### ferdig 38 09:27:03
+### 09:27:04 BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125" "P" natt/korr_kasP.json
+kas n=16: beste SDDP paa froe 7: kas_n16_K5_W52_125, fremsyn 1 kas_n16_K5_W52_125/LA0 14.3262 kas_n16_K5_W52_125/LA1 14.3267
+  froe 37: SDDP 14.3222 (utunet -0.056), flom SDDP 0.0022
+    P              uten      snitt -0.0127 %  verste -0.0269  (standardfeil 0.0011)  alle [-0.013 -0.012 -0.001 -0.011 -0.027]
+    P              med korr  snitt +0.0492 %  verste +0.0468  (standardfeil 0.0011)  alle [0.049 0.05  0.054 0.047 0.047]
+  froe 47: SDDP 14.3348 (utunet -0.057), flom SDDP 0.0022
+    P              uten      snitt -0.0116 %  verste -0.0257  (standardfeil 0.0011)  alle [-0.011 -0.011  0.    -0.01  -0.026]
+    P              med korr  snitt +0.0494 %  verste +0.0472  (standardfeil 0.0010)  alle [0.049 0.05  0.054 0.047 0.047]
+### ferdig 39 09:29:57
+### 09:29:57 python -u ntren.py kas 8 P 0,1,2,3,4 "sek=20,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+kas8_P_s0 20.0 s, 693 steg, mse 4.0e-06
+kas8_P_s1 20.0 s, 693 steg, mse 2.5e-06
+kas8_P_s2 20.0 s, 688 steg, mse 2.1e-06
+kas8_P_s3 20.0 s, 696 steg, mse 1.8e-06
+kas8_P_s4 20.0 s, 691 steg, mse 4.9e-06
+### ferdig 40 09:34:42
+### 09:34:43 python -u ntren.py kas 8 PP 0,1,2,3,4 "sek=40,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+kas8_PP_s0 40.0 s, 1151 steg, mse 1.5e-06
+kas8_PP_s1 40.0 s, 1155 steg, mse 9.6e-07
+kas8_PP_s2 40.0 s, 1153 steg, mse 9.3e-07
+kas8_PP_s3 40.0 s, 1156 steg, mse 7.4e-07
+kas8_PP_s4 40.0 s, 1152 steg, mse 1.1e-06
+### ferdig 41 09:44:17
+### 09:44:17 BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125" "P;PP" natt/korr_kasP.json
+kas n=8: beste SDDP paa froe 7: kas_n8_K5_W52_125, fremsyn 1 kas_n8_K5_W52_125/LA0 14.3193 kas_n8_K9_W52_125/LA0 14.3189 kas_n8_K5_W52_125/LA1 14.3197 kas_n8_K9_W52_125/LA1 14.3191
+  froe 37: SDDP 14.3184 (utunet -0.033), flom SDDP 0.0021
+    P              uten      snitt -0.0240 %  verste -0.0553  (standardfeil 0.0011)  alle [-0.055 -0.011 -0.039 -0.018  0.003]
+    P              med korr  snitt +0.0370 %  verste +0.0196  (standardfeil 0.0009)  alle [0.02  0.04  0.041 0.045 0.04 ]
+    PP             uten      snitt -0.0162 %  verste -0.0317  (standardfeil 0.0011)  alle [-0.032 -0.013 -0.028  0.009 -0.018]
+    PP             med korr  snitt +0.0473 %  verste +0.0417  (standardfeil 0.0009)  alle [0.046 0.049 0.049 0.051 0.042]
+  froe 47: SDDP 14.3376 (utunet -0.034), flom SDDP 0.0021
+    P              uten      snitt -0.0231 %  verste -0.0551  (standardfeil 0.0011)  alle [-0.055 -0.01  -0.038 -0.017  0.005]
+    P              med korr  snitt +0.0375 %  verste +0.0192  (standardfeil 0.0010)  alle [0.019 0.04  0.042 0.045 0.04 ]
+    PP             uten      snitt -0.0153 %  verste -0.0307  (standardfeil 0.0011)  alle [-0.031 -0.012 -0.028  0.01  -0.017]
+    PP             med korr  snitt +0.0480 %  verste +0.0425  (standardfeil 0.0010)  alle [0.047 0.05  0.049 0.051 0.042]
+### ferdig 42 09:46:45
+### 09:46:45 python -u ntren.py par 4 P 0,1,2,3,4 "sek=5,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+par4_P_s0 5.0 s, 379 steg, mse 1.6e-06
+par4_P_s1 5.0 s, 376 steg, mse 7.5e-07
+par4_P_s2 5.0 s, 372 steg, mse 8.5e-07
+par4_P_s3 5.0 s, 368 steg, mse 1.1e-06
+par4_P_s4 5.0 s, 377 steg, mse 9.9e-07
+### ferdig 43 09:47:51
+### 09:47:51 python -u ntren.py par 8 P 0,1,2,3,4 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+par8_P_s0 10.0 s, 597 steg, mse 1.0e-06
+par8_P_s1 10.0 s, 589 steg, mse 9.2e-07
+par8_P_s2 10.0 s, 583 steg, mse 1.1e-06
+par8_P_s3 10.0 s, 584 steg, mse 9.1e-07
+par8_P_s4 10.0 s, 584 steg, mse 9.0e-07
+### ferdig 44 09:50:12
+### 09:50:12 python -u ntren.py par 16 P 0,1,2,3,4 "sek=20,N0=4096,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+par16_P_s0 20.0 s, 684 steg, mse 1.9e-06
+par16_P_s1 20.0 s, 683 steg, mse 1.0e-06
+par16_P_s2 20.0 s, 684 steg, mse 1.1e-06
+par16_P_s3 20.0 s, 684 steg, mse 8.8e-07
+par16_P_s4 20.0 s, 683 steg, mse 7.8e-07
+### ferdig 45 09:54:56
+### 09:54:56 python -u ntren.py par 32 P 0,1,2,3,4 "sek=60,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+par32_P_s0 60.0 s, 835 steg, mse 1.7e-06
+par32_P_s1 60.0 s, 829 steg, mse 1.1e-06
+par32_P_s2 60.0 s, 831 steg, mse 1.0e-06
+par32_P_s3 60.0 s, 831 steg, mse 1.0e-06
+par32_P_s4 60.0 s, 832 steg, mse 7.2e-07
+### ferdig 46 10:09:59
+### 10:09:59 python -u ntun.py kutt/par_n16_K9_W52_125.json kutt/par_n32_K5_W52_125.json
+par_n16_K9_W52_125            479s loest | froe 7: raa 13.5365 tunet 13.5577 (+0.157 %) | tuning 83s [ 0.63  0.99  0.1  -0.01  0.06  0.04  0.72]
+par_n32_K5_W52_125           1307s loest | froe 7: raa 13.4923 tunet 13.5178 (+0.190 %) | tuning 134s [ 0.61  0.98  0.11 -0.05  0.07  0.09  0.7 ]
+### ferdig 47 10:13:40
+### 10:13:40 BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K9_W52_125" "P" natt/korr_par4.json
+par n=4: beste SDDP paa froe 7: par_n4_K9_W52_125, fremsyn 1 par_n4_K9_W52_125/LA0 13.5444 par_n4_K9_W52_125/LA1 13.5445
+  froe 37: SDDP 13.5430 (utunet -0.067), flom SDDP 0.0000
+    P              uten      snitt +0.0524 %  verste +0.0514  (standardfeil 0.0012)  alle [0.052 0.051 0.051 0.055 0.052]
+    P              med korr  snitt +0.0539 %  verste +0.0529  (standardfeil 0.0011)  alle [0.054 0.053 0.053 0.056 0.054]
+  froe 47: SDDP 13.5694 (utunet -0.067), flom SDDP 0.0000
+    P              uten      snitt +0.0517 %  verste +0.0499  (standardfeil 0.0011)  alle [0.052 0.05  0.051 0.054 0.052]
+    P              med korr  snitt +0.0526 %  verste +0.0507  (standardfeil 0.0011)  alle [0.053 0.051 0.052 0.055 0.053]
+### ferdig 48 10:13:52
+### 10:13:53 BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125" "P" natt/korr_par8.json
+par n=8: beste SDDP paa froe 7: par_n8_K5_W52_125, fremsyn 1 par_n8_K5_W52_125/LA0 13.5578 par_n8_K5_W52_125/LA1 13.5582
+  froe 37: SDDP 13.5562 (utunet -0.088), flom SDDP 0.0000
+    P              uten      snitt +0.0675 %  verste +0.0633  (standardfeil 0.0012)  alle [0.069 0.071 0.069 0.063 0.065]
+    P              med korr  snitt +0.0685 %  verste +0.0646  (standardfeil 0.0013)  alle [0.07  0.072 0.07  0.065 0.066]
+  froe 47: SDDP 13.5762 (utunet -0.088), flom SDDP 0.0000
+    P              uten      snitt +0.0666 %  verste +0.0624  (standardfeil 0.0014)  alle [0.068 0.07  0.069 0.062 0.064]
+    P              med korr  snitt +0.0674 %  verste +0.0636  (standardfeil 0.0014)  alle [0.068 0.071 0.069 0.064 0.065]
+### ferdig 49 10:14:08
+### 10:14:08 BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K9_W52_125" "P" natt/korr_par8.json
+par n=16: beste SDDP paa froe 7: par_n16_K5_W52_125, fremsyn 1 par_n16_K5_W52_125/LA0 13.5591 par_n16_K9_W52_125/LA0 13.5577 par_n16_K5_W52_125/LA1 13.5598 par_n16_K9_W52_125/LA1 13.5583
+  froe 37: SDDP 13.5560 (utunet -0.141), flom SDDP 0.0000
+    P              uten      snitt +0.0927 %  verste +0.0879  (standardfeil 0.0013)  alle [0.096 0.091 0.088 0.095 0.093]
+    P              med korr  snitt +0.0941 %  verste +0.0896  (standardfeil 0.0013)  alle [0.096 0.093 0.09  0.097 0.095]
+  froe 47: SDDP 13.5680 (utunet -0.140), flom SDDP 0.0000
+    P              uten      snitt +0.0938 %  verste +0.0888  (standardfeil 0.0012)  alle [0.097 0.093 0.089 0.096 0.094]
+    P              med korr  snitt +0.0952 %  verste +0.0905  (standardfeil 0.0012)  alle [0.097 0.094 0.09  0.098 0.096]
+### ferdig 50 10:14:31
+### 10:14:31 BANER=2048 python -u nslutt.py par 32 37,47 "par_n32_K5_W52_125" "P" natt/korr_par8.json
+par n=32: beste SDDP paa froe 7: par_n32_K5_W52_125, fremsyn 1 par_n32_K5_W52_125/LA0 13.5178 par_n32_K5_W52_125/LA1 13.5187
+  froe 37: SDDP 13.5556 (utunet -0.177), flom SDDP 0.0000
+    P              uten      snitt +0.1086 %  verste +0.0666  (standardfeil 0.0020)  alle [0.111 0.123 0.119 0.123 0.067]
+    P              med korr  snitt +0.1146 %  verste +0.0796  (standardfeil 0.0020)  alle [0.116 0.126 0.124 0.127 0.08 ]
+  froe 47: SDDP 13.5550 (utunet -0.179), flom SDDP 0.0000
+    P              uten      snitt +0.1070 %  verste +0.0643  (standardfeil 0.0021)  alle [0.109 0.121 0.118 0.122 0.064]
+    P              med korr  snitt +0.1128 %  verste +0.0757  (standardfeil 0.0021)  alle [0.115 0.125 0.123 0.125 0.076]
+### ferdig 51 10:15:04
+### 10:15:04 BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125" "cpuP60;cpuP180" natt/korr_kasP.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K5_W52_125, fremsyn 1 kas_n4_K5_W52_125/LA0 14.2848 kas_n4_K5_W52_125/LA1 14.2851
+  froe 37: SDDP 14.2836 (utunet -0.022), flom SDDP 0.0024
+    cpuP60         uten      snitt -0.0894 %  verste -0.2057  (standardfeil 0.0009)  alle [ 0.003 -0.206 -0.139 -0.045 -0.06 ]
+    cpuP60         med korr  snitt +0.0030 %  verste -0.0059  (standardfeil 0.0008)  alle [ 0.016 -0.001 -0.006  0.01  -0.005]
+    cpuP180        uten      snitt -0.0228 %  verste -0.0419  (standardfeil 0.0008)  alle [-0.025  0.001 -0.024 -0.024 -0.042]
+    cpuP180        med korr  snitt +0.0231 %  verste +0.0195  (standardfeil 0.0007)  alle [0.025 0.019 0.021 0.025 0.024]
+  froe 47: SDDP 14.3106 (utunet -0.022), flom SDDP 0.0024
+    cpuP60         uten      snitt -0.0860 %  verste -0.2031  (standardfeil 0.0010)  alle [ 0.007 -0.203 -0.135 -0.041 -0.058]
+    cpuP60         med korr  snitt +0.0052 %  verste -0.0037  (standardfeil 0.0008)  alle [ 0.02  -0.    -0.004  0.014 -0.004]
+    cpuP180        uten      snitt -0.0200 %  verste -0.0398  (standardfeil 0.0009)  alle [-0.022  0.005 -0.022 -0.021 -0.04 ]
+    cpuP180        med korr  snitt +0.0255 %  verste +0.0219  (standardfeil 0.0008)  alle [0.027 0.022 0.024 0.028 0.027]
+### ferdig 52 10:16:03
+### 10:16:03 BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K9_W52_125" "cpu30;cpu60;cpu180" natt/korr_par4.json
+par n=4: beste SDDP paa froe 7: par_n4_K9_W52_125, fremsyn 1 par_n4_K9_W52_125/LA0 13.5444 par_n4_K9_W52_125/LA1 13.5445
+  froe 37: SDDP 13.5430 (utunet -0.067), flom SDDP 0.0000
+    cpu30          uten      snitt +0.0458 %  verste +0.0440  (standardfeil 0.0011)  alle [0.044 0.047 0.048 0.046 0.044]
+    cpu30          med korr  snitt +0.0461 %  verste +0.0439  (standardfeil 0.0011)  alle [0.045 0.046 0.048 0.047 0.044]
+    cpu60          uten      snitt +0.0500 %  verste +0.0478  (standardfeil 0.0012)  alle [0.053 0.05  0.048]
+    cpu60          med korr  snitt +0.0514 %  verste +0.0501  (standardfeil 0.0012)  alle [0.054 0.05  0.05 ]
+    cpu180         uten      snitt +0.0517 %  verste +0.0496  (standardfeil 0.0012)  alle [0.055 0.05  0.05 ]
+    cpu180         med korr  snitt +0.0529 %  verste +0.0508  (standardfeil 0.0011)  alle [0.056 0.051 0.052]
+  froe 47: SDDP 13.5694 (utunet -0.067), flom SDDP 0.0000
+    cpu30          uten      snitt +0.0449 %  verste +0.0427  (standardfeil 0.0011)  alle [0.043 0.045 0.047 0.046 0.043]
+    cpu30          med korr  snitt +0.0448 %  verste +0.0420  (standardfeil 0.0011)  alle [0.044 0.044 0.046 0.047 0.042]
+    cpu60          uten      snitt +0.0492 %  verste +0.0470  (standardfeil 0.0011)  alle [0.052 0.049 0.047]
+    cpu60          med korr  snitt +0.0501 %  verste +0.0487  (standardfeil 0.0011)  alle [0.052 0.049 0.049]
+    cpu180         uten      snitt +0.0512 %  verste +0.0495  (standardfeil 0.0011)  alle [0.054 0.05  0.05 ]
+    cpu180         med korr  snitt +0.0519 %  verste +0.0502  (standardfeil 0.0011)  alle [0.055 0.05  0.051]
+### ferdig 53 10:16:22
+### 10:16:22 BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125" "cpu90;cpu180" natt/korr_par8.json
+par n=8: beste SDDP paa froe 7: par_n8_K5_W52_125, fremsyn 1 par_n8_K5_W52_125/LA0 13.5578 par_n8_K5_W52_125/LA1 13.5582
+  froe 37: SDDP 13.5562 (utunet -0.088), flom SDDP 0.0000
+    cpu90          uten      snitt +0.0554 %  verste +0.0446  (standardfeil 0.0012)  alle [0.045 0.053 0.059 0.06  0.061]
+    cpu90          med korr  snitt +0.0561 %  verste +0.0455  (standardfeil 0.0012)  alle [0.045 0.054 0.059 0.06  0.061]
+    cpu180         uten      snitt +0.0616 %  verste +0.0579  (standardfeil 0.0012)  alle [0.058 0.061 0.066]
+    cpu180         med korr  snitt +0.0620 %  verste +0.0580  (standardfeil 0.0012)  alle [0.058 0.062 0.066]
+  froe 47: SDDP 13.5762 (utunet -0.088), flom SDDP 0.0000
+    cpu90          uten      snitt +0.0546 %  verste +0.0439  (standardfeil 0.0013)  alle [0.044 0.053 0.058 0.059 0.06 ]
+    cpu90          med korr  snitt +0.0551 %  verste +0.0446  (standardfeil 0.0013)  alle [0.045 0.053 0.057 0.059 0.061]
+    cpu180         uten      snitt +0.0609 %  verste +0.0573  (standardfeil 0.0013)  alle [0.057 0.061 0.065]
+    cpu180         med korr  snitt +0.0612 %  verste +0.0574  (standardfeil 0.0013)  alle [0.057 0.061 0.065]
+### ferdig 54 10:16:42
+### 10:16:42 BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125" "cpuP400" natt/korr_kasP.json
+kas n=8: beste SDDP paa froe 7: kas_n8_K5_W52_125, fremsyn 1 kas_n8_K5_W52_125/LA0 14.3193 kas_n8_K5_W52_125/LA1 14.3197
+  froe 37: SDDP 14.3184 (utunet -0.033), flom SDDP 0.0021
+    cpuP400        uten      snitt -0.0042 %  verste -0.0265  (standardfeil 0.0010)  alle [-0.026  0.001 -0.    -0.     0.004]
+    cpuP400        med korr  snitt +0.0447 %  verste +0.0402  (standardfeil 0.0009)  alle [0.045 0.047 0.047 0.04  0.044]
+  froe 47: SDDP 14.3376 (utunet -0.034), flom SDDP 0.0021
+    cpuP400        uten      snitt -0.0035 %  verste -0.0256  (standardfeil 0.0011)  alle [-0.026  0.002  0.001  0.     0.005]
+    cpuP400        med korr  snitt +0.0451 %  verste +0.0403  (standardfeil 0.0010)  alle [0.045 0.048 0.048 0.04  0.044]
+### ferdig 55 10:17:54
+### 10:17:54 python -u ntren.py kas 32 P 0,1,2,3,4 "sek=150,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+kas32_P_s0 150.0 s, 1531 steg, mse 1.4e-06
+kas32_P_s1 150.1 s, 1533 steg, mse 6.7e-07
+kas32_P_s2 150.1 s, 1539 steg, mse 1.1e-06
+kas32_P_s3 150.1 s, 1537 steg, mse 1.2e-06
+kas32_P_s4 150.1 s, 1536 steg, mse 1.3e-06
+### ferdig 56 10:57:45
+### 10:57:45 python -u ntun.py kutt/kas_n32_K5_W52_125.json
+kas_n32_K5_W52_125           1287s loest | froe 7: raa 14.2798 tunet 14.2929 (+0.092 %) | tuning 1225s [ 0.76  0.4   1.02  0.08 -0.13  0.12 -0.12  0.34 -0.03 -0.07 -0.12]
+### ferdig 57 11:18:13
+### 11:18:13 BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125" "P" natt/korr_kasP.json
+kas n=32: beste SDDP paa froe 7: kas_n32_K5_W52_125, fremsyn 1 kas_n32_K5_W52_125/LA0 14.2929 kas_n32_K5_W52_125/LA1 14.2935
+  froe 37: SDDP 14.3362 (utunet -0.092), flom SDDP 0.0019
+    P              uten      snitt -0.0420 %  verste -0.0552  (standardfeil 0.0011)  alle [-0.055 -0.029 -0.049 -0.028 -0.048]
+    P              med korr  snitt +0.0368 %  verste +0.0247  (standardfeil 0.0010)  alle [0.025 0.045 0.037 0.042 0.035]
+  froe 47: SDDP 14.3342 (utunet -0.092), flom SDDP 0.0019
+    P              uten      snitt -0.0420 %  verste -0.0553  (standardfeil 0.0011)  alle [-0.055 -0.029 -0.049 -0.028 -0.048]
+    P              med korr  snitt +0.0370 %  verste +0.0245  (standardfeil 0.0010)  alle [0.025 0.045 0.037 0.043 0.035]
+### ferdig 58 11:25:19
+### 11:25:19 python -u ntun.py kutt/kas_n4_K9_W52_b0.3_1_125.json kutt/kas_n4_K9_W52_b0.5_1.5_125.json
+kas_n4_K9_W52_b0.3_1_125      272s loest | froe 7: raa 15.4570 tunet 15.4601 (+0.020 %) | tuning 105s [ 0.55  0.74  1.02  0.04 -0.13 -0.01 -0.06  0.17 -0.04  0.06  0.02]
+kas_n4_K9_W52_b0.5_1.5_125    243s loest | froe 7: raa 16.4278 tunet 16.4319 (+0.025 %) | tuning 122s [ 0.53  0.76  1.07  0.04 -0.14 -0.   -0.06  0.19 -0.07  0.04  0.03]
+### ferdig 59 11:29:10
+### 11:29:10 BETA=.3,1. python -u ntren.py kas 4 Pb1 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+kas4_Pb1_s0 30.0 s, 1444 steg, mse 6.1e-07
+kas4_Pb1_s1 30.0 s, 1435 steg, mse 6.4e-07
+kas4_Pb1_s2 30.0 s, 1438 steg, mse 8.3e-07
+kas4_Pb1_s3 30.0 s, 1434 steg, mse 4.5e-07
+kas4_Pb1_s4 30.0 s, 1434 steg, mse 5.3e-07
+### ferdig 60 11:36:28
+### 11:36:28 BETA=.3,1. python -u nkorr.py kas 4 nett/kas4_Pb1_s0.npy
+   gen 0 best +0.0127 snitt +0.0000
+   gen 1 best +0.0166 snitt +0.0138
+   gen 2 best +0.0166 snitt +0.0165
+   gen 3 best +0.0176 snitt +0.0171
+   gen 4 best +0.0180 snitt +0.0180
+   gen 5 best +0.0181 snitt +0.0180
+kas4_Pb1_s0 +0.0182 % [-0.004  0.813  0.982  0.005 -0.079  0.002 -0.029  0.011 -0.048  0.006
+ -0.028]
+### ferdig 61 11:40:00
+### 11:40:00 BETA=.3,1. python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.3_1_125" "Pb1" natt/korr_kas4_Pb1_s0.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K9_W52_b0.3_1_125, fremsyn 1 kas_n4_K9_W52_b0.3_1_125/LA0 15.4601 kas_n4_K9_W52_b0.3_1_125/LA1 15.4605
+  froe 37: SDDP 15.4887 (utunet -0.017), flom SDDP 0.0065
+    Pb1            uten      snitt +0.0117 %  verste +0.0062  (standardfeil 0.0007)  alle [0.018 0.014 0.006 0.006 0.014]
+    Pb1            med korr  snitt +0.0353 %  verste +0.0349  (standardfeil 0.0006)  alle [0.036 0.035 0.035 0.035 0.035]
+  froe 47: SDDP 15.4768 (utunet -0.017), flom SDDP 0.0065
+    Pb1            uten      snitt +0.0109 %  verste +0.0054  (standardfeil 0.0007)  alle [0.017 0.013 0.006 0.005 0.013]
+    Pb1            med korr  snitt +0.0347 %  verste +0.0343  (standardfeil 0.0006)  alle [0.035 0.035 0.035 0.035 0.034]
+### ferdig 62 11:41:22
+### 11:41:22 BETA=.5,1.5 python -u ntren.py kas 4 Pb15 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,tau=.3"
+kas4_Pb15_s0 30.0 s, 1422 steg, mse 6.0e-07
+kas4_Pb15_s1 30.0 s, 1414 steg, mse 1.0e-06
+kas4_Pb15_s2 30.0 s, 1411 steg, mse 6.4e-07
+kas4_Pb15_s3 30.0 s, 1414 steg, mse 1.0e-06
+kas4_Pb15_s4 30.0 s, 1413 steg, mse 6.7e-07
+### ferdig 63 11:48:36
+### 11:48:36 BETA=.5,1.5 python -u nkorr.py kas 4 nett/kas4_Pb15_s0.npy
+   gen 0 best +0.0065 snitt +0.0000
+   gen 1 best +0.0124 snitt +0.0085
+   gen 2 best +0.0129 snitt +0.0111
+   gen 3 best +0.0135 snitt +0.0128
+   gen 4 best +0.0137 snitt +0.0137
+   gen 5 best +0.0139 snitt +0.0138
+kas4_Pb15_s0 +0.0140 % [-0.004  0.801  0.987  0.013 -0.107  0.001 -0.033  0.009 -0.056  0.006
+ -0.028]
+### ferdig 64 11:52:25
+### 11:52:25 BETA=.5,1.5 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.5_1.5_125" "Pb15" natt/korr_kas4_Pb15_s0.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K9_W52_b0.5_1.5_125, fremsyn 1 kas_n4_K9_W52_b0.5_1.5_125/LA0 16.4319 kas_n4_K9_W52_b0.5_1.5_125/LA1 16.4323
+  froe 37: SDDP 16.4641 (utunet -0.024), flom SDDP 0.0161
+    Pb15           uten      snitt +0.0118 %  verste +0.0025  (standardfeil 0.0006)  alle [0.017 0.006 0.018 0.003 0.016]
+    Pb15           med korr  snitt +0.0299 %  verste +0.0290  (standardfeil 0.0006)  alle [0.03  0.029 0.03  0.03  0.03 ]
+  froe 47: SDDP 16.4509 (utunet -0.023), flom SDDP 0.0161
+    Pb15           uten      snitt +0.0122 %  verste +0.0033  (standardfeil 0.0007)  alle [0.017 0.006 0.019 0.003 0.016]
+    Pb15           med korr  snitt +0.0304 %  verste +0.0295  (standardfeil 0.0006)  alle [0.031 0.029 0.031 0.03  0.031]
+### ferdig 65 11:53:53
+### 11:53:53 python -u npareto.py par 4
+par_n4_K5_W52 sveip   5  1 kjerne 6 s  tunet -0.110 %  utunet -0.290 %
+par_n4_K5_W52 sveip   8  1 kjerne 9 s  tunet -0.081 %  utunet -0.238 %
+par_n4_K5_W52 sveip  12  1 kjerne 15 s  tunet -0.048 %  utunet -0.167 %
+par_n4_K5_W52 sveip  18  1 kjerne 24 s  tunet -0.032 %  utunet -0.150 %
+par_n4_K5_W52 sveip  25  1 kjerne 38 s  tunet -0.024 %  utunet -0.133 %
+par_n4_K5_W52 sveip  40  1 kjerne 68 s  tunet -0.021 %  utunet -0.119 %
+par_n4_K5_W52 sveip  60  1 kjerne 112 s  tunet -0.007 %  utunet -0.089 %
+par_n4_K5_W52 sveip  90  1 kjerne 191 s  tunet -0.002 %  utunet -0.074 %
+par_n4_K5_W52 sveip 125  1 kjerne 288 s  tunet +0.000 %  utunet -0.069 %
+### ferdig 66 11:54:13
+### 11:54:13 python -u npareto.py kas 4
+kas_n4_K5_W52 sveip   5  1 kjerne 5 s  tunet -0.513 %  utunet -0.662 %
+kas_n4_K5_W52 sveip   8  1 kjerne 8 s  tunet -0.232 %  utunet -0.297 %
+kas_n4_K5_W52 sveip  12  1 kjerne 12 s  tunet -0.076 %  utunet -0.107 %
+kas_n4_K5_W52 sveip  18  1 kjerne 20 s  tunet -0.055 %  utunet -0.084 %
+kas_n4_K5_W52 sveip  25  1 kjerne 30 s  tunet -0.046 %  utunet -0.076 %
+kas_n4_K5_W52 sveip  40  1 kjerne 52 s  tunet -0.017 %  utunet -0.044 %
+kas_n4_K5_W52 sveip  60  1 kjerne 82 s  tunet -0.012 %  utunet -0.033 %
+kas_n4_K5_W52 sveip  90  1 kjerne 128 s  tunet -0.001 %  utunet -0.030 %
+kas_n4_K5_W52 sveip 125  1 kjerne 186 s  tunet +0.000 %  utunet -0.022 %
+### ferdig 67 11:55:01
+### 11:55:01 python -u npareto.py par 8
+par_n8_K5_W52 sveip   5  1 kjerne 12 s  tunet -0.587 %  utunet -0.783 %
+par_n8_K5_W52 sveip   8  1 kjerne 19 s  tunet -0.117 %  utunet -0.326 %
+par_n8_K5_W52 sveip  12  1 kjerne 29 s  tunet -0.084 %  utunet -0.241 %
+par_n8_K5_W52 sveip  18  1 kjerne 47 s  tunet -0.053 %  utunet -0.197 %
+par_n8_K5_W52 sveip  25  1 kjerne 69 s  tunet -0.029 %  utunet -0.161 %
+par_n8_K5_W52 sveip  40  1 kjerne 118 s  tunet -0.027 %  utunet -0.159 %
+par_n8_K5_W52 sveip  60  1 kjerne 189 s  tunet -0.020 %  utunet -0.152 %
+par_n8_K5_W52 sveip  90  1 kjerne 304 s  tunet -0.006 %  utunet -0.108 %
+par_n8_K5_W52 sveip 125  1 kjerne 461 s  tunet +0.000 %  utunet -0.088 %
+### ferdig 68 11:55:29
+### 11:55:29 python -u npareto.py kas 8
+kas_n8_K5_W52 sveip   5  1 kjerne 13 s  tunet -0.726 %  utunet -0.855 %
+kas_n8_K5_W52 sveip   8  1 kjerne 19 s  tunet -0.217 %  utunet -0.279 %
+kas_n8_K5_W52 sveip  12  1 kjerne 30 s  tunet -0.052 %  utunet -0.105 %
+kas_n8_K5_W52 sveip  18  1 kjerne 49 s  tunet -0.053 %  utunet -0.091 %
+kas_n8_K5_W52 sveip  25  1 kjerne 70 s  tunet -0.064 %  utunet -0.101 %
+kas_n8_K5_W52 sveip  40  1 kjerne 119 s  tunet -0.018 %  utunet -0.074 %
+kas_n8_K5_W52 sveip  60  1 kjerne 188 s  tunet -0.012 %  utunet -0.046 %
+kas_n8_K5_W52 sveip  90  1 kjerne 305 s  tunet -0.003 %  utunet -0.037 %
+kas_n8_K5_W52 sveip 125  1 kjerne 446 s  tunet +0.000 %  utunet -0.033 %
+### ferdig 69 11:56:57
+### 11:56:57 python -u ntun.py kutt/kas_n16_K9_W52_125.json
+kas_n16_K9_W52_125            487s loest | froe 7: raa 14.3166 tunet 14.3254 (+0.061 %) | tuning 481s [ 0.68  0.5   1.01  0.06 -0.13  0.05 -0.12  0.26 -0.01 -0.04 -0.05]
+### ferdig 70 12:05:02
+### 12:05:02 python -u ntren.py kas 16 PP 0,1,2,3,4 "sek=80,N0=6144,N1=12288,adv=2,lslutt=1e-5,tau=.3"
+### ferdig 71 12:07:57
+### 12:07:57 python -u ntren.py par 4 F 0,1,2 "sek=5,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+par4_F_s0 5.0 s, 358 steg, mse 8.5e-07
+par4_F_s1 5.0 s, 366 steg, mse 9.1e-07
+par4_F_s2 5.0 s, 363 steg, mse 7.6e-07
+### ferdig 72 12:08:16
+### 12:08:16 python -u ntren.py par 8 F 0,1,2 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+par8_F_s0 10.0 s, 576 steg, mse 2.0e-06
+par8_F_s1 10.0 s, 578 steg, mse 1.2e-06
+par8_F_s2 10.0 s, 564 steg, mse 1.1e-06
+### ferdig 73 12:08:51
+### 12:08:51 python -u ntren.py par 16 F 0,1 "sek=20,N0=4096,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+par16_F_s0 20.0 s, 658 steg, mse 9.1e-07
+par16_F_s1 20.0 s, 662 steg, mse 1.1e-06
+### ferdig 74 12:09:35
+### 12:09:35 python -u ntren.py par 32 F 0 "sek=60,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+par32_F_s0 60.0 s, 813 steg, mse 5.5e-07
+### ferdig 75 12:10:40
+### 12:10:40 python -u ntren.py kas 4 F 0,1,2 "sek=10,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+kas4_F_s0 10.0 s, 557 steg, mse 2.1e-06
+kas4_F_s1 10.0 s, 558 steg, mse 2.1e-06
+kas4_F_s2 10.0 s, 553 steg, mse 1.4e-06
+### ferdig 76 12:11:15
+### 12:11:15 python -u ntren.py kas 8 F 0,1,2 "sek=20,N0=4096,N1=6144,lslutt=1e-5,tau=.3"
+kas8_F_s0 20.0 s, 700 steg, mse 1.2e-06
+kas8_F_s1 20.0 s, 699 steg, mse 1.2e-06
+kas8_F_s2 20.0 s, 694 steg, mse 2.9e-06
+### ferdig 77 12:12:19
+### 12:12:19 python -u ntren.py kas 16 F 0,1 "sek=40,N0=6144,N1=6144,adv=2,lslutt=1e-5,tau=.3"
+kas16_F_s0 40.0 s, 834 steg, mse 1.6e-06
+kas16_F_s1 40.0 s, 829 steg, mse 2.0e-06
+### ferdig 78 12:13:45
+### 12:13:45 python -u ntren.py kas 32 F 0 "sek=150,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"
+kas32_F_s0 150.0 s, 1496 steg, mse 1.3e-06
+### ferdig 79 12:16:21
+### 12:16:21 GEN=3 python -u ntun.py kutt/par_n16_K5_W52_250.json kutt/kas_n16_K5_W52_250.json
+par_n16_K5_W52_250            719s loest | froe 7: raa 13.5463 tunet 13.5628 (+0.122 %) | tuning 18s [ 0.65  0.99  0.09 -0.02  0.04  0.04  0.69]
+kas_n16_K5_W52_250            672s loest | froe 7: raa 14.3222 tunet 14.3303 (+0.057 %) | tuning 74s [ 0.73  0.44  1.02  0.05 -0.13  0.09 -0.09  0.3   0.01 -0.05 -0.13]
+### ferdig 80 12:17:58
+### 12:17:58 BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K5_W52_250" "P;F" natt/korr_par8.json
+par n=16: beste SDDP paa froe 7: par_n16_K5_W52_250, fremsyn 1 par_n16_K5_W52_125/LA0 13.5613 par_n16_K5_W52_250/LA0 13.5628 par_n16_K5_W52_125/LA1 13.5619 par_n16_K5_W52_250/LA1 13.5634
+  froe 37: SDDP 13.5586 (utunet -0.121), flom SDDP 0.0000
+    P              uten      snitt +0.0842 %  verste +0.0793  (standardfeil 0.0013)  alle [0.087 0.083 0.079 0.086 0.085]
+    P              med korr  snitt +0.0857 %  verste +0.0810  (standardfeil 0.0013)  alle [0.088 0.085 0.081 0.088 0.087]
+    F              uten      snitt +0.0801 %  verste +0.0775  (standardfeil 0.0013)  alle [0.078 0.083]
+    F              med korr  snitt +0.0816 %  verste +0.0792  (standardfeil 0.0013)  alle [0.079 0.084]
+  froe 47: SDDP 13.5636 (utunet -0.119), flom SDDP 0.0000
+    P              uten      snitt +0.0817 %  verste +0.0769  (standardfeil 0.0012)  alle [0.085 0.08  0.077 0.084 0.082]
+    P              med korr  snitt +0.0831 %  verste +0.0786  (standardfeil 0.0012)  alle [0.085 0.082 0.079 0.086 0.084]
+    F              uten      snitt +0.0773 %  verste +0.0749  (standardfeil 0.0012)  alle [0.075 0.08 ]
+    F              med korr  snitt +0.0788 %  verste +0.0765  (standardfeil 0.0012)  alle [0.076 0.081]
+### ferdig 81 12:18:15
+### 12:18:15 BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125;kas_n16_K9_W52_125;kas_n16_K5_W52_250" "P;F" natt/korr_kasP.json
+kas n=16: beste SDDP paa froe 7: kas_n16_K5_W52_250, fremsyn 1 kas_n16_K5_W52_125/LA0 14.3272 kas_n16_K9_W52_125/LA0 14.3266 kas_n16_K5_W52_250/LA0 14.3303 kas_n16_K5_W52_125/LA1 14.3277 kas_n16_K9_W52_125/LA1 14.3270 kas_n16_K5_W52_250/LA1 14.3307
+  froe 37: SDDP 14.3273 (utunet -0.051), flom SDDP 0.0019
+    P              uten      snitt -0.0328 %  verste -0.0468  (standardfeil 0.0008)  alle [-0.033 -0.032 -0.021 -0.031 -0.047]
+    P              med korr  snitt +0.0288 %  verste +0.0266  (standardfeil 0.0007)  alle [0.028 0.029 0.034 0.027 0.027]
+    F              uten      snitt -0.0362 %  verste -0.0397  (standardfeil 0.0008)  alle [-0.04  -0.033]
+    F              med korr  snitt +0.0278 %  verste +0.0266  (standardfeil 0.0007)  alle [0.027 0.029]
+  froe 47: SDDP 14.3315 (utunet -0.048), flom SDDP 0.0019
+    P              uten      snitt -0.0336 %  verste -0.0475  (standardfeil 0.0008)  alle [-0.034 -0.033 -0.021 -0.032 -0.048]
+    P              med korr  snitt +0.0278 %  verste +0.0255  (standardfeil 0.0007)  alle [0.027 0.028 0.033 0.025 0.026]
+    F              uten      snitt -0.0375 %  verste -0.0407  (standardfeil 0.0007)  alle [-0.041 -0.034]
+    F              med korr  snitt +0.0265 %  verste +0.0255  (standardfeil 0.0006)  alle [0.026 0.027]
+### ferdig 82 12:19:57
+### 12:19:57 GEN=3 python -u ntun.py kutt/par_n32_K5_W52_250.json
+par_n32_K5_W52_250           3103s loest | froe 7: raa 13.4868 tunet 13.5068 (+0.148 %) | tuning 46s [ 0.59  0.97  0.1  -0.05  0.06  0.1   0.69]
+### ferdig 83 12:20:47
+### 12:20:47 BANER=2048 python -u nslutt.py par 32 37,47 "par_n32_K5_W52_125;par_n32_K5_W52_250" "P;F" natt/korr_par8.json
+par n=32: beste SDDP paa froe 7: par_n32_K5_W52_250, fremsyn 1 par_n32_K5_W52_125/LA0 13.5027 par_n32_K5_W52_250/LA0 13.5068 par_n32_K5_W52_125/LA1 13.5035 par_n32_K5_W52_250/LA1 13.5076
+  froe 37: SDDP 13.5589 (utunet -0.138), flom SDDP 0.0000
+    P              uten      snitt +0.0773 %  verste +0.0302  (standardfeil 0.0018)  alle [0.081 0.092 0.09  0.093 0.03 ]
+    P              med korr  snitt +0.0840 %  verste +0.0466  (standardfeil 0.0017)  alle [0.086 0.096 0.094 0.097 0.047]
+    F              uten      snitt +0.0986 %  verste +0.0986  (standardfeil 0.0014)  alle [0.099]
+    F              med korr  snitt +0.1021 %  verste +0.1021  (standardfeil 0.0014)  alle [0.102]
+  froe 47: SDDP 13.5417 (utunet -0.143), flom SDDP 0.0000
+    P              uten      snitt +0.0763 %  verste +0.0303  (standardfeil 0.0019)  alle [0.079 0.091 0.089 0.092 0.03 ]
+    P              med korr  snitt +0.0832 %  verste +0.0464  (standardfeil 0.0018)  alle [0.085 0.096 0.093 0.096 0.046]
+    F              uten      snitt +0.0976 %  verste +0.0976  (standardfeil 0.0015)  alle [0.098]
+    F              med korr  snitt +0.1014 %  verste +0.1014  (standardfeil 0.0015)  alle [0.101]
+### ferdig 84 12:21:20
+### 12:21:20 BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K9_W52_125" "F" natt/korr_par4.json
+par n=4: beste SDDP paa froe 7: par_n4_K9_W52_125, fremsyn 1 par_n4_K9_W52_125/LA0 13.5402 par_n4_K9_W52_125/LA1 13.5402
+  froe 37: SDDP 13.5694 (utunet -0.067), flom SDDP 0.0000
+    F              uten      snitt +0.0525 %  verste +0.0504  (standardfeil 0.0012)  alle [0.054 0.05  0.053]
+    F              med korr  snitt +0.0530 %  verste +0.0512  (standardfeil 0.0011)  alle [0.054 0.051 0.054]
+  froe 47: SDDP 13.5632 (utunet -0.068), flom SDDP 0.0000
+    F              uten      snitt +0.0545 %  verste +0.0525  (standardfeil 0.0012)  alle [0.056 0.052 0.055]
+    F              med korr  snitt +0.0549 %  verste +0.0532  (standardfeil 0.0012)  alle [0.056 0.053 0.056]
+### ferdig 85 12:21:28
+### 12:21:28 BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125" "F" natt/korr_par8.json
+par n=8: beste SDDP paa froe 7: par_n8_K5_W52_125, fremsyn 1 par_n8_K5_W52_125/LA0 13.5593 par_n8_K5_W52_125/LA1 13.5597
+  froe 37: SDDP 13.5580 (utunet -0.085), flom SDDP 0.0000
+    F              uten      snitt +0.0626 %  verste +0.0591  (standardfeil 0.0011)  alle [0.059 0.065 0.063]
+    F              med korr  snitt +0.0636 %  verste +0.0602  (standardfeil 0.0011)  alle [0.06  0.066 0.064]
+  froe 47: SDDP 13.5642 (utunet -0.086), flom SDDP 0.0000
+    F              uten      snitt +0.0632 %  verste +0.0599  (standardfeil 0.0012)  alle [0.06  0.066 0.064]
+    F              med korr  snitt +0.0642 %  verste +0.0611  (standardfeil 0.0012)  alle [0.061 0.067 0.065]
+### ferdig 86 12:21:38
+### 12:21:38 BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125" "F" natt/korr_kasP.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K5_W52_125, fremsyn 1 kas_n4_K5_W52_125/LA0 14.2804 kas_n4_K5_W52_125/LA1 14.2806
+  froe 37: SDDP 14.3127 (utunet -0.021), flom SDDP 0.0024
+    F              uten      snitt +0.0067 %  verste +0.0046  (standardfeil 0.0009)  alle [0.009 0.007 0.005]
+    F              med korr  snitt +0.0278 %  verste +0.0266  (standardfeil 0.0008)  alle [0.028 0.028 0.027]
+  froe 47: SDDP 14.3033 (utunet -0.022), flom SDDP 0.0024
+    F              uten      snitt +0.0080 %  verste +0.0061  (standardfeil 0.0010)  alle [0.01  0.008 0.006]
+    F              med korr  snitt +0.0282 %  verste +0.0273  (standardfeil 0.0009)  alle [0.029 0.029 0.027]
+### ferdig 87 12:21:52
+### 12:21:52 BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125" "F" natt/korr_kasP.json
+kas n=8: beste SDDP paa froe 7: kas_n8_K5_W52_125, fremsyn 1 kas_n8_K5_W52_125/LA0 14.3214 kas_n8_K9_W52_125/LA0 14.3211 kas_n8_K5_W52_125/LA1 14.3218 kas_n8_K9_W52_125/LA1 14.3213
+  froe 37: SDDP 14.3185 (utunet -0.033), flom SDDP 0.0021
+    F              uten      snitt -0.0109 %  verste -0.0379  (standardfeil 0.0010)  alle [-0.011 -0.038  0.016]
+    F              med korr  snitt +0.0449 %  verste +0.0433  (standardfeil 0.0010)  alle [0.045 0.043 0.047]
+  froe 47: SDDP 14.3243 (utunet -0.033), flom SDDP 0.0021
+    F              uten      snitt -0.0103 %  verste -0.0377  (standardfeil 0.0010)  alle [-0.01  -0.038  0.017]
+    F              med korr  snitt +0.0450 %  verste +0.0434  (standardfeil 0.0010)  alle [0.045 0.043 0.047]
+### ferdig 88 12:22:22
+### 12:22:22 MY=400 BANER=1024 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125" "P" natt/korr_kasP.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K5_W52_125, fremsyn 1 kas_n4_K5_W52_125/LA0 14.1994 kas_n4_K5_W52_125/LA1 14.1995
+  froe 37: SDDP 14.2161 (utunet -0.017), flom SDDP 0.0022
+    P              uten      snitt -0.0095 %  verste -0.0369  (standardfeil 0.0012)  alle [-0.011 -0.012 -0.037  0.009  0.004]
+    P              med korr  snitt +0.0253 %  verste +0.0247  (standardfeil 0.0010)  alle [0.026 0.025 0.026 0.025 0.025]
+  froe 47: SDDP 14.2246 (utunet -0.017), flom SDDP 0.0023
+    P              uten      snitt -0.0078 %  verste -0.0363  (standardfeil 0.0013)  alle [-0.008 -0.01  -0.036  0.01   0.005]
+    P              med korr  snitt +0.0267 %  verste +0.0259  (standardfeil 0.0011)  alle [0.028 0.026 0.027 0.027 0.026]
+### ferdig 89 12:23:00
+### 12:23:00 python -u simsjekk.py kas 32 nett/kas32_P_s0.npy
+nett/kas32_P_s0.npy LA0 maks 2e-05 snitt 1e-09 LA1 maks 7e-06 snitt 2e-07
+### ferdig 90 12:23:09
+### 12:23:09 python -u npareto.py par 16
+par_n16_K5_W52 sveip   5  1 kjerne 38 s  tunet -0.637 %  utunet -1.048 %
+par_n16_K5_W52 sveip   8  1 kjerne 59 s  tunet -0.589 %  utunet -1.177 %
+par_n16_K5_W52 sveip  12  1 kjerne 93 s  tunet -0.241 %  utunet -0.478 %
+par_n16_K5_W52 sveip  18  1 kjerne 138 s  tunet -0.111 %  utunet -0.357 %
+par_n16_K5_W52 sveip  25  1 kjerne 189 s  tunet -0.126 %  utunet -0.397 %
+par_n16_K5_W52 sveip  40  1 kjerne 299 s  tunet -0.086 %  utunet -0.323 %
+par_n16_K5_W52 sveip  60  1 kjerne - s  tunet -0.033 %  utunet -0.209 %
+par_n16_K5_W52 sveip  90  1 kjerne - s  tunet -0.025 %  utunet -0.179 %
+par_n16_K5_W52 sveip 125  1 kjerne - s  tunet +0.000 %  utunet -0.142 %
+### ferdig 91 12:23:27
+### 12:23:27 python -u npareto.py kas 16
+kas_n16_K5_W52 sveip   5  1 kjerne 41 s  tunet -1.724 %  utunet -1.952 %
+kas_n16_K5_W52 sveip   8  1 kjerne 63 s  tunet -1.304 %  utunet -1.812 %
+kas_n16_K5_W52 sveip  12  1 kjerne 95 s  tunet -0.335 %  utunet -0.503 %
+kas_n16_K5_W52 sveip  18  1 kjerne 142 s  tunet -0.108 %  utunet -0.230 %
+kas_n16_K5_W52 sveip  25  1 kjerne 196 s  tunet -0.148 %  utunet -0.314 %
+kas_n16_K5_W52 sveip  40  1 kjerne 311 s  tunet -0.117 %  utunet -0.256 %
+kas_n16_K5_W52 sveip  60  1 kjerne - s  tunet -0.063 %  utunet -0.137 %
+kas_n16_K5_W52 sveip  90  1 kjerne - s  tunet -0.018 %  utunet -0.081 %
+kas_n16_K5_W52 sveip 125  1 kjerne - s  tunet +0.000 %  utunet -0.057 %
+### ferdig 92 12:24:50
+### 12:24:51 until [ -f natt/koe6.ferdig ]; do sleep 2; done; GEN=3 python -u ntun.py kutt/kas_n32_K5_W52_250.json
+kas_n32_K5_W52_250           2939s loest | froe 7: raa 14.2715 tunet 14.2821 (+0.074 %) | tuning 235s [ 0.76  0.4   1.02  0.07 -0.14  0.13 -0.12  0.33 -0.04 -0.08 -0.12]
+### ferdig 93 12:28:49
+### 12:28:50 BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125;kas_n32_K5_W52_250" "P;F" natt/korr_kasP.json
+kas n=32: beste SDDP paa froe 7: kas_n32_K5_W52_250, fremsyn 1 kas_n32_K5_W52_125/LA0 14.2794 kas_n32_K5_W52_250/LA0 14.2821 kas_n32_K5_W52_125/LA1 14.2801 kas_n32_K5_W52_250/LA1 14.2827
+  froe 37: SDDP 14.3383 (utunet -0.073), flom SDDP 0.0018
+    P              uten      snitt -0.0599 %  verste -0.0730  (standardfeil 0.0008)  alle [-0.073 -0.047 -0.067 -0.046 -0.066]
+    P              med korr  snitt +0.0186 %  verste +0.0063  (standardfeil 0.0007)  alle [0.006 0.027 0.019 0.024 0.017]
+    F              uten      snitt -0.0559 %  verste -0.0559  (standardfeil 0.0009)  alle [-0.056]
+    F              med korr  snitt +0.0251 %  verste +0.0251  (standardfeil 0.0007)  alle [0.025]
+  froe 47: SDDP 14.3184 (utunet -0.073), flom SDDP 0.0018
+    P              uten      snitt -0.0617 %  verste -0.0742  (standardfeil 0.0008)  alle [-0.074 -0.049 -0.069 -0.048 -0.068]
+    P              med korr  snitt +0.0177 %  verste +0.0058  (standardfeil 0.0007)  alle [0.006 0.026 0.018 0.024 0.016]
+    F              uten      snitt -0.0579 %  verste -0.0579  (standardfeil 0.0009)  alle [-0.058]
+    F              med korr  snitt +0.0242 %  verste +0.0242  (standardfeil 0.0007)  alle [0.024]
+### ferdig 94 12:33:17
+### 12:33:17 python -u ntren.py kas 32 L 0 "sek=240,N0=6144,N1=8192,adv=2,lslutt=1e-5,tau=.3"; python -u ntren.py kas 16 L 0,1 "sek=80,N0=6144,N1=12288,adv=2,lslutt=1e-5,tau=.3"
+kas32_L_s0 240.0 s, 2403 steg, mse 1.0e-06
+kas16_L_s0 80.0 s, 1423 steg, mse 8.0e-07
+kas16_L_s1 80.0 s, 1419 steg, mse 1.5e-06
+### ferdig 95 12:40:08
+### 12:40:08 until [ -f natt/koe7.ferdig ]; do sleep 1; done; GEN=3 python -u ntun.py kutt/par_n4_K5_W52_250.json kutt/kas_n4_K5_W52_250.json kutt/par_n8_K5_W52_250.json kutt/kas_n8_K5_W52_250.json
+par_n4_K5_W52_250             166s loest | froe 7: raa 13.5316 tunet 13.5406 (+0.066 %) | tuning 6s [ 0.66  1.    0.07 -0.    0.05  0.02  0.72]
+kas_n4_K5_W52_250             137s loest | froe 7: raa 14.2776 tunet 14.2814 (+0.026 %) | tuning 15s [ 0.71  0.68  1.    0.02 -0.12  0.02 -0.02  0.21  0.03 -0.01 -0.09]
+par_n8_K5_W52_250             329s loest | froe 7: raa 13.5481 tunet 13.5604 (+0.090 %) | tuning 11s [ 0.61  1.    0.08 -0.02  0.04  0.03  0.7 ]
+kas_n8_K5_W52_250             297s loest | froe 7: raa 14.3188 tunet 14.3241 (+0.037 %) | tuning 31s [ 0.71  0.53  1.    0.04 -0.12  0.05 -0.05  0.24  0.03 -0.04 -0.11]
+### ferdig 96 12:41:15
+### 12:41:15 BANER=2048 python -u nslutt.py par 4 37,47 "par_n4_K5_W52_125;par_n4_K9_W52_125;par_n4_K5_W52_250" "P;F;cpu30;cpu180" natt/korr_par4.json
+par n=4: beste SDDP paa froe 7: par_n4_K5_W52_250, fremsyn 1 par_n4_K5_W52_125/LA0 13.5400 par_n4_K9_W52_125/LA0 13.5402 par_n4_K5_W52_250/LA0 13.5406 par_n4_K5_W52_125/LA1 13.5402 par_n4_K9_W52_125/LA1 13.5402 par_n4_K5_W52_250/LA1 13.5408
+  froe 37: SDDP 13.5698 (utunet -0.063), flom SDDP 0.0000
+    P              uten      snitt +0.0483 %  verste +0.0468  (standardfeil 0.0011)  alle [0.049 0.047 0.047 0.051 0.048]
+    P              med korr  snitt +0.0493 %  verste +0.0478  (standardfeil 0.0011)  alle [0.05  0.048 0.048 0.052 0.049]
+    F              uten      snitt +0.0489 %  verste +0.0468  (standardfeil 0.0011)  alle [0.05  0.047 0.05 ]
+    F              med korr  snitt +0.0494 %  verste +0.0477  (standardfeil 0.0011)  alle [0.051 0.048 0.05 ]
+    cpu30          uten      snitt +0.0419 %  verste +0.0399  (standardfeil 0.0010)  alle [0.04  0.042 0.044 0.043 0.04 ]
+    cpu30          med korr  snitt +0.0418 %  verste +0.0393  (standardfeil 0.0011)  alle [0.041 0.041 0.044 0.044 0.039]
+    cpu180         uten      snitt +0.0474 %  verste +0.0456  (standardfeil 0.0011)  alle [0.051 0.046 0.046]
+    cpu180         med korr  snitt +0.0481 %  verste +0.0463  (standardfeil 0.0011)  alle [0.051 0.046 0.047]
+  froe 47: SDDP 13.5637 (utunet -0.064), flom SDDP 0.0000
+    P              uten      snitt +0.0501 %  verste +0.0486  (standardfeil 0.0011)  alle [0.051 0.049 0.049 0.053 0.05 ]
+    P              med korr  snitt +0.0511 %  verste +0.0495  (standardfeil 0.0011)  alle [0.052 0.05  0.05  0.053 0.051]
+    F              uten      snitt +0.0508 %  verste +0.0487  (standardfeil 0.0011)  alle [0.052 0.049 0.051]
+    F              med korr  snitt +0.0512 %  verste +0.0495  (standardfeil 0.0011)  alle [0.052 0.049 0.052]
+    cpu30          uten      snitt +0.0428 %  verste +0.0402  (standardfeil 0.0010)  alle [0.042 0.044 0.045 0.044 0.04 ]
+    cpu30          med korr  snitt +0.0426 %  verste +0.0393  (standardfeil 0.0011)  alle [0.042 0.042 0.044 0.045 0.039]
+    cpu180         uten      snitt +0.0491 %  verste +0.0470  (standardfeil 0.0011)  alle [0.053 0.047 0.048]
+    cpu180         med korr  snitt +0.0496 %  verste +0.0475  (standardfeil 0.0011)  alle [0.053 0.047 0.048]
+### ferdig 97 12:41:30
+### 12:41:30 BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K5_W52_125;kas_n4_K9_W52_125;kas_n4_K5_W52_250" "P;PP;F;cpuP60;cpuP180" natt/korr_kasP.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K5_W52_250, fremsyn 1 kas_n4_K5_W52_125/LA0 14.2804 kas_n4_K9_W52_125/LA0 14.2797 kas_n4_K5_W52_250/LA0 14.2814 kas_n4_K5_W52_125/LA1 14.2806 kas_n4_K9_W52_125/LA1 14.2798 kas_n4_K5_W52_250/LA1 14.2815
+  froe 37: SDDP 14.3137 (utunet -0.020), flom SDDP 0.0023
+    P              uten      snitt -0.0277 %  verste -0.0489  (standardfeil 0.0008)  alle [-0.04  -0.044 -0.049  0.002 -0.007]
+    P              med korr  snitt +0.0203 %  verste +0.0197  (standardfeil 0.0007)  alle [0.021 0.02  0.02  0.02  0.02 ]
+    PP             uten      snitt -0.0182 %  verste -0.0336  (standardfeil 0.0008)  alle [-0.005 -0.014 -0.014 -0.034 -0.023]
+    PP             med korr  snitt +0.0208 %  verste +0.0194  (standardfeil 0.0007)  alle [0.022 0.02  0.021 0.022 0.019]
+    F              uten      snitt -0.0004 %  verste -0.0024  (standardfeil 0.0008)  alle [ 0.002 -0.001 -0.002]
+    F              med korr  snitt +0.0207 %  verste +0.0195  (standardfeil 0.0007)  alle [0.021 0.021 0.02 ]
+    cpuP60         uten      snitt -0.0949 %  verste -0.2119  (standardfeil 0.0009)  alle [-0.001 -0.212 -0.144 -0.05  -0.068]
+    cpuP60         med korr  snitt -0.0034 %  verste -0.0127  (standardfeil 0.0008)  alle [ 0.011 -0.008 -0.012  0.005 -0.013]
+    cpuP180        uten      snitt -0.0278 %  verste -0.0468  (standardfeil 0.0007)  alle [-0.03  -0.003 -0.03  -0.029 -0.047]
+    cpuP180        med korr  snitt +0.0173 %  verste +0.0135  (standardfeil 0.0006)  alle [0.019 0.014 0.015 0.02  0.019]
+  froe 47: SDDP 14.3044 (utunet -0.021), flom SDDP 0.0023
+    P              uten      snitt -0.0270 %  verste -0.0488  (standardfeil 0.0009)  alle [-0.04  -0.043 -0.049  0.003 -0.007]
+    P              med korr  snitt +0.0202 %  verste +0.0194  (standardfeil 0.0007)  alle [0.021 0.02  0.019 0.02  0.02 ]
+    PP             uten      snitt -0.0174 %  verste -0.0322  (standardfeil 0.0009)  alle [-0.005 -0.014 -0.014 -0.032 -0.023]
+    PP             med korr  snitt +0.0207 %  verste +0.0191  (standardfeil 0.0007)  alle [0.021 0.02  0.021 0.022 0.019]
+    F              uten      snitt +0.0004 %  verste -0.0015  (standardfeil 0.0009)  alle [ 0.003 -0.    -0.001]
+    F              med korr  snitt +0.0206 %  verste +0.0197  (standardfeil 0.0008)  alle [0.021 0.021 0.02 ]
+    cpuP60         uten      snitt -0.0937 %  verste -0.2105  (standardfeil 0.0009)  alle [-0.    -0.21  -0.144 -0.048 -0.066]
+    cpuP60         med korr  snitt -0.0027 %  verste -0.0123  (standardfeil 0.0008)  alle [ 0.012 -0.008 -0.012  0.007 -0.012]
+    cpuP180        uten      snitt -0.0278 %  verste -0.0467  (standardfeil 0.0008)  alle [-0.031 -0.004 -0.03  -0.028 -0.047]
+    cpuP180        med korr  snitt +0.0167 %  verste +0.0123  (standardfeil 0.0007)  alle [0.018 0.012 0.015 0.02  0.019]
+### ferdig 98 12:42:31
+### 12:42:31 BANER=2048 python -u nslutt.py par 8 37,47 "par_n8_K5_W52_125;par_n8_K9_W52_125;par_n8_K5_W52_250" "P;F;cpu90;cpu180" natt/korr_par8.json
+par n=8: beste SDDP paa froe 7: par_n8_K5_W52_250, fremsyn 1 par_n8_K5_W52_125/LA0 13.5593 par_n8_K9_W52_125/LA0 13.5589 par_n8_K5_W52_250/LA0 13.5604 par_n8_K5_W52_125/LA1 13.5597 par_n8_K9_W52_125/LA1 13.5592 par_n8_K5_W52_250/LA1 13.5607
+  froe 37: SDDP 13.5591 (utunet -0.085), flom SDDP 0.0000
+    P              uten      snitt +0.0566 %  verste +0.0520  (standardfeil 0.0010)  alle [0.058 0.06  0.059 0.052 0.054]
+    P              med korr  snitt +0.0573 %  verste +0.0530  (standardfeil 0.0010)  alle [0.059 0.061 0.059 0.053 0.055]
+    F              uten      snitt +0.0546 %  verste +0.0510  (standardfeil 0.0010)  alle [0.051 0.057 0.055]
+    F              med korr  snitt +0.0555 %  verste +0.0522  (standardfeil 0.0010)  alle [0.052 0.058 0.056]
+    cpu90          uten      snitt +0.0450 %  verste +0.0346  (standardfeil 0.0010)  alle [0.035 0.042 0.048 0.049 0.05 ]
+    cpu90          med korr  snitt +0.0454 %  verste +0.0352  (standardfeil 0.0010)  alle [0.035 0.043 0.048 0.05  0.051]
+    cpu180         uten      snitt +0.0514 %  verste +0.0482  (standardfeil 0.0010)  alle [0.048 0.05  0.056]
+    cpu180         med korr  snitt +0.0515 %  verste +0.0481  (standardfeil 0.0010)  alle [0.048 0.051 0.056]
+  froe 47: SDDP 13.5652 (utunet -0.085), flom SDDP 0.0000
+    P              uten      snitt +0.0577 %  verste +0.0539  (standardfeil 0.0010)  alle [0.059 0.061 0.06  0.054 0.055]
+    P              med korr  snitt +0.0585 %  verste +0.0549  (standardfeil 0.0010)  alle [0.06  0.062 0.06  0.055 0.056]
+    F              uten      snitt +0.0554 %  verste +0.0521  (standardfeil 0.0010)  alle [0.052 0.058 0.056]
+    F              med korr  snitt +0.0564 %  verste +0.0533  (standardfeil 0.0010)  alle [0.053 0.059 0.057]
+    cpu90          uten      snitt +0.0453 %  verste +0.0342  (standardfeil 0.0010)  alle [0.034 0.043 0.049 0.049 0.051]
+    cpu90          med korr  snitt +0.0458 %  verste +0.0349  (standardfeil 0.0010)  alle [0.035 0.044 0.048 0.05  0.052]
+    cpu180         uten      snitt +0.0518 %  verste +0.0488  (standardfeil 0.0010)  alle [0.049 0.051 0.056]
+    cpu180         med korr  snitt +0.0519 %  verste +0.0487  (standardfeil 0.0010)  alle [0.049 0.051 0.056]
+### ferdig 99 12:42:50
+### 12:42:50 BANER=2048 python -u nslutt.py kas 8 37,47 "kas_n8_K5_W52_125;kas_n8_K9_W52_125;kas_n8_K5_W52_250" "P;PP;F;cpuP400" natt/korr_kasP.json
+kas n=8: beste SDDP paa froe 7: kas_n8_K5_W52_250, fremsyn 1 kas_n8_K5_W52_125/LA0 14.3214 kas_n8_K9_W52_125/LA0 14.3211 kas_n8_K5_W52_250/LA0 14.3241 kas_n8_K5_W52_125/LA1 14.3218 kas_n8_K9_W52_125/LA1 14.3213 kas_n8_K5_W52_250/LA1 14.3244
+  froe 37: SDDP 14.3212 (utunet -0.030), flom SDDP 0.0019
+    P              uten      snitt -0.0430 %  verste -0.0747  (standardfeil 0.0008)  alle [-0.075 -0.03  -0.058 -0.037 -0.015]
+    P              med korr  snitt +0.0180 %  verste -0.0002  (standardfeil 0.0007)  alle [-0.     0.021  0.022  0.026  0.021]
+    PP             uten      snitt -0.0350 %  verste -0.0506  (standardfeil 0.0008)  alle [-0.051 -0.032 -0.047 -0.01  -0.036]
+    PP             med korr  snitt +0.0286 %  verste +0.0234  (standardfeil 0.0007)  alle [0.028 0.031 0.03  0.032 0.023]
+    F              uten      snitt -0.0293 %  verste -0.0563  (standardfeil 0.0008)  alle [-0.029 -0.056 -0.002]
+    F              med korr  snitt +0.0265 %  verste +0.0249  (standardfeil 0.0007)  alle [0.027 0.025 0.028]
+    cpuP400        uten      snitt -0.0231 %  verste -0.0451  (standardfeil 0.0008)  alle [-0.045 -0.017 -0.019 -0.019 -0.014]
+    cpuP400        med korr  snitt +0.0259 %  verste +0.0211  (standardfeil 0.0007)  alle [0.026 0.029 0.028 0.021 0.025]
+  froe 47: SDDP 14.3270 (utunet -0.030), flom SDDP 0.0019
+    P              uten      snitt -0.0427 %  verste -0.0749  (standardfeil 0.0008)  alle [-0.075 -0.029 -0.057 -0.037 -0.015]
+    P              med korr  snitt +0.0178 %  verste -0.0004  (standardfeil 0.0007)  alle [-0.     0.021  0.022  0.025  0.021]
+    PP             uten      snitt -0.0349 %  verste -0.0503  (standardfeil 0.0008)  alle [-0.05  -0.032 -0.047 -0.01  -0.036]
+    PP             med korr  snitt +0.0281 %  verste +0.0230  (standardfeil 0.0007)  alle [0.027 0.03  0.029 0.031 0.023]
+    F              uten      snitt -0.0293 %  verste -0.0567  (standardfeil 0.0008)  alle [-0.029 -0.057 -0.002]
+    F              med korr  snitt +0.0260 %  verste +0.0243  (standardfeil 0.0007)  alle [0.026 0.024 0.027]
+    cpuP400        uten      snitt -0.0232 %  verste -0.0455  (standardfeil 0.0008)  alle [-0.045 -0.017 -0.019 -0.02  -0.014]
+    cpuP400        med korr  snitt +0.0253 %  verste +0.0200  (standardfeil 0.0007)  alle [0.025 0.029 0.028 0.02  0.025]
+### ferdig 100 12:44:33
+### 12:44:33 until [ -f natt/cpu6.ferdig ]; do sleep 1; done; BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K5_W52_250" "cpuP300" natt/korr_par8.json
+par n=16: beste SDDP paa froe 7: par_n16_K5_W52_250, fremsyn 1 par_n16_K5_W52_125/LA0 13.5613 par_n16_K5_W52_250/LA0 13.5628 par_n16_K5_W52_125/LA1 13.5619 par_n16_K5_W52_250/LA1 13.5634
+  froe 37: SDDP 13.5586 (utunet -0.121), flom SDDP 0.0000
+    cpuP300        uten      snitt +0.0697 %  verste +0.0697  (standardfeil 0.0013)  alle [0.07]
+    cpuP300        med korr  snitt +0.0718 %  verste +0.0718  (standardfeil 0.0013)  alle [0.072]
+  froe 47: SDDP 13.5636 (utunet -0.119), flom SDDP 0.0000
+    cpuP300        uten      snitt +0.0671 %  verste +0.0671  (standardfeil 0.0012)  alle [0.067]
+    cpuP300        med korr  snitt +0.0691 %  verste +0.0691  (standardfeil 0.0012)  alle [0.069]
+### ferdig 101 12:46:45
+### 12:46:45 BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125;kas_n16_K9_W52_125;kas_n16_K5_W52_250" "cpuP500;L" natt/korr_kasP.json
+kas n=16: beste SDDP paa froe 7: kas_n16_K5_W52_250, fremsyn 1 kas_n16_K5_W52_125/LA0 14.3272 kas_n16_K9_W52_125/LA0 14.3266 kas_n16_K5_W52_250/LA0 14.3303 kas_n16_K5_W52_125/LA1 14.3277 kas_n16_K9_W52_125/LA1 14.3270 kas_n16_K5_W52_250/LA1 14.3307
+  froe 37: SDDP 14.3273 (utunet -0.051), flom SDDP 0.0019
+    cpuP500        uten      snitt -0.0861 %  verste -0.0861  (standardfeil 0.0008)  alle [-0.086]
+    cpuP500        med korr  snitt +0.0154 %  verste +0.0154  (standardfeil 0.0007)  alle [0.015]
+    L              uten      snitt -0.0304 %  verste -0.0377  (standardfeil 0.0008)  alle [-0.023 -0.038]
+    L              med korr  snitt +0.0361 %  verste +0.0346  (standardfeil 0.0007)  alle [0.038 0.035]
+  froe 47: SDDP 14.3315 (utunet -0.048), flom SDDP 0.0019
+    cpuP500        uten      snitt -0.0867 %  verste -0.0867  (standardfeil 0.0008)  alle [-0.087]
+    cpuP500        med korr  snitt +0.0140 %  verste +0.0140  (standardfeil 0.0007)  alle [0.014]
+    L              uten      snitt -0.0314 %  verste -0.0386  (standardfeil 0.0008)  alle [-0.024 -0.039]
+    L              med korr  snitt +0.0350 %  verste +0.0336  (standardfeil 0.0007)  alle [0.036 0.034]
+### ferdig 102 12:47:57
+### 12:47:57 BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125;kas_n32_K5_W52_250" "L" natt/korr_kasP.json
+kas n=32: beste SDDP paa froe 7: kas_n32_K5_W52_250, fremsyn 1 kas_n32_K5_W52_125/LA0 14.2794 kas_n32_K5_W52_250/LA0 14.2821 kas_n32_K5_W52_125/LA1 14.2801 kas_n32_K5_W52_250/LA1 14.2827
+  froe 37: SDDP 14.3383 (utunet -0.073), flom SDDP 0.0018
+    L              uten      snitt -0.0542 %  verste -0.0542  (standardfeil 0.0007)  alle [-0.054]
+    L              med korr  snitt +0.0214 %  verste +0.0214  (standardfeil 0.0007)  alle [0.021]
+  froe 47: SDDP 14.3184 (utunet -0.073), flom SDDP 0.0018
+    L              uten      snitt -0.0554 %  verste -0.0554  (standardfeil 0.0007)  alle [-0.055]
+    L              med korr  snitt +0.0208 %  verste +0.0208  (standardfeil 0.0007)  alle [0.021]
+### ferdig 103 12:50:00
+### 12:50:00 until [ -f natt/koe8.ferdig ]; do sleep 1; done; GEN=3 python -u ntun.py kutt/kas_n4_K9_W52_b0.3_1_250.json kutt/kas_n4_K9_W52_b0.5_1.5_250.json
+kas_n4_K9_W52_b0.3_1_250      220s loest | froe 7: raa 15.4545 tunet 15.4578 (+0.021 %) | tuning 17s [ 0.66  0.78  1.02  0.04 -0.13  0.01 -0.05  0.19 -0.03  0.02  0.03]
+kas_n4_K9_W52_b0.5_1.5_250    183s loest | froe 7: raa 16.4267 tunet 16.4296 (+0.018 %) | tuning 19s [ 0.65  0.78  1.03  0.02 -0.13  0.   -0.04  0.19 -0.05  0.01  0.02]
+### ferdig 104 12:52:53
+### 12:52:54 BETA=.3,1. BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.3_1_125;kas_n4_K9_W52_b0.3_1_250" "Pb1" natt/korr_kas4_Pb1_s0.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K9_W52_b0.3_1_250, fremsyn 1 kas_n4_K9_W52_b0.3_1_125/LA0 15.4562 kas_n4_K9_W52_b0.3_1_250/LA0 15.4578 kas_n4_K9_W52_b0.3_1_125/LA1 15.4566 kas_n4_K9_W52_b0.3_1_250/LA1 15.4581
+  froe 37: SDDP 15.4933 (utunet -0.016), flom SDDP 0.0061
+    Pb1            uten      snitt +0.0022 %  verste -0.0034  (standardfeil 0.0008)  alle [ 0.009  0.004 -0.003 -0.003  0.005]
+    Pb1            med korr  snitt +0.0257 %  verste +0.0253  (standardfeil 0.0007)  alle [0.026 0.026 0.026 0.026 0.025]
+  froe 47: SDDP 15.4840 (utunet -0.018), flom SDDP 0.0062
+    Pb1            uten      snitt +0.0022 %  verste -0.0034  (standardfeil 0.0008)  alle [ 0.009  0.004 -0.003 -0.003  0.004]
+    Pb1            med korr  snitt +0.0251 %  verste +0.0247  (standardfeil 0.0007)  alle [0.026 0.025 0.025 0.025 0.025]
+### ferdig 105 12:53:15
+### 12:53:15 BETA=.5,1.5 BANER=2048 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.5_1.5_125;kas_n4_K9_W52_b0.5_1.5_250" "Pb15" natt/korr_kas4_Pb15_s0.json
+kas n=4: beste SDDP paa froe 7: kas_n4_K9_W52_b0.5_1.5_250, fremsyn 1 kas_n4_K9_W52_b0.5_1.5_125/LA0 16.4284 kas_n4_K9_W52_b0.5_1.5_250/LA0 16.4296 kas_n4_K9_W52_b0.5_1.5_125/LA1 16.4288 kas_n4_K9_W52_b0.5_1.5_250/LA1 16.4298
+  froe 37: SDDP 16.4684 (utunet -0.016), flom SDDP 0.0153
+    Pb15           uten      snitt +0.0057 %  verste -0.0033  (standardfeil 0.0010)  alle [ 0.01  -0.001  0.012 -0.003  0.01 ]
+    Pb15           med korr  snitt +0.0241 %  verste +0.0232  (standardfeil 0.0009)  alle [0.025 0.023 0.024 0.024 0.024]
+  froe 47: SDDP 16.4585 (utunet -0.017), flom SDDP 0.0154
+    Pb15           uten      snitt +0.0070 %  verste -0.0022  (standardfeil 0.0010)  alle [ 0.012  0.001  0.014 -0.002  0.011]
+    Pb15           med korr  snitt +0.0250 %  verste +0.0242  (standardfeil 0.0010)  alle [0.026 0.024 0.025 0.025 0.025]
+### ferdig 106 12:53:37

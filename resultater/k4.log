@@ -1,0 +1,9 @@
+n 4 regel True froe 31 raa -0.191(0.009) | tunet +0.000(0.000) | heuristikk -3.709(0.022) | 4_w28_s0K +0.079(0.003) | 4_w28_s1K +0.078(0.004) | ensemble +0.079(0.003) flom [0.12 0.1  0.03 0.1  0.11 0.1 ] 16s
+n 4 regel True froe 37 raa -0.163(0.009) | tunet +0.000(0.000) | heuristikk -3.777(0.021) | 4_w28_s0K +0.083(0.004) | 4_w28_s1K +0.083(0.004) | ensemble +0.084(0.004) flom [0.12 0.1  0.03 0.1  0.1  0.1 ] 13s
+n 4 regel True froe 47 raa -0.203(0.009) | tunet +0.000(0.000) | heuristikk -3.718(0.022) | 4_w28_s0K +0.074(0.003) | 4_w28_s1K +0.074(0.003) | ensemble +0.075(0.003) flom [0.12 0.1  0.03 0.1  0.11 0.1 ] 8s
+  SAMLET raa            mot tunet -0.186 % (se 0.005)  mot raa +0.000 %
+  SAMLET tunet          mot tunet +0.000 % (se 0.000)  mot raa +0.186 %
+  SAMLET heuristikk     mot tunet -3.735 % (se 0.013)  mot raa -3.556 %
+  SAMLET 4_w28_s0K      mot tunet +0.079 % (se 0.002)  mot raa +0.265 %
+  SAMLET 4_w28_s1K      mot tunet +0.078 % (se 0.002)  mot raa +0.264 %
+  SAMLET ensemble       mot tunet +0.080 % (se 0.002)  mot raa +0.266 %

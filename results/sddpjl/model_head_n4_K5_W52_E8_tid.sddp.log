@@ -1,0 +1,88 @@
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : false
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [125, 125]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [2e-02, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [3e-01, 1e+02]
+  rhs range        [3e-07, 3e+00]
+WARNING: numerical stability issues detected
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  1.321343e+00  2.910643e+01  1.824900e+01    107600   1
+        50E  1.586768e+00  1.908889e+01  3.292300e+01    215200   1
+        75E  1.423329e+00  1.677038e+01  4.833800e+01    322800   1
+       100E  1.553761e+00  1.620840e+01  6.394000e+01    430400   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 6.394000e+01
+total solves   : 430400
+best bound     :  1.620840e+01
+numeric issues : 0
+-------------------------------------------------------------------
+
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : true
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [126, 129]
+  VariableRef in MOI.EqualTo{Float64}     : [4, 4]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [5e-05, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [3e-01, 1e+02]
+  rhs range        [3e-05, 2e+01]
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  1.706903e+00  1.604891e+01  1.616300e+01    538040   1
+        50E  1.719634e+00  1.597789e+01  3.310100e+01    645640   1
+        75E  1.732749e+00  1.592817e+01  5.035700e+01    753240   1
+       100E  1.488622e+00  1.589712e+01  6.799500e+01    860840   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 6.799500e+01
+total solves   : 860840
+best bound     :  1.589712e+01
+numeric issues : 0
+-------------------------------------------------------------------
+

@@ -1,0 +1,19 @@
+python -u ntun.py kutt/kas_n16_K9_W52_125.json
+BANER=2048 python -u nslutt.py kas 16 37,47 "kas_n16_K5_W52_125;kas_n16_K9_W52_125" "V;W" natt/korr_kas8.json
+python -u ntren.py par 16 V 0,1,2,3,4 "sek=20,N0=4096,N1=6144,adv=2,lslutt=1e-5,vakt=4."
+python -u ntun.py kutt/par_n16_K9_W52_125.json kutt/par_n32_K5_W52_125.json
+BANER=2048 python -u nslutt.py par 16 37,47 "par_n16_K5_W52_125;par_n16_K9_W52_125" "V" natt/korr_par8.json
+python -u ntren.py par 32 V 0,1,2,3,4 "sek=60,N0=6144,N1=8192,adv=2,lslutt=1e-5,vakt=4."
+BANER=2048 python -u nslutt.py par 32 37,47 "par_n32_K5_W52_125" "V" natt/korr_par8.json
+python -u ntren.py kas 32 V 0,1,2,3,4 "sek=150,N0=6144,N1=8192,adv=2,lslutt=1e-5,vakt=4."
+python -u ntun.py kutt/kas_n32_K5_W52_125.json
+BANER=2048 python -u nslutt.py kas 32 37,47 "kas_n32_K5_W52_125" "V" natt/korr_kas8.json
+python -u ntun.py kutt/kas_n4_K9_W52_b0.3_1_125.json kutt/kas_n4_K9_W52_b0.5_1.5_125.json
+BETA=.3,1. python -u ntren.py kas 4 Vb1 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,vakt=4."
+BETA=.5,1.5 python -u ntren.py kas 4 Vb15 0,1,2,3,4 "sek=30,N0=4096,N1=12288,lslutt=1e-5,vakt=4."
+BETA=.3,1. python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.3_1_125" "Vb1" natt/korr_kas4.json
+BETA=.5,1.5 python -u nslutt.py kas 4 37,47 "kas_n4_K9_W52_b0.5_1.5_125" "Vb15" natt/korr_kas4.json
+python -u npareto.py par 4
+python -u npareto.py kas 4
+python -u npareto.py par 8
+python -u npareto.py kas 8

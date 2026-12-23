@@ -1,0 +1,5 @@
+WARNING: numerical stability issues detected
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.

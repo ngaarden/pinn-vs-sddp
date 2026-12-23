@@ -1,0 +1,3 @@
+n=4 N=4096: KKT sortert 1.07 ms, 40 biseksjoner 12.01 ms (11x)
+n=8 N=4096: KKT sortert 1.09 ms, 40 biseksjoner 12.08 ms (11x)
+n=16 N=4096: KKT sortert 1.08 ms, 40 biseksjoner 11.96 ms (11x)

@@ -1,0 +1,4 @@
+kutt/ekte/sk_3x3_400.json sv 400 328 s: raa 13.1965 tunet 13.7276 (28 s)
+kalibrert modell, froe 71          SDDP 13.7597 | utunet -3.890 | PINN -4.219 (se 0.029) [-4.09, -4.11, -4.45] | startregel -6.170 (se 0.041)  | PINN+korr -0.754 (se 0.011) [-0.72, -0.64, -0.9]
+kalibrert modell, froe 73          SDDP 13.7677 | utunet -3.848 | PINN -4.173 (se 0.030) [-4.06, -4.07, -4.4] | startregel -6.127 (se 0.039)  | PINN+korr -0.750 (se 0.011) [-0.71, -0.64, -0.9]
+64 s

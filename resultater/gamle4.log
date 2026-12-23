@@ -1,0 +1,6 @@
+n 4 veggregel 0 xint 9.8165 +0.0000% (se 0.0000) flom 3.22%
+n 4 veggregel 0 arm1 s0 9.8427 +0.2675% (se 0.0134) flom 1.59%
+n 4 veggregel 0 arm2 s4 9.8496 +0.3373% (se 0.0126) flom 1.68%
+n 4 veggregel 1 xint 9.8520 +0.0000% (se 0.0000) flom 0.12%
+n 4 veggregel 1 arm1 s0 9.8418 -0.1038% (se 0.0164) flom 0.11%
+n 4 veggregel 1 arm2 s4 9.8483 -0.0378% (se 0.0145) flom 0.10%

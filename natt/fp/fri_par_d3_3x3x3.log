@@ -1,0 +1,6 @@
+  sveip 10 12.72s (bakover 1.65s, 3.1 us per ukeproblem, 7.0 IPM-steg, maks 10) endring/aar -0.0007 V0 16.5909 kutt/node 78 omloest 6 forkastet 0
+  sveip 20 37.00s (bakover 3.07s, 5.7 us per ukeproblem, 7.1 IPM-steg, maks 12) endring/aar -0.0002 V0 16.5887 kutt/node 131 omloest 18 forkastet 2
+  sveip 30 68.36s (bakover 3.05s, 5.7 us per ukeproblem, 7.2 IPM-steg, maks 12) endring/aar -0.0001 V0 16.5864 kutt/node 130 omloest 32 forkastet 3
+  sveip 40 100.48s (bakover 3.24s, 6.0 us per ukeproblem, 7.2 IPM-steg, maks 12) endring/aar -0.0001 V0 16.5833 kutt/node 138 omloest 41 forkastet 4
+  sveip 50 132.65s (bakover 3.11s, 5.8 us per ukeproblem, 7.1 IPM-steg, maks 17) endring/aar -0.0002 V0 16.5805 kutt/node 135 omloest 49 forkastet 4
+  sveip 60 164.91s (bakover 3.33s, 6.2 us per ukeproblem, 7.1 IPM-steg, maks 14) endring/aar -0.0001 V0 16.5792 kutt/node 149 omloest 59 forkastet 5

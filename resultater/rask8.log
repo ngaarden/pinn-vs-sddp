@@ -1,0 +1,17 @@
+n 8 regel True froe 31 raa -0.351(0.014) | tunet +0.000(0.000) | tunet(beste) -0.001(0.000) | 8_w28_s0G5s +0.096(0.004) | 8_w28_s0G12s +0.103(0.004) | 8_w28_s1G5s +0.098(0.004) | 8_w28_s1G12s +0.096(0.004) | 8_w28_s2G5s +0.083(0.005) | 8_w28_s2G12s +0.103(0.004) | 8_w28_s3G5s +0.091(0.004) | 8_w28_s3G12s +0.103(0.004) | 8_w28_s4G5s +0.098(0.004) | 8_w28_s4G12s +0.101(0.004) | ensemble +0.105(0.004) flom [0.13 0.11 0.11 0.11 0.12 0.11 0.12 0.11 0.11 0.11 0.11 0.11 0.11 0.11] 54s
+n 8 regel True froe 37 raa -0.345(0.014) | tunet +0.000(0.000) | tunet(beste) -0.002(0.000) | 8_w28_s0G5s +0.103(0.005) | 8_w28_s0G12s +0.111(0.005) | 8_w28_s1G5s +0.105(0.005) | 8_w28_s1G12s +0.104(0.005) | 8_w28_s2G5s +0.091(0.005) | 8_w28_s2G12s +0.109(0.005) | 8_w28_s3G5s +0.098(0.005) | 8_w28_s3G12s +0.110(0.005) | 8_w28_s4G5s +0.106(0.005) | 8_w28_s4G12s +0.108(0.005) | ensemble +0.112(0.005) flom [0.13 0.11 0.11 0.11 0.12 0.11 0.12 0.11 0.11 0.11 0.11 0.11 0.11 0.11] 50s
+n 8 regel True froe 47 raa -0.350(0.014) | tunet +0.000(0.000) | tunet(beste) -0.002(0.000) | 8_w28_s0G5s +0.090(0.004) | 8_w28_s0G12s +0.098(0.005) | 8_w28_s1G5s +0.093(0.004) | 8_w28_s1G12s +0.094(0.005) | 8_w28_s2G5s +0.080(0.005) | 8_w28_s2G12s +0.098(0.005) | 8_w28_s3G5s +0.087(0.005) | 8_w28_s3G12s +0.099(0.005) | 8_w28_s4G5s +0.094(0.005) | 8_w28_s4G12s +0.097(0.005) | ensemble +0.100(0.005) flom [0.13 0.11 0.11 0.11 0.12 0.11 0.12 0.11 0.11 0.11 0.11 0.11 0.11 0.11] 50s
+  SAMLET raa            mot tunet -0.349 % (se 0.008)  mot raa +0.000 %
+  SAMLET tunet          mot tunet +0.000 % (se 0.000)  mot raa +0.350 %
+  SAMLET tunet(beste)   mot tunet -0.002 % (se 0.000)  mot raa +0.348 %
+  SAMLET 8_w28_s0G5s    mot tunet +0.096 % (se 0.003)  mot raa +0.446 %
+  SAMLET 8_w28_s0G12s   mot tunet +0.104 % (se 0.003)  mot raa +0.454 %
+  SAMLET 8_w28_s1G5s    mot tunet +0.099 % (se 0.003)  mot raa +0.449 %
+  SAMLET 8_w28_s1G12s   mot tunet +0.098 % (se 0.003)  mot raa +0.448 %
+  SAMLET 8_w28_s2G5s    mot tunet +0.085 % (se 0.003)  mot raa +0.435 %
+  SAMLET 8_w28_s2G12s   mot tunet +0.103 % (se 0.003)  mot raa +0.454 %
+  SAMLET 8_w28_s3G5s    mot tunet +0.092 % (se 0.003)  mot raa +0.442 %
+  SAMLET 8_w28_s3G12s   mot tunet +0.104 % (se 0.003)  mot raa +0.454 %
+  SAMLET 8_w28_s4G5s    mot tunet +0.099 % (se 0.003)  mot raa +0.450 %
+  SAMLET 8_w28_s4G12s   mot tunet +0.102 % (se 0.003)  mot raa +0.452 %
+  SAMLET ensemble       mot tunet +0.106 % (se 0.003)  mot raa +0.456 %

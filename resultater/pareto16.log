@@ -1,0 +1,16 @@
+froe 31 59s
+froe 37 58s
+froe 47 58s
+sterkeste SDDP: model_head_n16_K5_E8_it1000 tunet
+model_head_n16_K5_E8_it100 raa                     165s -2.704 (0.015)
+model_head_n16_K5_E8_it100 tunet                   165s -0.653 (0.005)
+model_head_n16_K5_E8_it400 raa                     708s -0.880 (0.009)
+model_head_n16_K5_E8_it400 tunet                   708s -0.093 (0.001)
+model_head_n16_K5_E8_it700 raa                    1361s -0.797 (0.009)
+model_head_n16_K5_E8_it700 tunet                  1361s -0.009 (0.001)
+model_head_n16_K5_E8_it1000 raa                   2137s -0.689 (0.009)
+model_head_n16_K5_E8_it1000 tunet                 2137s +0.000 (0.000)
+PINN GPU             8.0s  snitt +0.138  min +0.131 maks +0.150 (3 froe)
+PINN GPU            15.0s  snitt +0.161  min +0.152 maks +0.169 (3 froe)
+PINN GPU            30.0s  snitt +0.167  min +0.165 maks +0.168 (3 froe)
+PINN GPU            60.0s  snitt +0.169  min +0.165 maks +0.171 (3 froe)

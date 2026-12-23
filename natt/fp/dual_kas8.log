@@ -1,0 +1,6 @@
+kas n=8 runde 0 (206 steg): V0 16.6647 tillegg 0.4350 OEVRE 17.09966 | J_pinn 16.46616 (se 0.00014) GAP 3.8473 %
+kas n=8 runde 1 (208 steg): V0 16.7324 tillegg 0.4805 OEVRE 17.21289 | J_pinn 16.46616 (se 0.00014) GAP 4.5349 %
+kas n=8 runde 2 (208 steg): V0 16.6719 tillegg 0.5466 OEVRE 17.21852 | J_pinn 16.46616 (se 0.00014) GAP 4.5691 %
+kas n=8 runde 3 (208 steg): V0 16.6868 tillegg 0.3985 OEVRE 17.08523 | J_pinn 16.46616 (se 0.00014) GAP 3.7596 %
+kas n=8 runde 4 (208 steg): V0 16.6985 tillegg 0.3383 OEVRE 17.03679 | J_pinn 16.46616 (se 0.00014) GAP 3.4655 %
+  etterproevd med finere (t,x) og 4x flere S-punkter: 17.03315 mot 17.03679. ENDELIG GAP 3.4655 %

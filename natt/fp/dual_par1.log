@@ -1,0 +1,3 @@
+par n=1 runde 0 (790 steg): V0 15.0989 tillegg 0.0193 OEVRE 15.11822 | J_pinn 15.09642 (se 0.00003) GAP 0.1444 %
+par n=1 runde 1 (795 steg): V0 15.0985 tillegg 0.0132 OEVRE 15.11171 | J_pinn 15.09642 (se 0.00003) GAP 0.1013 %
+  etterproevd med finere (t,x) og 4x flere S-punkter: 15.11173 mot 15.11171. ENDELIG GAP 0.1014 %

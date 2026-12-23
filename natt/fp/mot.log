@@ -1,0 +1,7 @@
+n=4 d=1 SDDP 125 sveip 57 s, tuning ['13.5561', '13.5562'] froe 7 (55 s) | froe 61: snitt +0.0330 (se 0.0007) verste +0.0321, utunet -0.038 || froe 67: snitt +0.0331 (se 0.0007) verste +0.0323, utunet -0.038 | 58 s
+n=8 d=1 SDDP 125 sveip 126 s, tuning ['13.5723', '13.5725'] froe 7 (134 s) | froe 61: snitt +0.0546 (se 0.0009) verste +0.0519, utunet -0.058 || froe 67: snitt +0.0561 (se 0.0009) verste +0.0532, utunet -0.057 | 140 s
+n=16 d=1 SDDP 125 sveip 283 s, tuning ['13.5713', '13.5715'] froe 7 (79 s) | froe 61: snitt +0.0934 (se 0.0012) verste +0.0895, utunet -0.098 || froe 67: snitt +0.0961 (se 0.0013) verste +0.0927, utunet -0.096 | 87 s
+n=32 d=1 SDDP 125 sveip 1303 s, tuning ['13.5115'] froe 7 (66 s) | froe 61: snitt +0.1413 (se 0.0021) verste +0.1333, utunet -0.131 || froe 67: snitt +0.1395 (se 0.0019) verste +0.1314, utunet -0.129 | 86 s
+n=4 d=1 SDDP 250 sveip 300 s, tuning ['13.5570', '13.5572'] froe 7 (111 s) | froe 61: snitt +0.0270 (se 0.0006) verste +0.0262, utunet -0.030 || froe 67: snitt +0.0275 (se 0.0006) verste +0.0267, utunet -0.029 | 115 s
+n=8 d=1 SDDP 250 sveip 560 s, tuning ['13.5738', '13.5739'] froe 7 (349 s) | froe 61: snitt +0.0473 (se 0.0008) verste +0.0446, utunet -0.054 || froe 67: snitt +0.0480 (se 0.0008) verste +0.0451, utunet -0.053 | 359 s
+MOT_FERDIG

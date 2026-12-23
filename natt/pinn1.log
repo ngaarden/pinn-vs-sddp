@@ -1,0 +1,15 @@
+kas8_A_s0 20.0 s, 704 steg, mse 6.6e-06
+kas8_A_s1 20.0 s, 699 steg, mse 4.6e-06
+kas8_A_s2 20.0 s, 693 steg, mse 3.1e-06
+kas8_A_s3 20.0 s, 699 steg, mse 2.9e-06
+kas8_A_s4 20.0 s, 695 steg, mse 2.1e-06
+kas8_B_s0 60.0 s, 1736 steg, mse 1.3e-06
+kas8_B_s1 60.0 s, 1741 steg, mse 2.0e-06
+kas8_B_s2 60.0 s, 1740 steg, mse 1.5e-06
+kas8_B_s3 60.0 s, 1740 steg, mse 1.3e-06
+kas8_B_s4 60.0 s, 1739 steg, mse 3.3e-06
+kas16_A_s0 40.0 s, 808 steg, mse 3.7e-04
+kas16_A_s1 40.0 s, 811 steg, mse 2.2e-06
+kas16_A_s2 40.0 s, 808 steg, mse 4.2e-04
+kas16_A_s3 40.0 s, 819 steg, mse 1.4e-06
+kas16_A_s4 40.0 s, 807 steg, mse 1.4e-04

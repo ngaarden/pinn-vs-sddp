@@ -1,0 +1,15 @@
+par4_cpu30_s0 30.2 s, 113 steg, mse 4.9e-06
+par4_cpu30_s1 30.2 s, 114 steg, mse 4.4e-06
+par4_cpu30_s2 30.1 s, 114 steg, mse 3.1e-06
+par4_cpu30_s3 30.4 s, 114 steg, mse 5.7e-06
+par4_cpu30_s4 30.2 s, 114 steg, mse 4.0e-06
+kas4_cpuV200_s0 200.2 s, 554 steg, mse 2.4e-06
+par8_cpu90_s0 90.1 s, 225 steg, mse 3.6e-06
+par8_cpu90_s1 90.1 s, 224 steg, mse 2.2e-06
+kas4_cpuV200_s1 200.3 s, 553 steg, mse 4.5e-06
+par8_cpu90_s2 90.1 s, 224 steg, mse 2.9e-06
+par8_cpu90_s3 90.1 s, 224 steg, mse 3.0e-06
+kas4_cpuV200_s2 200.0 s, 554 steg, mse 4.5e-06
+par8_cpu90_s4 90.1 s, 224 steg, mse 1.9e-06
+kas4_cpuV200_s3 200.0 s, 573 steg, mse 2.5e-06
+kas4_cpuV200_s4 200.2 s, 576 steg, mse 2.3e-06

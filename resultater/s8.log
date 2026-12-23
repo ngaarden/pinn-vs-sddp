@@ -1,0 +1,10 @@
+n 8 regel True froe 31 raa -0.351(0.014) | tunet +0.000(0.000) | tunet(beste) -0.001(0.000) | 8_w28_s0M +0.094(0.004) | 8_w28_s1M +0.097(0.004) | 8_w28_s2M +0.102(0.003) | ensemble +0.105(0.004) flom [0.13 0.11 0.11 0.13 0.11 0.12 0.12] 26s
+n 8 regel True froe 37 raa -0.345(0.014) | tunet +0.000(0.000) | tunet(beste) -0.002(0.000) | 8_w28_s0M +0.099(0.004) | 8_w28_s1M +0.103(0.004) | 8_w28_s2M +0.105(0.004) | ensemble +0.110(0.004) flom [0.13 0.11 0.11 0.13 0.11 0.12 0.12] 29s
+n 8 regel True froe 47 raa -0.350(0.014) | tunet +0.000(0.000) | tunet(beste) -0.002(0.000) | 8_w28_s0M +0.089(0.004) | 8_w28_s1M +0.094(0.004) | 8_w28_s2M +0.094(0.003) | ensemble +0.100(0.004) flom [0.13 0.11 0.11 0.13 0.11 0.12 0.12] 29s
+  SAMLET raa            mot tunet -0.349 % (se 0.008)  mot raa +0.000 %
+  SAMLET tunet          mot tunet +0.000 % (se 0.000)  mot raa +0.350 %
+  SAMLET tunet(beste)   mot tunet -0.002 % (se 0.000)  mot raa +0.348 %
+  SAMLET 8_w28_s0M      mot tunet +0.094 % (se 0.002)  mot raa +0.444 %
+  SAMLET 8_w28_s1M      mot tunet +0.098 % (se 0.002)  mot raa +0.449 %
+  SAMLET 8_w28_s2M      mot tunet +0.100 % (se 0.002)  mot raa +0.450 %
+  SAMLET ensemble       mot tunet +0.105 % (se 0.002)  mot raa +0.455 %

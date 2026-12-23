@@ -1,0 +1,14 @@
+SDDP 250 sv 146 s tunet froe 7: ['14.2814', '14.2810'] (76 s)
+SDDP 500 sv 340 s tunet froe 7: ['14.2819', '14.2815'] (149 s)
+SDDP 800 sv 611 s tunet froe 7: ['14.2822', '14.2820'] (220 s)
+kaskade n=4, referanse: SDDP 800 sv 611 s
+  nett/fp/kas4_d1_t20_s*.npy             froe 71 -0.0430  froe 73 -0.0435  se 0.0005  alle [-0.009, -0.0584, -0.0617]
+  nett/fp/kas4_d1_t20_s*.npy +korr       froe 71 +0.0122  froe 73 +0.0125  se 0.0004  alle [0.013, 0.0111, 0.0125]
+  nett/kas4_P_s*.npy                     froe 71 -0.0350  froe 73 -0.0354  se 0.0005  alle [-0.048, -0.0511, -0.0566, -0.0047, -0.0146]
+  nett/kas4_P_s*.npy +korr               froe 71 +0.0129  froe 73 +0.0130  se 0.0003  alle [0.0139, 0.013, 0.0121, 0.0129, 0.0125]
+  nett/kas4_PP_s*.npy                    froe 71 -0.0254  froe 73 -0.0255  se 0.0004  alle [-0.0123, -0.0216, -0.0217, -0.0408, -0.0306]
+  nett/kas4_PP_s*.npy +korr              froe 71 +0.0135  froe 73 +0.0137  se 0.0004  alle [0.0142, 0.013, 0.0139, 0.0142, 0.0122]
+  SDDP 250 sv 146 s                      froe 71 -0.0054  froe 73 -0.0053  se 0.0003  alle [-0.0054, -0.0265]
+  SDDP 500 sv 340 s                      froe 71 -0.0024  froe 73 -0.0024  se 0.0002  alle [-0.0024, -0.0229]
+  SDDP 800 sv 611 s                      froe 71 +0.0000  froe 73 +0.0000  se 0.0002  alle [0.0, -0.0184]
+296 s

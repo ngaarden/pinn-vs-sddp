@@ -1,0 +1,26 @@
+tunet 126s, gevinst paa froe 7 +0.088 % [ 0.416  0.989  0.094 -0.019  0.032  0.049  0.875]
+froe 31 (65s), alt mot rask SDDP tunet:
+   rask_n4_M48_s0_25 raa                          -0.094 (0.003) %
+     tunet                                        +0.000 (0.000) %
+   model_head_n4_K5_E8_long_it3000 raa            -0.184 (0.006) %
+     tunet                                        -0.005 (0.002) %
+   net_4_w28_s0G5s                                +0.070 (0.002) %
+   net_4_w28_s1G5s                                +0.070 (0.002) %
+   net_4_w28_s2G5s                                +0.071 (0.002) %
+   net_4_w28_s0K                                  +0.073 (0.002) %
+   net_4_w28_s0L                                  +0.072 (0.002) %
+tunet 117s, gevinst paa froe 7 +0.116 % [ 0.173  0.986  0.12  -0.034 -0.035 -0.105  0.893]
+froe 31 (60s), alt mot rask SDDP tunet:
+   rask_n8_M48_s0_25 raa                          -0.108 (0.003) %
+     tunet                                        +0.000 (0.000) %
+   model_head_n8_K5_E8_long_it3000 raa            -0.359 (0.008) %
+     tunet                                        +0.005 (0.002) %
+   net_8_w28_s0G12s                               +0.104 (0.003) %
+   net_8_w28_s1G12s                               +0.098 (0.003) %
+   net_8_w28_s2G12s                               +0.104 (0.003) %
+   net_8_w28_s0K                                  +0.105 (0.003) %
+   net_8_w28_s0M                                  +0.095 (0.002) %
+n=4 froe 31, 1024 baner 40 aar (278s); referanse model_kask_n4_K5_W52_E8_it600.json
+  model_kask_n4_K5_W52_E8_it600.json          484.7s  grense/V0 16.556  raa +0.000 (0.000) %   korrigert +0.000 (0.000) %
+  rask_kask4_M16_s0_40.json                    28.6s  grense/V0 16.578  raa -0.217 (0.005) %   korrigert -0.133 (0.004) %
+  rask_kask4_M48_s0_25.json                    46.5s  grense/V0 16.523  raa +0.163 (0.008) %   korrigert +0.130 (0.007) %

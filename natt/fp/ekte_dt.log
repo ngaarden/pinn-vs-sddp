@@ -1,0 +1,2 @@
+my=365: SDDP 7.1809 utunet -3.757 | PINN -3.954 | PINN+korr -1.923 (se 0.040) | 8 s
+my=1460: SDDP 6.9999 utunet -2.251 | PINN -2.218 | PINN+korr -0.900 (se 0.045) | 29 s

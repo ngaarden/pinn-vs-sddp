@@ -1,0 +1,225 @@
+built model_kask_n4_K5_W52_E8 (4 reservoirs, 5 price states, 8 inflow scenarios, 41+21 tangent planes) in 2.6s
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : false
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [125, 125]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [2e-02, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [4e-01, 1e+02]
+  rhs range        [3e-07, 2e+00]
+WARNING: numerical stability issues detected
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  1.456016e+00  3.146782e+01  1.994400e+01    107600   1
+        50E  1.549266e+00  2.128873e+01  3.558300e+01    215200   1
+        75E  1.504731e+00  1.839730e+01  5.150500e+01    322800   1
+       100E  1.707111e+00  1.750600e+01  6.927800e+01    430400   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 6.927800e+01
+total solves   : 430400
+best bound     :  1.750600e+01
+numeric issues : 0
+-------------------------------------------------------------------
+
+SDDP.jl model_kask_n4_K5_W52_E8: 100 iterations, bound 17.5060, 2 cuts per node  [75s]
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : true
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [126, 127]
+  VariableRef in MOI.EqualTo{Float64}     : [4, 4]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [6e-04, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [4e-01, 1e+02]
+  rhs range        [3e-06, 2e+01]
+WARNING: numerical stability issues detected
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  1.884658e+00  1.698606e+01  1.695200e+01    538040   1
+        50E  1.863034e+00  1.677132e+01  3.387000e+01    645640   1
+        75E  1.933018e+00  1.668973e+01  5.065400e+01    753240   1
+       100E  1.649460e+00  1.664766e+01  6.791700e+01    860840   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 6.791700e+01
+total solves   : 860840
+best bound     :  1.664766e+01
+numeric issues : 0
+-------------------------------------------------------------------
+
+SDDP.jl model_kask_n4_K5_W52_E8: 200 iterations, bound 16.6477, 6 cuts per node  [144s]
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : true
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [129, 134]
+  VariableRef in MOI.EqualTo{Float64}     : [4, 4]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [8e-04, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [4e-01, 1e+02]
+  rhs range        [6e-05, 2e+01]
+WARNING: numerical stability issues detected
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  1.952067e+00  1.662304e+01  1.730300e+01    968480   1
+        50E  1.547697e+00  1.660692e+01  3.526000e+01   1076080   1
+        75E  1.686282e+00  1.659842e+01  5.398100e+01   1183680   1
+       100E  1.776828e+00  1.658947e+01  7.301700e+01   1291280   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 7.301700e+01
+total solves   : 1291280
+best bound     :  1.658947e+01
+numeric issues : 0
+-------------------------------------------------------------------
+
+SDDP.jl model_kask_n4_K5_W52_E8: 300 iterations, bound 16.5895, 12 cuts per node  [218s]
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : true
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [133, 142]
+  VariableRef in MOI.EqualTo{Float64}     : [4, 4]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [1e-04, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [4e-01, 1e+02]
+  rhs range        [1e-04, 2e+01]
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  1.522181e+00  1.658346e+01  1.896200e+01   1398920   1
+        50E  1.882764e+00  1.657935e+01  3.865500e+01   1506520   1
+        75E  1.379798e+00  1.657563e+01  5.908400e+01   1614120   1
+       100E  1.503967e+00  1.657242e+01  7.976000e+01   1721720   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 7.976000e+01
+total solves   : 1721720
+best bound     :  1.657242e+01
+numeric issues : 0
+-------------------------------------------------------------------
+
+SDDP.jl model_kask_n4_K5_W52_E8: 400 iterations, bound 16.5724, 18 cuts per node  [298s]
+-------------------------------------------------------------------
+         SDDP.jl (c) Oscar Dowson and contributors, 2017-26
+-------------------------------------------------------------------
+problem
+  nodes           : 260
+  state variables : 4
+  scenarios       : Inf
+  existing cuts   : true
+options
+  solver          : serial mode
+  risk measure    : SDDP.Expectation()
+  sampling scheme : SDDP.InSampleMonteCarlo
+subproblem structure
+  VariableRef                             : [23, 23]
+  AffExpr in MOI.EqualTo{Float64}         : [5, 5]
+  AffExpr in MOI.LessThan{Float64}        : [134, 152]
+  VariableRef in MOI.EqualTo{Float64}     : [4, 4]
+  VariableRef in MOI.GreaterThan{Float64} : [12, 12]
+  VariableRef in MOI.LessThan{Float64}    : [9, 9]
+numerical stability report
+  matrix range     [4e-05, 2e+00]
+  objective range  [5e-03, 1e+00]
+  bounds range     [4e-01, 1e+02]
+  rhs range        [4e-06, 2e+01]
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+-------------------------------------------------------------------
+ iteration    simulation      bound        time (s)     solves  pid
+-------------------------------------------------------------------
+        25E  2.159516e+00  1.657006e+01  2.198500e+01   1829360   1
+        50E  1.686527e+00  1.656776e+01  4.441000e+01   1936960   1
+        75E  1.464661e+00  1.656543e+01  6.747000e+01   2044560   1
+       100E  1.466834e+00  1.656314e+01  9.036900e+01   2152160   1
+       125E  1.811389e+00  1.656107e+01  1.139570e+02   2259760   1
+       150E  2.057032e+00  1.655913e+01  1.375560e+02   2367360   1
+       175E  1.243727e+00  1.655789e+01  1.620050e+02   2474960   1
+       200E  1.399585e+00  1.655617e+01  1.856820e+02   2582560   1
+-------------------------------------------------------------------
+status         : iteration_limit
+total time (s) : 1.856820e+02
+total solves   : 2582560
+best bound     :  1.655617e+01
+numeric issues : 0
+-------------------------------------------------------------------
+
+SDDP.jl model_kask_n4_K5_W52_E8: 600 iterations, bound 16.5562, 22 cuts per node  [485s]

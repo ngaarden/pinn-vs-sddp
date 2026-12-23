@@ -1,0 +1,29 @@
+par8 d=1  residual mot autograd: maks 3.1e-02 (|R| snitt 3.0e+02) | Jacobi rel. 4.9e-06 | V0-sjekk 2493 parametre
+par8 d=2  residual mot autograd: maks 9.5e-03 (|R| snitt 3.1e+02) | Jacobi rel. 2.5e-06 | V0-sjekk 2521 parametre
+par16 d=1  residual mot autograd: maks 1.5e-01 (|R| snitt 1.3e+03) | Jacobi rel. 7.3e-06 | V0-sjekk 3165 parametre
+par32 d=1  residual mot autograd: maks 7.4e-02 (|R| snitt 2.3e+03) | Jacobi rel. 5.7e-06 | V0-sjekk 4509 parametre
+par n=4 d=1 s0 5 s, 165 steg, mse 8.9e-06
+par n=4 d=1 s1 5 s, 166 steg, mse 1.6e-06
+par n=4 d=1 s2 5 s, 171 steg, mse 2.9e-05
+par n=4 d=1 s3 5 s, 179 steg, mse 4.4e-06
+par n=4 d=1 s4 5 s, 161 steg, mse 2.4e-05
+par n=8 d=1 s0 10 s, 271 steg, mse 2.3e-06
+par n=8 d=1 s1 10 s, 256 steg, mse 2.3e-06
+par n=8 d=1 s2 10 s, 247 steg, mse 5.2e-06
+par n=8 d=1 s3 10 s, 284 steg, mse 1.9e-06
+par n=8 d=1 s4 10 s, 283 steg, mse 5.1e-06
+par n=4 d=2 s0 10 s, 252 steg, mse 3.4e-06
+par n=4 d=2 s1 10 s, 251 steg, mse 5.9e-06
+par n=4 d=2 s2 10 s, 247 steg, mse 7.5e-06
+par n=4 d=2 s3 10 s, 230 steg, mse 7.3e-06
+par n=4 d=2 s4 10 s, 254 steg, mse 1.0e-05
+par n=8 d=2 s0 20 s, 503 steg, mse 3.0e-06
+par n=8 d=2 s1 20 s, 489 steg, mse 2.6e-06
+par n=8 d=2 s2 20 s, 488 steg, mse 1.9e-06
+par n=8 d=2 s3 20 s, 511 steg, mse 2.4e-06
+par n=8 d=2 s4 20 s, 507 steg, mse 2.9e-06
+par n=16 d=1 s0 20 s, 309 steg, mse 1.7e-06
+par n=16 d=1 s1 20 s, 312 steg, mse 3.6e-06
+par n=16 d=1 s2 20 s, 308 steg, mse 5.2e-06
+par n=16 d=1 s3 20 s, 299 steg, mse 3.4e-06
+par n=16 d=1 s4 20 s, 312 steg, mse 2.6e-06

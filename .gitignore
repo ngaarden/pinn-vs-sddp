@@ -1,0 +1,11 @@
+# SDDP-kutt: 3,4 GB, kan regnes ut på nytt (tar timer), ligger bare lokalt
+/kutt/
+# kompilert kode, bygges ved kjøring
+/ptx/
+*.dll
+*.exe
+*.obj
+*.lib
+*.exp
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+n 8 regel True froe 31 raa -0.351(0.014) | tunet +0.000(0.000) | heuristikk -3.876(0.021) | 8_w28_s0K +0.104(0.004) | 8_w28_s1K +0.097(0.004) | ensemble +0.104(0.004) flom [0.13 0.11 0.03 0.11 0.11 0.11] 21s
+n 8 regel True froe 37 raa -0.345(0.014) | tunet +0.000(0.000) | heuristikk -3.864(0.021) | 8_w28_s0K +0.110(0.005) | 8_w28_s1K +0.105(0.005) | ensemble +0.111(0.005) flom [0.13 0.11 0.03 0.11 0.11 0.11] 17s
+n 8 regel True froe 47 raa -0.350(0.014) | tunet +0.000(0.000) | heuristikk -3.871(0.019) | 8_w28_s0K +0.099(0.005) | 8_w28_s1K +0.093(0.005) | ensemble +0.099(0.005) flom [0.13 0.11 0.03 0.11 0.11 0.11] 12s
+  SAMLET raa            mot tunet -0.349 % (se 0.008)  mot raa +0.000 %
+  SAMLET tunet          mot tunet +0.000 % (se 0.000)  mot raa +0.350 %
+  SAMLET heuristikk     mot tunet -3.870 % (se 0.012)  mot raa -3.534 %
+  SAMLET 8_w28_s0K      mot tunet +0.104 % (se 0.003)  mot raa +0.455 %
+  SAMLET 8_w28_s1K      mot tunet +0.098 % (se 0.003)  mot raa +0.448 %
+  SAMLET ensemble       mot tunet +0.105 % (se 0.003)  mot raa +0.455 %

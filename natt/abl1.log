@@ -1,0 +1,27 @@
+SDDP kas_n4_K5_W52_125 186s verdi 14.2806
+sek=10,geo=1                                                           it 451, 22 ms mse 3e-06 2e-06 2e-06
+     @slutt  snitt -0.035 verste -0.051  alle [-0.051 -0.036 -0.017]
+sek=10,wid=40                                                          it 186, 54 ms mse 1e-03 1e-03 1e-05
+     @slutt  snitt -8.953 verste -13.591  alle [-13.205 -13.591  -0.064]
+sek=10,wid=40,geo=1                                                    it 168, 60 ms mse 1e-05 3e-04 7e-06
+     @slutt  snitt -0.596 verste -1.574  alle [-0.142 -1.574 -0.071]
+sek=10,plan='res'                                                      it 474, 21 ms mse 1e-06 2e-06 2e-06
+     @slutt  snitt -0.031 verste -0.055  alle [-0.023 -0.015 -0.055]
+sek=10,eget=.1                                                         it 466, 21 ms mse 2e-06 2e-06 3e-06
+     @slutt  snitt -0.032 verste -0.058  alle [-0.028 -0.009 -0.058]
+sek=10,plan='res',eget=.1                                              it 460, 22 ms mse 2e-06 2e-06 2e-06
+     @slutt  snitt -0.041 verste -0.067  alle [-0.067 -0.033 -0.023]
+sek=10,fr=(.7,.15,.1,.05)                                              it 466, 21 ms mse 2e-06 1e-06 2e-06
+     @slutt  snitt -0.032 verste -0.040  alle [-0.016 -0.039 -0.04 ]
+sek=10,hub=5.                                                          it 465, 22 ms mse 2e-06 3e-06 3e-06
+     @slutt  snitt -0.048 verste -0.078  alle [-0.033 -0.078 -0.033]
+sek=10,N0=4096,N1=6144                                                 it 593, 17 ms mse 2e-06 1e-06 2e-06
+     @slutt  snitt -0.024 verste -0.032  alle [-0.032 -0.028 -0.012]
+sek=10,N0=12288,N1=24576                                               it 301, 33 ms mse 2e-06 3e-06 9e-06
+     @slutt  snitt -0.082 verste -0.149  alle [-0.047 -0.05  -0.149]
+sek=10,wid=20,depth=4                                                  it 699, 14 ms mse 1e-06 2e-06 2e-06
+     @slutt  snitt -0.036 verste -0.063  alle [-0.019 -0.063 -0.027]
+sek=30                                                                 it 1464, 20 ms mse 6e-07 5e-07 6e-07
+     @slutt  snitt -0.012 verste -0.021  alle [-0.021 -0.008 -0.007]
+sek=30,wid=40                                                          it 513, 59 ms mse 1e-06 1e-04 1e-06
+     @slutt  snitt -4.831 verste -14.442  alle [ -0.027 -14.442  -0.024]

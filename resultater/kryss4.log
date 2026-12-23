@@ -1,0 +1,5 @@
+torch n 4 froe 61 tunet 9.9101 flom 0.10%
+torch n 4 froe 61 PINN 9.9167 flom 0.11%
+torch n 4 froe 61 xint 9.8910 flom 0.12%
+  PINN mot tunet +0.066 % (se 0.005)
+  xint mot tunet -0.193 % (se 0.013)

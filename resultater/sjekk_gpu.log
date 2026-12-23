@@ -1,0 +1,15 @@
+n=4 f64: res 1e-14 J 2e-13 | f32: res 1e-05 J 2e-06 | KKT mot biseksjon 1e-15, f32 5e-07
+   N=4096 P=2157 loes 32: 24.7 ms/steg  {'res': 0.0, 'J': 7.4, 'gram': 5.4, 'sol': 4.4, 'ls': 7.6} VRAM 0.2 GB
+   N=4096 P=2157 loes 64: 47.5 ms/steg  {'res': 0.0, 'J': 7.4, 'gram': 4.9, 'sol': 26.8, 'ls': 8.4} VRAM 0.2 GB
+   N=16384 P=2157 loes 32: 50.6 ms/steg  {'res': 0.0, 'J': 15.3, 'gram': 16.9, 'sol': 3.9, 'ls': 14.6} VRAM 0.3 GB
+   N=16384 P=2157 loes 64: 82.6 ms/steg  {'res': 0.0, 'J': 15.3, 'gram': 17.1, 'sol': 31.4, 'ls': 18.8} VRAM 0.4 GB
+n=8 f64: res 1e-14 J 2e-13 | f32: res 1e-05 J 2e-06 | KKT mot biseksjon 6e-16, f32 3e-07
+   N=4096 P=2493 loes 32: 27.8 ms/steg  {'res': 0.0, 'J': 7.5, 'gram': 7.1, 'sol': 5.5, 'ls': 7.6} VRAM 0.4 GB
+   N=4096 P=2493 loes 64: 59.7 ms/steg  {'res': 0.0, 'J': 7.7, 'gram': 6.1, 'sol': 37.1, 'ls': 8.7} VRAM 0.4 GB
+   N=16384 P=2493 loes 32: 61.8 ms/steg  {'res': 0.0, 'J': 17.4, 'gram': 22.9, 'sol': 5.4, 'ls': 16.1} VRAM 0.4 GB
+   N=16384 P=2493 loes 64: 94.8 ms/steg  {'res': 0.0, 'J': 17.3, 'gram': 22.8, 'sol': 38.3, 'ls': 16.5} VRAM 0.5 GB
+n=16 f64: res 1e-14 J 3e-13 | f32: res 9e-06 J 3e-06 | KKT mot biseksjon 3e-16, f32 2e-07
+   N=4096 P=3165 loes 32: 37.2 ms/steg  {'res': 0.0, 'J': 8.2, 'gram': 12.2, 'sol': 9.2, 'ls': 7.7} VRAM 0.5 GB
+   N=4096 P=3165 loes 64: 91.7 ms/steg  {'res': 0.0, 'J': 8.0, 'gram': 9.7, 'sol': 65.6, 'ls': 8.4} VRAM 0.5 GB
+   N=16384 P=3165 loes 32: 78.7 ms/steg  {'res': 0.0, 'J': 19.8, 'gram': 35.6, 'sol': 7.4, 'ls': 15.9} VRAM 0.6 GB
+   N=16384 P=3165 loes 64: 142.0 ms/steg  {'res': 0.0, 'J': 20.6, 'gram': 35.9, 'sol': 62.1, 'ls': 23.4} VRAM 0.8 GB

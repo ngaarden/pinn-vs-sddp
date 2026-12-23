@@ -1,0 +1,7 @@
+n 8 regel True froe 31 raa -0.432(0.033) | tunet +0.000(0.000) | tunet(beste) +0.002(0.001) | 8_w28_s0M +0.098(0.013) | 8_w28_s1M +0.081(0.012) | ensemble +0.095(0.013) flom [0.05 0.04 0.04 0.05 0.04 0.04] 11s
+  SAMLET raa            mot tunet -0.432 % (se 0.033)  mot raa +0.000 %
+  SAMLET tunet          mot tunet +0.000 % (se 0.000)  mot raa +0.434 %
+  SAMLET tunet(beste)   mot tunet +0.002 % (se 0.001)  mot raa +0.435 %
+  SAMLET 8_w28_s0M      mot tunet +0.098 % (se 0.013)  mot raa +0.532 %
+  SAMLET 8_w28_s1M      mot tunet +0.081 % (se 0.012)  mot raa +0.515 %
+  SAMLET ensemble       mot tunet +0.095 % (se 0.013)  mot raa +0.529 %

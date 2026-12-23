@@ -1,0 +1,9 @@
+n 16 regel True froe 31 raa -0.693(0.023) | tunet +0.000(0.000) | tunet(beste) -0.001(0.000) | 16_w28_s0G30s +0.169(0.008) | 16_w28_s1G30s +0.169(0.008) | 16_w28_s2G30s +0.164(0.008) | ensemble +0.175(0.008) flom [0.14 0.12 0.12 0.11 0.11 0.11 0.11] 18s
+n 16 regel True froe 37 raa -0.645(0.024) | tunet +0.000(0.000) | tunet(beste) -0.001(0.000) | 16_w28_s0G30s +0.187(0.009) | 16_w28_s1G30s +0.189(0.009) | 16_w28_s2G30s +0.183(0.009) | ensemble +0.193(0.009) flom [0.14 0.12 0.12 0.11 0.11 0.11 0.11] 14s
+  SAMLET raa            mot tunet -0.669 % (se 0.017)  mot raa +0.000 %
+  SAMLET tunet          mot tunet +0.000 % (se 0.000)  mot raa +0.674 %
+  SAMLET tunet(beste)   mot tunet -0.001 % (se 0.000)  mot raa +0.673 %
+  SAMLET 16_w28_s0G30s  mot tunet +0.178 % (se 0.006)  mot raa +0.853 %
+  SAMLET 16_w28_s1G30s  mot tunet +0.179 % (se 0.006)  mot raa +0.854 %
+  SAMLET 16_w28_s2G30s  mot tunet +0.174 % (se 0.006)  mot raa +0.849 %
+  SAMLET ensemble       mot tunet +0.184 % (se 0.006)  mot raa +0.859 %

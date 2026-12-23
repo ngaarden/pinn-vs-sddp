@@ -1,0 +1,11 @@
+SDDP kas_n4_K5_W52_125 186s verdi 14.2851
+sek=10,snitt=.6                                                        it 455, 22 ms mse 1e-06 1e-06 1e-06
+     @slutt  snitt -0.043 verste -0.129  alle [ 0.002 -0.002 -0.129]
+sek=10,N0=4096,N1=4096,snitt=.6                                        it 655, 15 ms mse 2e-06 8e-06 1e-06
+     @slutt  snitt -0.110 verste -0.206  alle [-0.118 -0.007 -0.206]
+sek=10,N0=3072,N1=3072,snitt=.6                                        it 708, 14 ms mse 2e-06 5e-06 2e-06
+     @slutt  snitt -0.096 verste -0.202  alle [-0.04  -0.202 -0.047]
+sek=5,N0=4096,N1=4096,snitt=.6                                         it 319, 16 ms mse 5e-04 5e-06 1e-03
+     @slutt  snitt -6.242 verste -9.852  alle [-8.637 -0.239 -9.852]
+sek=20,N0=4096,N1=6144,snitt=.5                                        it 1245, 16 ms mse 1e-06 8e-07 1e-06
+     @slutt  snitt -0.184 verste -0.513  alle [-0.513 -0.018 -0.023]
