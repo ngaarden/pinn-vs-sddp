@@ -1,0 +1,14 @@
+Jacobi mot differanse: 6.0e-02 relativt
+kas4_P_s0.npy 182 steg, diskret residual rms 1.08e-02 -> 3.27e-03 (median 5.7e-03 -> 1.3e-03)
+kas4_P_s1.npy 187 steg, diskret residual rms 1.08e-02 -> 2.55e-03 (median 5.7e-03 -> 9.6e-04)
+kas4_P_s2.npy 187 steg, diskret residual rms 1.09e-02 -> 2.76e-03 (median 5.8e-03 -> 1.2e-03)
+kas4_P_s3.npy 184 steg, diskret residual rms 1.08e-02 -> 3.15e-03 (median 6.0e-03 -> 1.3e-03)
+kas4_P_s4.npy 186 steg, diskret residual rms 1.08e-02 -> 2.89e-03 (median 5.7e-03 -> 1.1e-03)
+froe 7, mot tunet SDDP: PINN foer -0.0198 [-0.029, -0.03, -0.034, -0.0, -0.007] | etter (LA1) +0.0094 [0.008, 0.01, 0.009, 0.01, 0.01] (se 0.0007) | etter LA0 -0.0090
+Jacobi mot differanse: 7.3e-03 relativt
+kas4_PP_s0.npy 184 steg, diskret residual rms 1.07e-02 -> 3.12e-03 (median 5.7e-03 -> 1.1e-03)
+kas4_PP_s1.npy 184 steg, diskret residual rms 1.07e-02 -> 3.05e-03 (median 5.8e-03 -> 1.0e-03)
+kas4_PP_s2.npy 187 steg, diskret residual rms 1.07e-02 -> 3.69e-03 (median 5.5e-03 -> 1.2e-03)
+kas4_PP_s3.npy 186 steg, diskret residual rms 1.07e-02 -> 3.38e-03 (median 5.6e-03 -> 1.1e-03)
+kas4_PP_s4.npy 185 steg, diskret residual rms 1.08e-02 -> 3.10e-03 (median 5.8e-03 -> 1.2e-03)
+froe 7, mot tunet SDDP: PINN foer -0.0138 [-0.006, -0.011, -0.012, -0.023, -0.017] | etter (LA1) +0.0100 [0.01, 0.01, 0.009, 0.01, 0.01] (se 0.0007) | etter LA0 -0.0058

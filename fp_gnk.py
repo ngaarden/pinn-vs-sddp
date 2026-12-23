@@ -2,11 +2,11 @@
 Anker: w_brukt = (1-ka) w_nett + ka w_anker. ank=0: startregel. ank=1: forsinket kopi av eget nett (ingen skjevhet i fikspunktet)."""
 from fp_gpuk import *
 TP=2*math.pi;DL=.08;dev=os.environ.get('DEV','cuda');CPU=dev=='cpu';synk=(lambda:None) if CPU else torch.cuda.synchronize
-if CPU: raise SystemExit('CPU ikke laget for flere faktorer');from scipy.linalg.blas import ssyrk;Brems.pust=classmethod(lambda c:None);Brems.les=classmethod(lambda c:None);torch.set_num_threads(cpu.NT)
+if CPU: from fp_kpu import KjerneCPU as Kjerne;from scipy.linalg.blas import ssyrk;from ev_sddp import CBrems;Brems.les=classmethod(lambda c:CBrems.les());Brems.pust=classmethod(lambda c:CBrems.pust());Brems.naa=classmethod(lambda c:time.perf_counter()-CBrems.pause);torch.set_num_threads(cpu.NT)
 def ata(J): A=torch.from_numpy(ssyrk(1.,J.numpy().T,trans=1,lower=0).T.copy());return A+A.T-torch.diag(A.diagonal())
 class Nett:
     def __init__(s,sy,kask,wid=28,depth=3,geo=0,seed=0,dt=torch.float32,c0=15.6,hub=2.5):
-        n=sy.n;s.n,s.sy,s.kask,s.dt,s.hub,s.geo,s.wid,s.depth=n,sy,kask,dt,hub,geo,wid,depth;s.LEN=4 if kask else 1;s.kj=varm(sy,kask,wid,depth,geo);s.d=sy.d;s.xs=torch.tensor([1.]+[sy.sd[0]/q for q in sy.sd[1:]],dtype=dt,device=dev);s.nf=4+s.d+(3+geo)*n;f=lambda v:torch.tensor(v,dtype=dt,device=dev)
+        n=sy.n;s.n,s.sy,s.kask,s.dt,s.hub,s.geo,s.wid,s.depth=n,sy,kask,dt,hub,geo,wid,depth;s.LEN=4 if kask else 1;s.kj=varm(sy,kask,wid,depth,geo);s.d=sy.d;s.xs=torch.tensor(sy.xs,dtype=dt,device=dev);s.nf=4+s.d+(3+geo)*n;f=lambda v:torch.tensor(v,dtype=dt,device=dev)
         s.C,s.eps,s.nu,s.be,s.w_,s.amp,s.pk=map(f,(sy.C,sy.eps,sy.nu,sy.head,sy.w,sy.amp,sy.peak));s.eb=.5*s.eps*float(kask);g=torch.Generator().manual_seed(seed);sz=[s.nf]+[wid]*depth+[1];s.sh=[(sz[i+1],sz[i]) for i in range(depth+1)]
         s.th=torch.cat([torch.cat([torch.randn(a,b,generator=g,dtype=torch.float64).mul(math.sqrt(2/(a+b))).reshape(-1),torch.full((a,),c0 if i==depth else 0.,dtype=torch.float64)]) for i,(a,b) in enumerate(s.sh)]).to(dev)
         s.pt=0.;s.vl=None;s.VL=None;s.P=len(s.th);s.lmin=1e-7;s.lam=1e-2;s.ka=1.;s.ank=0;s.v0=None;s.nw=0;L=s.LEN;C=np.array(sy.C);s.YM=torch.zeros(n,n,dtype=dt,device=dev)      # dy_k/dS_i
@@ -19,7 +19,7 @@ class Nett:
         for a,b in s.sh: o.append((v[i:i+a*b].view(a,b),v[i+a*b:i+a*b+a]));i+=a*b+a
         return o
     def trekk(s,t,x,S):
-        T=TP*t[:,None];tp=torch.exp((S-1)/DL);bo=torch.exp(-S/DL);return torch.cat([torch.cos(T),torch.sin(T),torch.cos(2*T),torch.sin(2*T),x*s.xs,2*S-1,tp,bo]+([S@s.YM-1] if s.geo else []),1),tp,bo
+        T=TP*t[:,None];ye=s.sy.vaer and s.sy.vaer.get('yexp');xi=torch.cat([x[:,:-1]*s.xs[:-1],ye*torch.exp(x[:,-1:]-s.sy.vaer['v']/2)],1) if ye else x*s.xs;tp=torch.exp((S-1)/DL);bo=torch.exp(-S/DL);return torch.cat([torch.cos(T),torch.sin(T),torch.cos(2*T),torch.sin(2*T),xi,2*S-1,tp,bo]+([S@s.YM-1] if s.geo else []),1),tp,bo
     def V(s,v,z):
         v=v.to(s.dt);h=s.trekk(z[:,0],z[:,1:1+s.d],z[:,1+s.d:])[0];th=s.un(v)
         for W,b in th[:-1]: h=torch.tanh(h@W.T+b)

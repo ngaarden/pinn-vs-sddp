@@ -1,0 +1,44 @@
+Jacobi mot differanse: 4.9e-02 relativt
+      3s it 20 mse 6.78e-05 lam 4e-04
+      6s it 40 mse 2.84e-04 lam 3e-03
+      9s it 60 mse 1.14e-04 lam 3e-04
+     11s it 80 mse 1.21e-04 lam 2e-04
+     14s it 100 mse 3.99e-04 lam 1e-04
+     15s it 120 mse 7.88e-05 lam 1e-02
+     18s it 140 mse 3.57e-05 lam 1e-04
+     19s it 160 mse 3.50e-05 lam 2e-04
+     21s it 180 mse 3.93e-05 lam 9e-05
+     22s it 200 mse 8.07e-05 lam 2e-04
+     25s it 220 mse 5.35e-05 lam 8e-05
+     27s it 240 mse 3.53e-05 lam 1e-04
+     28s it 260 mse 3.84e-05 lam 3e-04
+     30s it 280 mse 3.88e-05 lam 9e-05
+     31s it 300 mse 4.78e-05 lam 2e-04
+     33s it 320 mse 4.80e-05 lam 3e-04
+     34s it 340 mse 6.27e-05 lam 1e-04
+     36s it 360 mse 5.67e-05 lam 2e-04
+     37s it 380 mse 7.87e-05 lam 6e-05
+     39s it 400 mse 7.21e-05 lam 1e-04
+kas16_P_s0.npy 414 steg, diskret residual rms 1.05e-02 -> 1.33e-02 (median 6.0e-03 -> 9.5e-03)
+      4s it 20 mse 1.54e-04 lam 1e-03
+      7s it 40 mse 5.03e-04 lam 6e-04
+     10s it 60 mse 2.14e-04 lam 1e-02
+     12s it 80 mse 8.18e-05 lam 1e-04
+     14s it 100 mse 2.24e-04 lam 1e-04
+     16s it 120 mse 7.60e-05 lam 2e-04
+     18s it 140 mse 1.01e-04 lam 4e-04
+     20s it 160 mse 6.24e-05 lam 8e-05
+     22s it 180 mse 6.93e-05 lam 1e-04
+     23s it 200 mse 6.74e-05 lam 3e-04
+     25s it 220 mse 7.33e-05 lam 9e-05
+     26s it 240 mse 7.46e-05 lam 2e-04
+     28s it 260 mse 9.93e-05 lam 6e-05
+     29s it 280 mse 1.13e-04 lam 1e-04
+     31s it 300 mse 1.23e-04 lam 2e-04
+     33s it 320 mse 6.60e-05 lam 2e-04
+     35s it 340 mse 5.47e-05 lam 3e-04
+     36s it 360 mse 5.98e-05 lam 9e-05
+     38s it 380 mse 6.92e-05 lam 2e-04
+     39s it 400 mse 6.29e-05 lam 3e-04
+kas16_P_s1.npy 408 steg, diskret residual rms 1.04e-02 -> 2.75e-02 (median 5.9e-03 -> 1.1e-02)
+froe 7, mot tunet SDDP: PINN foer -0.0195 [-0.02, -0.019] | etter (LA1) -0.0481 [-0.053, -0.043] (se 0.0009) | etter LA0 -0.2621

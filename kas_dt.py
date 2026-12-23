@@ -1,0 +1,5 @@
+"""Tidsstegdiagnose paa kaskade n=4 (froe 7), med verdi paa sluttvannet: hvor mye av PINN-gapet er dommerens steg?  python kas_dt.py nett my.."""
+from hale import *
+n=4;sy=fpsys(n,True,1);D=Dommer(sy,True);c=KuttG('kutt/kasL/kas_n4_d1_5_800.json',sy);th=torch.stack([torch.tensor(np.load(f),device='cuda').float() for f in sorted(glob.glob(sys.argv[1]))]);ps=json.load(open('natt/tun_kas_n4_K5_W52_250.json'))['par'];pk=json.load(open('natt/korr_kasP.json'))['par'];VS=sddp_v(c,sy);raa=[0,.85,1]+[0]*8
+for my in map(int,sys.argv[2:]):
+    t0=time.time();q=medhale(D,D.run([('kutt',c,c.par([ps,raa,[.5]+raa[1:]])),('nett',th),('nettk',medkorr(th,pk,n)),('nett',th),('nett',th)],P=1024,years=20,seed=7,my=my,LA=[1,1,1,0,3]),20,VS);ref=q[0][0];f=lambda v:round(pct(v,ref)[0],4);print('my=%d: SDDP tunet %.4f utunet %+.4f (tint .5: %+.4f) | PINN LA1 %+.4f LA0 %+.4f LA3 %+.4f | +korr %+.4f (se %.4f) %.0f s'%(my,ref.mean(),f(q[0][1]),f(q[0][2]),f(q[1].mean(0)),f(q[3].mean(0)),f(q[4].mean(0)),*pct(q[2].mean(0),ref),time.time()-t0),flush=True)

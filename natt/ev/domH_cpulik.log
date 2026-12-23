@@ -1,0 +1,5 @@
+u335_25.npz                        sv 25 105 s LA-3: froe 7 raa 20.0512 tunet 20.0659 (223 s) [0.66, 0.78, 0.99, 0.06, 0.04, 0.06, 0.02, 0.08, 0.05, -0.06, 0.05]
+PINN froe 7: raa 20.0563 med korreksjon 20.0655 [0.003, 0.743, 0.997, -0.005, 0.038, 0.046, 0.021, -0.017, 0.091, -0.067, -0.024] (253 s)
+kalibrert modell, froe 71        SDDP 20.0365 | utunet -0.081 | PINN -0.033 (se 0.002) [-0.034, 0.006, -0.072] | startregel -3.617 (se 0.018)  | PINN+korr -0.010 (se 0.002) [0.013, 0.007, -0.05] | V fra PINN paa sluttvannet: [-0.033, -0.009]
+kalibrert modell, froe 73        SDDP 20.0303 | utunet -0.079 | PINN -0.039 (se 0.002) [-0.042, -0.0, -0.076] | startregel -3.635 (se 0.018)  | PINN+korr -0.015 (se 0.002) [0.008, 0.002, -0.055] | V fra PINN paa sluttvannet: [-0.039, -0.014]
+298 s

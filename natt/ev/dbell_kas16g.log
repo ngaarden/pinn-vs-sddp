@@ -1,0 +1,7 @@
+Jacobi mot differanse: 7.3e-05 relativt
+     10s it 40 mse 2.01e-05 lam 1e-04
+     19s it 80 mse 2.14e-05 lam 2e-04
+     27s it 120 mse 1.49e-05 lam 1e-04
+     35s it 160 mse 1.57e-05 lam 7e-05
+kas16_P_s1.npy 180 steg, diskret residual rms 1.12e-02 -> 8.66e-03 (median 5.9e-03 -> 5.4e-03)
+froe 7, mot tunet SDDP: PINN foer -0.0191 [-0.019] | etter (LA1) +0.0150 [0.015] (se 0.0009) | etter LA0 -0.0786

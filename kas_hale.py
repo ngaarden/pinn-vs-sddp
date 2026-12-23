@@ -1,0 +1,6 @@
+"""De konstruerte systemene paa nytt med verdi paa sluttvannet. Policyer og tuning uendret (tunet uten hale). python kas_hale.py kas|par n nett kutt parfil [korrfil]   FROE"""
+from hale import *
+kn,n,nf,kf,pf,cf=sys.argv[1],int(sys.argv[2]),*sys.argv[3:7];k=kn=='kas';sy=fpsys(n,k,1);D=Dommer(sy,k);c=KuttG(kf,sy);fs=sorted(glob.glob(nf));th=torch.stack([torch.tensor(np.load(f),device='cuda').float() for f in fs]);ps=json.load(open(pf))['par'];pk=json.load(open(cf))['par'];raa=[0,.85,1]+[0]*8 if k else [0,1,0,0,0,0,.85];pol=[('kutt',c,c.par([ps,raa])),('nett',th),('nettk',medkorr(th,pk,n))];VP=pinn_v(sy,k,fs[-1]);VS=sddp_v(c,sy);t0=time.time()
+for sd in map(int,os.environ.get('FROE','71,73').split(',')):
+    o=D.run(pol,P=2048 if n<16 else 1024,years=40,seed=sd,LA=1);SM=[S.view(K,-1,n)[0].mean().item() for S,x,K in D.slutt]
+    for t,q in(('uten hale',o),('V fra PINN',medhale(D,o,40,VP)),('V fra SDDP',medhale(D,o,40,VS))): ref=q[0][0];print('%s n=%d froe %d %-11s SDDP tunet %.4f utunet %+.4f | PINN %+.4f %s | +korr %+.4f (se %.4f) | slutt-S %s %.0f s'%(kn,n,sd,t,ref.mean(),pct(q[0][1],ref)[0],pct(q[1].mean(0),ref)[0],[round(pct(x,ref)[0],3) for x in q[1]],*pct(q[2].mean(0),ref),np.round(SM,3).tolist(),time.time()-t0),flush=True)

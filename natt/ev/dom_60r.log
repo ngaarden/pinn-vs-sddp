@@ -1,0 +1,14 @@
+PINN froe 7: raa 12.6780 med korreksjon 12.6823 [-0.0, 0.819, 0.993, -0.02, 0.024, 0.025, 0.004, 0.005, -0.011, -0.073, -0.001] (0 s)
+kalibrert modell, froe 71        SDDP 12.6411 | utunet -0.145 | PINN +0.065 (se 0.004) [0.07, 0.084, 0.076, 0.043, 0.052] | startregel -5.144 (se 0.029)  | PINN+korr +0.106 (se 0.002) [0.106, 0.112, 0.112, 0.11, 0.092]
+kalibrert modell, froe 73        SDDP 12.6342 | utunet -0.137 | PINN +0.064 (se 0.004) [0.069, 0.085, 0.074, 0.042, 0.05] | startregel -5.165 (se 0.028)  | PINN+korr +0.104 (se 0.003) [0.104, 0.111, 0.11, 0.108, 0.089]
+modellfeil: pris-sd x1,5         SDDP 13.1688 | utunet -0.021 | PINN +0.281 (se 0.007) [0.267, 0.299, 0.278, 0.281, 0.278] | startregel -6.254 (se 0.032)  | PINN+korr +0.255 (se 0.005) [0.235, 0.261, 0.254, 0.277, 0.249]
+modellfeil: pris-sd x0,7         SDDP 12.3277 | utunet -0.251 | PINN +0.001 (se 0.002) [0.017, 0.024, 0.02, -0.036, -0.02] | startregel -4.048 (se 0.025)  | PINN+korr +0.088 (se 0.002) [0.099, 0.1, 0.098, 0.082, 0.063]
+modellfeil: tilsig -20 %         SDDP 10.5730 | utunet +0.069 | PINN +0.159 (se 0.004) [0.111, 0.186, 0.178, 0.156, 0.165] | startregel -5.830 (se 0.027)  | PINN+korr +0.136 (se 0.002) [0.087, 0.146, 0.149, 0.159, 0.139]
+modellfeil: tilsig +20 %         SDDP 14.4273 | utunet -0.368 | PINN +0.030 (se 0.003) [0.075, 0.044, 0.03, -0.003, 0.001] | startregel -4.189 (se 0.032)  | PINN+korr +0.137 (se 0.003) [0.173, 0.139, 0.134, 0.13, 0.108]
+modellfeil: tilsig 1 mnd tidligere SDDP 12.5749 | utunet -0.047 | PINN +0.155 (se 0.004) [0.194, 0.171, 0.193, 0.082, 0.133] | startregel -4.408 (se 0.029)  | PINN+korr +0.174 (se 0.003) [0.214, 0.177, 0.207, 0.127, 0.147]
+modellfeil: vaer-CV x2           SDDP 11.6990 | utunet -0.362 | PINN -0.005 (se 0.006) [0.052, 0.007, -0.0, -0.089, 0.003] | startregel -4.683 (se 0.036)  | PINN+korr +0.111 (se 0.004) [0.151, 0.112, 0.115, 0.061, 0.117]
+HISTORIE 2013-25 SDDP        267.9 mill. euro/aar, mot SDDP -0.011 % [0.0, -0.022], bare 2020-25 +0.055 % | 35 rekkefoelger -0.073 % (-0.22 til +0.14)
+HISTORIE 2013-25 PINN        269.7 mill. euro/aar, mot SDDP +0.641 % [0.62, 0.664, 0.468, 0.709, 0.745], bare 2020-25 +1.045 % | 35 rekkefoelger +0.779 % (-0.70 til +2.04)
+HISTORIE 2013-25 startregel  260.5 mill. euro/aar, mot SDDP -2.777 % [-2.777], bare 2020-25 -3.222 % | 35 rekkefoelger -2.930 % (-4.38 til -0.92)
+HISTORIE 2013-25 PINN+korr   269.9 mill. euro/aar, mot SDDP +0.735 % [0.71, 0.761, 0.571, 0.796, 0.839], bare 2020-25 +1.066 % | 35 rekkefoelger +0.852 % (-0.53 til +2.02)
+292 s

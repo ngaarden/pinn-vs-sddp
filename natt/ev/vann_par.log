@@ -1,0 +1,3 @@
+par n=8  par_n8_d1_5_250        gratis vann: SDDP 0.0007 % PINN 0.0006 % av aarlig energi | tapt i klipping: 0.1128 / 0.1206 % | PINN mot SDDP -0.0145 %, naar gratis vann betales -0.0141 % (25 s)
+par n=16 par_n16_d1_5_250       gratis vann: SDDP 0.0008 % PINN 0.0007 % av aarlig energi | tapt i klipping: 0.1118 / 0.1141 % | PINN mot SDDP -0.0000 %, naar gratis vann betales +0.0003 % (67 s)
+par n=32 par_n32_d1_5_250       gratis vann: SDDP 0.0009 % PINN 0.0009 % av aarlig energi | tapt i klipping: 0.1118 / 0.1117 % | PINN mot SDDP +0.0208 %, naar gratis vann betales +0.0208 % (148 s)

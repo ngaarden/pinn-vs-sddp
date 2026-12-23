@@ -1,0 +1,6 @@
+kas n=4 froe 71 uten hale   SDDP tunet 14.2903 utunet -0.0183 | PINN -0.0264 [-0.013, -0.023, -0.023, -0.041, -0.031] | +korr +0.0135 (se 0.0005) | slutt-S [0.798, 0.801, 0.795] 14 s
+kas n=4 froe 71 V fra PINN  SDDP tunet 16.5188 utunet -0.0159 | PINN -0.0225 [-0.011, -0.019, -0.02, -0.035, -0.027] | +korr +0.0092 (se 0.0005) | slutt-S [0.798, 0.801, 0.795] 14 s
+kas n=4 froe 71 V fra SDDP  SDDP tunet 16.5229 utunet -0.0159 | PINN -0.0225 [-0.011, -0.019, -0.02, -0.035, -0.027] | +korr +0.0092 (se 0.0005) | slutt-S [0.798, 0.801, 0.795] 14 s
+kas n=4 froe 73 uten hale   SDDP tunet 14.2906 utunet -0.0186 | PINN -0.0249 [-0.012, -0.021, -0.021, -0.04, -0.03] | +korr +0.0141 (se 0.0006) | slutt-S [0.802, 0.805, 0.799] 28 s
+kas n=4 froe 73 V fra PINN  SDDP tunet 16.5195 utunet -0.0161 | PINN -0.0214 [-0.01, -0.018, -0.018, -0.035, -0.026] | +korr +0.0096 (se 0.0005) | slutt-S [0.802, 0.805, 0.799] 28 s
+kas n=4 froe 73 V fra SDDP  SDDP tunet 16.5236 utunet -0.0161 | PINN -0.0214 [-0.01, -0.018, -0.018, -0.035, -0.026] | +korr +0.0096 (se 0.0005) | slutt-S [0.802, 0.805, 0.799] 28 s

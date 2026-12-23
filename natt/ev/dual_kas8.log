@@ -1,0 +1,16 @@
+kas n=8 runde 0 (204 steg): V0 16.7111 tillegg 0.3667 OEVRE 17.07777 | J_pinn 16.46278 (se 0.00015) GAP 3.7356 %
+kas n=8 runde 1 (206 steg): V0 16.6483 tillegg 0.5304 OEVRE 17.17867 | J_pinn 16.46278 (se 0.00015) GAP 4.3485 %
+kas n=8 runde 2 (205 steg): V0 16.6703 tillegg 0.6122 OEVRE 17.28247 | J_pinn 16.46278 (se 0.00015) GAP 4.9791 %
+kas n=8 runde 3 (206 steg): V0 16.6734 tillegg 0.2840 OEVRE 16.95744 | J_pinn 16.46278 (se 0.00015) GAP 3.0047 %
+kas n=8 runde 4 (205 steg): V0 16.6651 tillegg 0.3991 OEVRE 17.06415 | J_pinn 16.46278 (se 0.00015) GAP 3.6529 %
+kas n=8 runde 5 (205 steg): V0 16.6550 tillegg 0.4441 OEVRE 17.09907 | J_pinn 16.46278 (se 0.00015) GAP 3.8650 %
+kas n=8 runde 6 (205 steg): V0 16.6248 tillegg 0.3807 OEVRE 17.00555 | J_pinn 16.46278 (se 0.00015) GAP 3.2970 %
+kas n=8 runde 7 (205 steg): V0 16.6439 tillegg 0.3249 OEVRE 16.96879 | J_pinn 16.46278 (se 0.00015) GAP 3.0736 %
+kas n=8 runde 8 (205 steg): V0 16.6527 tillegg 0.2956 OEVRE 16.94827 | J_pinn 16.46278 (se 0.00015) GAP 2.9490 %
+kas n=8 runde 9 (205 steg): V0 16.6216 tillegg 0.3411 OEVRE 16.96268 | J_pinn 16.46278 (se 0.00015) GAP 3.0365 %
+kas n=8 runde 10 (205 steg): V0 16.6227 tillegg 0.3748 OEVRE 16.99751 | J_pinn 16.46278 (se 0.00015) GAP 3.2481 %
+kas n=8 runde 11 (205 steg): V0 16.6040 tillegg 0.4615 OEVRE 17.06548 | J_pinn 16.46278 (se 0.00015) GAP 3.6610 %
+kas n=8 runde 12 (205 steg): V0 16.6247 tillegg 0.3865 OEVRE 17.01116 | J_pinn 16.46278 (se 0.00015) GAP 3.3310 %
+kas n=8 runde 13 (205 steg): V0 16.6264 tillegg 0.3475 OEVRE 16.97391 | J_pinn 16.46278 (se 0.00015) GAP 3.1048 %
+kas n=8 runde 14 (205 steg): V0 16.6405 tillegg 0.3337 OEVRE 16.97423 | J_pinn 16.46278 (se 0.00015) GAP 3.1067 %
+  etterproevd med finere (t,x) og 4x flere S-punkter: 16.94919 mot 16.94827. ENDELIG GAP 2.9546 %

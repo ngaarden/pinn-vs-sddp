@@ -1,0 +1,15 @@
+  t60_w28L_s0.npy it 10 froe 7 mot start +0.0106 % (se 0.0002) | spredning i par 1.5e-03, stoey 3.8e-04, 46 s
+  t60_w28L_s0.npy it 20 froe 7 mot start +0.0169 % (se 0.0004) | spredning i par 9.2e-04, stoey 3.9e-04, 91 s
+  beholder it 20
+  t60_w28L_s1.npy it 10 froe 7 mot start +0.0081 % (se 0.0002) | spredning i par 1.4e-03, stoey 3.5e-04, 46 s
+  t60_w28L_s1.npy it 20 froe 7 mot start +0.0134 % (se 0.0003) | spredning i par 7.9e-04, stoey 3.8e-04, 91 s
+  beholder it 20
+  t60_w28L_s2.npy it 10 froe 7 mot start +0.0019 % (se 0.0004) | spredning i par 1.2e-02, stoey 1.6e-03, 45 s
+  t60_w28L_s2.npy it 20 froe 7 mot start -0.0100 % (se 0.0009) | spredning i par 1.5e-02, stoey 2.1e-03, 89 s
+  beholder it 10
+  t60_w28L_s3.npy it 10 froe 7 mot start +0.0147 % (se 0.0002) | spredning i par 2.2e-03, stoey 4.1e-04, 46 s
+  t60_w28L_s3.npy it 20 froe 7 mot start +0.0251 % (se 0.0005) | spredning i par 9.2e-04, stoey 4.1e-04, 91 s
+  beholder it 20
+  t60_w28L_s4.npy it 10 froe 7 mot start +0.0087 % (se 0.0002) | spredning i par 8.8e-04, stoey 3.4e-04, 47 s
+  t60_w28L_s4.npy it 20 froe 7 mot start +0.0161 % (se 0.0003) | spredning i par 8.6e-04, stoey 3.3e-04, 92 s
+  beholder it 20

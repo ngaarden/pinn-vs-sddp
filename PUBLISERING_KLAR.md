@@ -1,224 +1,204 @@
 # Status før uavhengig gjennomgang
 
-22. desember 2026, kl. 20.23–21.00. Låste testfrø 99, 101 og 103 er ikke brukt. Tuning er bare gjort på frø 7. Nye kontrollfrø: 71 og 73.
+Oppdatert 23. desember 2026 etter nattkjøringen. Erstatter versjonen fra 22. desember, som fortsatt ligger i git-historikken.
 
-> **Rettelse, 23. desember 2026, kl. 00.20: simulatoren ga bort vann på Sira–Kvina.** Når tilsigsstøyen gjorde et lite magasin tomt, ble det manglende vannet gitt gratis. Tunet SDDP fikk 8,3 % av årsenergien slik, PINN 3,8 % og PINN med korreksjon 7,5 %. Alle simulerte Sira–Kvina-tall i del 3 er derfor for høye, og påstanden om at PINN taper med 0,75–1,0 % holder ikke. Se «Vannregnskap» i del 3. De konstruerte systemene (n = 4) er ikke berørt.
+Låste testfrø 99, 101 og 103 er ikke brukt. Alt valg og all tuning er gjort på frø 7. Kontrollfrø er 71 og 73.
 
 ## Kort svar
 
-**Ikke klar for kodefrys.** Tre av fem svakheter er i hovedsak besvart, men svarene er ikke bare gode for PINN.
+**Klar for linje-for-linje-gjennomgang, ikke for kodefrys.** PINN ligger nå likt med eller foran tunet SDDP på alle systemene der begge er dømt med de nye reglene, også uten korreksjonslag. Forspranget er lite, og det krymper når SDDP får mer tid.
 
-| Svakhet | Status | Svar |
+| System | SDDP-referanse (tunet, fire tråder) | PINN uten korreksjonslag | PINN med korreksjonslag |
+|---|---|---|---|
+| Kaskade n = 4, 1 prisfaktor | 800 sveip, 611 s | **+0,011 / +0,010 %** | +0,011 / +0,010 % |
+| Kaskade n = 16, 1 prisfaktor | 350 sveip, 1060 s | **+0,018 / +0,018 %** | +0,025 / +0,025 % |
+| Kaskade n = 16, 3 prisfaktorer | 205 sveip, 1805 s | **+0,092 / +0,089 %** | +0,097 / +0,093 % |
+| Kaskade n = 16, 4 prisfaktorer | 119 sveip, 1811 s | **+0,113 / +0,110 %** | +0,115 / +0,112 % |
+| Sira–Kvina, ny tilsigsmodell | 3×5×5 noder, 3307 s | **+0,064 / +0,061 %** | +0,058 / +0,055 % |
+
+Positivt tall betyr at PINN er best. Tallene er for frø 71 / 73. De to første radene bruker diskret Bellman. Radene med flere prisfaktorer bruker diskret Bellman og så finpuss direkte på inntekt. Sira–Kvina bruker bare finpuss på inntekt.
+
+**Påstanden som holder nå:** på vassdrag med mange magasiner og flere prisfaktorer gir PINN en like god eller litt bedre plan enn vår sterkeste SDDP, på noen minutter GPU-tid mot 10–55 minutter på fire CPU-tråder.
+
+**Påstander som ikke holder:**
+- «PINN er klart bedre enn SDDP.» Forspranget er høyst rundt 0,1 %, og SDDP var ikke helt konvergert på n = 16 og Sira–Kvina.
+- «PINN slår den best mulige SDDP-en.» Med flere prisfaktorer hadde SDDP bare 3–5 prisnoder per faktor.
+- «PINN er raskere på samme maskinvare.» På én CPU-kjerne er SDDP best på Sira–Kvina.
+- «PINN tjener mer i virkeligheten.» Historietesten peker den veien, men er for kort til å avgjøre det.
+
+## 1. Feil som kunne felt oss, funnet og rettet i natt
+
+| Feil | Hva den gjorde | Retting |
 |---|---|---|
-| 1. Verdi mot konvergert SDDP | Besvart for n = 4, delvis for n = 16 | På kaskaden, n = 4 og 800 sveip: PINN +0,013 % med korreksjonslag, **0,025–0,043 % bak uten**. n = 16 og 350 sveip: +0,025 % med, 0,037 % bak uten |
-| 2. Ekte vassdrag | Første versjon ferdig | Sira–Kvina, med betalt vann: **i praksis likt med korreksjon (+0,04 %), PINN 2,1 % bak uten.** Tilsigsmodellen må byttes før tallene er endelige |
-| 3. GPU mot CPU | Samlet | På én CPU-kjerne er SDDP best på kaskade n = 4. Ikke målt på Sira–Kvina |
-| 4. Garanti | Virker | n = 4: PINN er høyst 0,51 % (parallelt) og 1,19 % (kaskade) fra det optimale |
-| 5. Uavhengig kontroll | Klar til å starte | Fillisten står nederst |
+| **Vannet som er igjen ved slutten var verdt null** | Lønte seg å tømme magasinene mot slutten. På Sira–Kvina var det meste av gevinsten fra tuning og korreksjonslag bare dette | Dommeren legger til verdien av restvannet, med **samme V for alle** ([hale.py](hale.py)). V fra SDDP og V fra PINN gir samme svar innenfor 0,01 prosentpoeng |
+| **Tilsigsstøyen ga bort vann på Sira–Kvina** | SDDP fikk 8,3 % av årsenergien gratis | Ny tilsigsmodell der tilsiget aldri er negativt |
+| **Varmstart av SDDP med ugyldige kutt** | Kutt kopiert fra en nabonode kan ligge under sann verdi og blir da aldri fjernet. Grensen V0 ble 3 % for lav | De kopierte kuttene byttes ut i de første åtte sveipene. Bare én avbrutt kjøring var rammet |
+| **PINN fikk feil skala i modellfeil-testene** | PINN så ut til å tape med 0,5–0,8 % | Policyen bruker nå skalaen den er trent med |
+| **SDDP var satt opp for svakt i første forsøk** | SDDP lå 1 % bak | Flere tilstander per sveip, riktig ekstrapolering og flere varianter av fremsyn |
 
-**Påstanden som holder:** på de konstruerte systemene når PINN SDDP-nivå på sekunder på GPU, og verdien har en beregnet øvre grense. **For Sira–Kvina er det ikke avgjort ennå.**
+Tall fra før disse rettelsene, også i `PRISFAKTOR_PILOT.md` og `NATT_RAPPORT.md`, skal ikke brukes.
 
-## 1. Kaskaden mot lang SDDP
+## 2. Sira–Kvina med værfaktor
 
-Verdi over 40 år mot beste SDDP. SDDP er tunet på frø 7 fra to startpunkter for hver sveiplengde. Snitt av frø 71 og 73, 4096 baner, standardfeil under 0,001 prosentpoeng.
-
-### n = 4 (referanse: 800 sveip, 611 s med fire tråder)
-
-| | Tid | Uten korreksjon | Med korreksjon |
-|---|---|---|---|
-| PINN, GPU, 5 frø | 10 s | −0,035 % | +0,013 % |
-| PINN, GPU, 3 frø (dagens kode) | 20 s | −0,043 % | +0,012 % |
-| PINN, GPU, 5 frø | 30 s | −0,025 % | +0,014 % |
-| SDDP, 250 sveip | 146 s | −0,027 % (utunet) | −0,005 % (tunet) |
-| SDDP, 500 sveip | 340 s | −0,023 % (utunet) | −0,002 % (tunet) |
-| SDDP, 800 sveip | 611 s | −0,018 % (utunet) | 0 (tunet, referanse) |
-
-- Alle 13 nett leder med korreksjon (+0,011 til +0,014 %). Ingen leder uten.
-- Fra 500 til 800 sveip fikk SDDP bare 0,002 % til. Den er nær konvergert, og ledelsen forsvinner trolig ikke helt. Den er likevel svært liten.
-
-### n = 16
-
-SDDP rakk **350 sveip** (1060 s med fire tråder), ikke 400–500. Referansen er tunet fra ett startpunkt med fire runder. 2048 baner, standardfeil under 0,001 prosentpoeng.
-
-| | Tid | Uten korreksjon | Med korreksjon |
-|---|---|---|---|
-| PINN, GPU, 5 frø | 40 s | −0,037 % | **+0,025 %** (dårligste nett +0,022 %) |
-| SDDP, 250 sveip | 681 s | −0,053 % (utunet) | −0,002 % (tunet) |
-| SDDP, 350 sveip | 1060 s | −0,044 % (utunet) | 0 (tunet, referanse) |
-
-Bildet er det samme: PINN leder litt med korreksjon og ligger bak uten. Her kan flere sveip og mer tuning fortsatt krympe ledelsen. Det tar nattkjøringen.
-
-## 2. Garantert avstand til det optimale
-
-**Metode** ([dual.py](dual.py), [dual_stram.py](dual_stram.py)). For enhver glatt V gir Itôs formel og HJB-likningen
-
-```
-V*  ≤  V(z0) + E ∫ e^(−ρt) sup_S R(t, x_t, S) dt
-```
-
-der R er feilen i HJB-likningen. Det er informasjonsrelaksasjon med martingalstraff fra V, der det indre problemet er relaksert punktvis i tid. Prisen påvirkes ikke av styringen, så forventningen er et vanlig integral uten Monte Carlo-støy. PINN-ens egen verdi regnes med samme V som kontrollvariat.
-
-Policyen vurderes uendret. Grensen kommer fra en egen kopi av nettet, som er ettertrent der R er størst. Det er lov, siden grensen gjelder for alle V.
-
-### Kontroll mot fasit, n = 1
+**Tilsigsmodell** ([ekte_vaer.py](ekte_vaer.py), låst kl. 03.00 før noen sammenligning): `tilsig = sesongnormal × exp(y − v/2)`, der y er én felles værfaktor.
 
 | Størrelse | Verdi |
 |---|---|
-| PINN-policyens verdi | 15,0964 (se 0,00003) |
-| Fasit V* fra differansemetode (fire gitter, ekstrapolert) | 15,096 ± 0,001 |
-| Øvre grense | 15,1117 |
+| Kalibreringsdata | NVE, daglig, 1991–2020 |
+| Halveringstid for været | 7,5 døgn |
+| Standardavvik for y | 0,61 |
+| Sesongnormal, fire harmoniske | R² ca. 0,99 |
+| Variasjon i snitt over 1–365 dager, modell mot data | innenfor ca. 8 % |
 
-Øvre grense ligger 0,10 % over fasit. PINN og fasit er like innenfor nøyaktigheten til differansemetoden (ca. 0,005 %), så testen kan ikke skille dem. Første fasitkjøring ga 15,03, lavere enn PINN. Årsaken var at den ikke hadde svingt seg inn og hadde for grovt gitter.
-
-### Resultat
-
-| System | PINN-verdi | Øvre grense | **Garantert gap, PINN** | Gap, tunet SDDP |
-|---|---|---|---|---|
-| Parallell n = 4 | 15,6310 | 15,7103 | **≤ 0,51 %** | ca. ≤ 0,53 % |
-| Kaskade n = 4 | 16,4483 | 16,6433 | **≤ 1,19 %** | ca. ≤ 1,2 % |
-| Parallell n = 8 | 15,6315 | 15,9149 | ≤ 1,81 % | ikke beregnet |
-| Kaskade n = 8 | 16,4662 | 17,0368 | ≤ 3,47 % | ikke beregnet |
-
-**Forbehold:**
-- Gapet er en øvre skranke. Det sanne gapet er trolig langt mindre, men det er ikke bevist. Grensen kan ikke avgjøre om PINN eller SDDP er best, for forskjellen mellom dem er rundt 50–100 ganger mindre.
-- For n = 8 er grensen bare trent i 80–100 s og er tydelig løsere. Det sier lite om policyen.
-- Største R over S er funnet med numerisk søk, ikke bevist med intervallregning. Fire ganger flere søkepunkter og finere gitter endret grensen med høyst 0,012 % på n = 4.
-- Grensen gjelder modellen i kontinuerlig tid og med uendelig horisont. SDDP-gapet er regnet om fra den parvise simuleringen (40 år, 3,65-dagers steg), så det er omtrentlig.
-- Bare én prisfaktor. Grensen er ikke beregnet for Sira–Kvina.
-
-## 3. Ekte vassdrag: Sira–Kvina
-
-Jeg valgte Sira–Kvina fordi det ligger i NO2, der jeg hadde åpne prisdata fra 2011.
-
-| Magasin | Volum (mill. m³) | Kraftverk | Energi (kWh/m³) | Slukeevne (m³/s) | Lokalt tilsig (mill. m³/år) |
-|---|---|---|---|---|---|
-| Svartevatn | 1398 | Duge | 0,555 | 99,9 | 479 |
-| Gravatn/Valevatn | 353 | Tjørhom | 0,370 | 90,1 | 1127 |
-| Homstølvatn + Ousdalsvatn + Tjørhomvatn | 70 | Tonstad | 1,052 | 253,2 | 2251 |
-| Sirdalsvatn/Lundevatn | 161 | Åna-Sira | 0,111 | 375,4 | 1926 |
-
-**Kilder**
-- Volum og reguleringsgrad for Svartevatn (292 %): [Sira-Kvina, magasiner](https://www.sirakvina.no/magasiner) og [Svartevatn](https://www.sirakvina.no/svartevatn).
-- Slukeevne, energi og middelproduksjon 1991–2020: NVEs vannkraftdatabase, `api.nve.no/web/Powerplant/GetHydroPowerPlantsInOperation`. Tilsiget er regnet ut som middelproduksjon delt på energi per m³.
-- Sesongform og variasjon i tilsiget: NVEs tilsigsserier 2026 (Jogla, Gjuvvatn, Årdal), daglig.
-- Pris: NO2 spot fra Energinet (`api.energidataservice.dk`), delt på snittet av de siste 364 dagene.
-
-**Kalibrering**
-
-| Størrelse | Resultat |
-|---|---|
-| Rask prisfaktor | tilbakevending 65 per år (halveringstid ca. 4 dager) |
-| Langsom prisfaktor | tilbakevending 3,2 per år (halveringstid ca. 11 uker) |
-| Standardavvik, data mot modell (2013–2019) | 0,254 mot 0,251 |
-| Feil i autokorrelasjonen (rms) | 1,7 % av variansen |
-| Skjevhet og kurtose i data (modellen har 0 og 3) | 0,36 og 3,8 |
-| Sesongkurve for tilsig, R² mot daglig normal | 0,37 (Jogla), 0,55 (Gjuvvatn), 0,86 (Årdal) |
-
-**Svakt punkt:** én cosinus beskriver fjelltilsiget dårlig (R² 0,37). Prismodellen passer 2013–2019, men ikke krisen: i 2021 var største avvik 6,8 mot et standardavvik på 0,25.
+Både PINN og SDDP ser y, og begge har den som tilstand. SDDP har 3×5×5 noder (rask pris, langsom pris, vær).
 
 ### Resultater
 
-SDDP har 3×3 prisnoder og 400 sveip (328 s, fire tråder). PINN har tre nett: to trent i 20 s og ett i 60 s. Dagssteg. Begge er tunet på frø 7 med fem runder. Positivt tall betyr at PINN er best.
+Tunet SDDP er nullpunktet. 20 år med dagssteg, 1024 baner og verdi på restvannet. Fem PINN-nett.
 
-| Test | PINN uten korreksjon | PINN med korreksjon | SDDP uten tuning |
+| Test | PINN, vanlig trening (60 s) | PINN + finpuss på inntekt | SDDP uten tuning |
 |---|---|---|---|
-| Kalibrert modell (20 år) | −3,53 % | **−1,01 %** | −3,20 % |
-| Prisvariasjon × 1,5 | −1,96 % | −0,58 % | −1,82 % |
-| Prisvariasjon × 0,7 | −5,03 % | −1,39 % | −4,66 % |
-| Tilsig −20 % | −3,40 % | −1,13 % | −2,82 % |
-| Tilsig +20 % | −3,56 % | −1,01 % | −3,47 % |
-| Tilsig én måned tidligere | −3,61 % | −0,81 % | −3,33 % |
-| Tilsigsstøy × 2 | −7,56 % | −2,98 % | −6,93 % |
-| **Ekte historie 2013–2025** | −0,09 % | **+0,10 %** | −0,40 % |
+| Kalibrert, frø 71 | +0,040 % | **+0,064 %** | −0,047 % |
+| Kalibrert, frø 73 | +0,037 % | **+0,061 %** | −0,045 % |
+| Prisvariasjon × 1,5 | +0,046 % | +0,081 % | −0,083 % |
+| Prisvariasjon × 0,7 | +0,068 % | +0,086 % | −0,033 % |
+| Tilsig −20 % | +0,005 % | +0,016 % | −0,013 % |
+| Tilsig +20 % | +0,120 % | +0,161 % | −0,092 % |
+| Tilsig én måned tidligere | +0,113 % | +0,128 % | +0,029 % |
+| Værvariasjon × 2 | +0,056 % | +0,132 % | −0,122 % |
+| **Historie 2013–2025** | +0,27 % | **+0,30 %** | −0,14 % |
 
-**Tabellen over bruker den gamle simulatoren med gratis vann.** Radene med modellfeil må kjøres på nytt. Historietesten er ikke berørt av klippingen, men SDDP og korreksjonslaget var tunet i den gamle simulatoren. Slik den sto, var PINN bak i alle seks simulerte forstyrrelsene.
+- Standardfeilen er 0,001–0,003 prosentpoeng på de simulerte radene.
+- Korreksjonslaget trengs ikke lenger på Sira–Kvina.
+- Fire av fem nett ble bedre av finpussen, og ett ble dårligere (+0,024 % på frø 71). Med vakten i del 4 blir snittet +0,069 / +0,066 %.
+- Finpussen tar ca. 90 s klokketid per nett med GPU-en dempet til 50 %, i tillegg til 60 s trening.
+- **Historien avgjør ikke.** SDDP får 259,2 mill. euro per år. Med samme priser og 35 rekkefølger av tilsigsårene varierer vanlig PINN fra −0,58 til +1,96 % mot SDDP.
+- **Forspranget krymper med lengre SDDP.** Mot 1300 s SDDP var vanlig PINN +0,058 / +0,054 %. Mot 3307 s er den +0,040 / +0,037 %. Jeg vet ikke hvor det stopper.
 
-**Historien er for kort til å kåre en vinner.** Med samme priser og 35 ulike rekkefølger av tilsigsårene varierer PINN med korreksjon fra −0,71 til +0,88 % mot SDDP, med snitt +0,05 %. Verdien er ca. 266 mill. euro per år for begge. Dagens tilsig er kjent for begge i denne testen, og 2021–2025 er utenfor kalibreringsperioden.
+### Én CPU-kjerne
 
-**Hvorfor PINN taper i simuleringen:** delvis tidsoppløsning. PINN-likningen forutsetter kontinuerlig styring, men dommeren tar dagssteg. Magasin 3 og 4 rommer bare ca. 7 og 10 dagers gjennomstrømning. Med fire ganger finere steg halveres tapet omtrent:
-
-| Tidssteg (8 år, 4 tuningrunder) | PINN uten korreksjon | PINN med korreksjon |
+| | Kjernesekunder | Mot SDDP med 420 kjernesekunder |
 |---|---|---|
-| 1 døgn | −3,95 % | −1,92 % |
-| 6 timer | −2,22 % | −0,90 % |
+| SDDP, 25 sveip, tunet | 420 (105 s × 4 tråder) | 0 |
+| PINN, uten korreksjon, 3 frø | 240 | **−0,033 / −0,039 %** |
+| PINN, med korreksjon, 3 frø | 240 | −0,010 / −0,015 % |
 
-Resten er ikke forklart. PINN er også dårligere trent her: feilen i likningen er 1,5e-5 etter 60 s, mot rundt 1e-6 på de konstruerte systemene.
+**SDDP er best på CPU her**, men den fikk også mer regnetid. Mot den lange SDDP-en ligger CPU-PINN 0,10 % bak. PINN-ens fart kommer fra GPU-en, og det bør stå i artikkelen.
 
-**Tuningen er ikke ferdig.** Med 12 runder i stedet for 5 ble SDDP 0,7 % bedre, og PINN med korreksjon ligger da 0,75 % bak i den kalibrerte modellen. De andre radene er ikke kjørt på nytt med 12 runder. Det gjelder også historietesten.
+## 3. Mange magasiner og flere prisfaktorer
 
-### Vannregnskap (23. desember)
+Kaskade med 16 magasiner i fire vassdrag. SDDP-en er tunet på frø 7 for hver varighet. 40 år, 1024 baner, tre PINN-nett.
 
-Ny test der manglende vann betales til dagens pris, med energien i alle kraftverkene nedstrøms. Begge metoder er tunet på nytt på frø 7 med 12 runder. Frø 71 og 73, 20 år, dagssteg.
+### Tre prisfaktorer
 
-| Simulator | PINN uten korreksjon | PINN med korreksjon | Gratis eller kjøpt vann, SDDP |
+| Metode | Tid | Frø 71 | Frø 73 |
 |---|---|---|---|
-| Gammel, gratis vann | −4,20 % | −0,75 % | 8,3 % av årsenergien |
-| **Betalt vann, begge tunet på nytt** | −2,08 % | **+0,04 %** | 1,0 % |
+| SDDP, 3×5×3 noder | 1805 s | 0 | 0 |
+| SDDP, 3×5×3 noder | 602 s | −0,023 % | −0,021 % |
+| SDDP, 3×5×3 noder | 305 s | −0,096 % | −0,097 % |
+| SDDP, 3×3×1 noder | 120 s | −0,226 % | −0,242 % |
+| PINN, vanlig trening | 60 s GPU | −0,109 % | −0,109 % |
+| **PINN + diskret Bellman** | 120 s GPU | **+0,026 %** | **+0,024 %** |
+| PINN + diskret Bellman + korreksjonslag | 120 s GPU | +0,082 % | +0,079 % |
+| **PINN + diskret Bellman + finpuss på inntekt** | 120 s + finpuss | **+0,092 %** | **+0,089 %** |
+| Samme, med korreksjonslag | 120 s + finpuss | +0,097 % | +0,093 % |
 
-- Forskjellen på +0,04 % er for liten til å kåre en vinner. Standardfeilen er 0,009 prosentpoeng, og usikkerheten i tuningen kommer i tillegg.
-- PINN trenger fortsatt korreksjonslaget. Uten det taper den 3,5 % av årsenergien som overløp fra støy den ikke regner med.
-- Uten tilsigsstøy (frø 79) er PINN uten korreksjon 0,14 % foran SDDP uten tuning.
-- Konstruerte systemer, n = 4: gratis vann er høyst 0,004 % av årsenergien, og forskjellen mellom metodene endres med høyst 0,001 prosentpoeng. n = 8 og større er ikke sjekket.
+Finpussen på inntekt tok ca. 280 s klokketid per nett med GPU-en dempet til 50 %. Vakten var på, men slo aldri inn her.
 
-**Dette er en diagnose, ikke den endelige modellen.** Støyen per døgn er fortsatt for stor, og den kan gi negativt tilsig. Neste steg er en felles vått/tørt-faktor kalibrert på NVEs døgntall.
+På 120 sekunder ligger PINN altså 0,25–0,27 % foran SDDP uten korreksjonslag. SDDP trenger rundt en halvtime for nesten å ta den igjen.
 
-**Hva modellen mangler**
-- Kvina-grenen er lagt inn som uregulert tilsig. I virkeligheten har den 1062 mill. m³ magasin (Roskreppfjorden, Nesjen og Øyarvatn). Dette er den største forenklingen.
-- Pumping i Duge, minstevannføring, vannvei-begrensninger og reservemarkeder er ikke med.
-- Tilsigsstøyen er uavhengig fra dag til dag og mellom magasinene. For det minste magasinet gir den omtrent tre ganger for store daglige utslag.
-- Virkningsgradstap (10 % ved full last) og prispåvirkning er valgt av meg.
+### Fire prisfaktorer
 
-## 4. Tid: GPU og én CPU-kjerne
+| Metode | Tid | Frø 71 | Frø 73 |
+|---|---|---|---|
+| SDDP, 3×3×3×3 noder | 1811 s | 0 | 0 |
+| SDDP, 3×3×3×3 noder | 608 s | −0,004 % | −0,004 % |
+| SDDP, 3×3×3×3 noder | 308 s | −0,188 % | −0,190 % |
+| SDDP, 3×3×1×1 noder | 121 s | −0,292 % | −0,289 % |
+| PINN, vanlig trening | 60 s GPU | −0,100 % | −0,101 % |
+| PINN, vanlig trening + korreksjonslag | 60 s GPU | +0,094 % | +0,092 % |
+| PINN + diskret Bellman | 120 s GPU | +0,027 % | +0,024 % |
+| **PINN + diskret Bellman + finpuss på inntekt** | 120 s + finpuss | **+0,113 %** | **+0,110 %** |
 
-Tall for konstruerte systemer fra [NATT_RAPPORT.md](NATT_RAPPORT.md), avvik mot SDDP med 250 sveip. Parallelltallene er målt med den gamle, ulike forbitappingsregelen. De viser tidsbruk, ikke et riktig forsprang.
+SDDP står nesten stille fra 608 til 1811 s. Da er det trolig prisgitteret med bare tre noder per faktor som begrenser den, ikke antall sveip. **Et finere gitter kan gjøre SDDP bedre**, og det er ikke testet for fire faktorer.
 
-| System | PINN, GPU (RTX 2080) | PINN, én CPU-kjerne | SDDP, én CPU-kjerne | SDDP, fire tråder |
+**Forbehold:** n = 16-systemet er konstruert. SDDP går med 35 % CPU-struping om natten, men pausene er trukket fra i tiden. Tuning og korreksjonslag er ikke med i tiden for noen av metodene.
+
+## 4. Hvorfor PINN lå bak uten korreksjonslag, og hva som hjalp
+
+**Diagnose:** tidssteget, ikke nettet. PINN lærte en likning i kontinuerlig tid, men dømmes med steg på 3,65 dager. Kaskade n = 4, frø 7:
+
+| Steg per år | 100 | 200 | 400 | 800 |
 |---|---|---|---|---|
-| Parallell n = 4 | 5 s | 30 s | 288 s (125 sveip) | 141 s (250), 781 s (887) |
-| Parallell n = 8 | 10 s | 90 s | 461 s (125 sveip) | 316 s (250) |
-| Kaskade n = 4 | 10 s | 60 s: −0,094 %, 180 s: −0,028 % | 52 s (40 sveip) er omtrent like bra som PINN etter 180 s | 146 s (250), 611 s (800) |
-| Kaskade n = 8 | 20 s | 400 s | 446 s (125 sveip) | 297 s (250) |
-| Sira–Kvina | 20–60 s, men dårligere kvalitet | ikke mulig ennå (CPU-koden støtter én prisfaktor) | ikke målt | 328 s (400) |
+| PINN mot SDDP | −0,014 % | −0,012 % | −0,006 % | −0,002 % |
 
-Kaskadetallene for PINN i tabellen er uten korreksjon. Tuning er ikke med i tiden for noen av metodene.
+| Forsøk | Resultat | Beholdt? |
+|---|---|---|
+| **Diskret Bellman** ([dbell.py](dbell.py)): etterlær likningen med dommerens eget steg | Kaskade n = 4: −0,030 → +0,011 %. n = 16: −0,032 → +0,018 %. n = 16 med tre faktorer: −0,109 → +0,026 %. Alle på 71/73 | **Ja** |
+| Diskret Bellman på Sira–Kvina | +0,013 og −0,024 % på to nett (frø 7) | **Nei**, ingen gevinst |
+| **Finpuss av hele nettet på inntekt** ([direkte.py](direkte.py)) | n = 4: samme sted som diskret Bellman, innenfor 0,003 %. Sira–Kvina: +0,024 % på 71/73. n = 16 med tre faktorer: ytterligere +0,065 %, og med fire faktorer +0,086 %, på 71/73 | **Ja** |
+| Vannverditrening, flere punkter ved veggene, delt nett | Ikke kjørt. Diagnosen pekte ikke på nettfeil | – |
+| Bredere nett, exp(y) som inngang, annen koordinat | Under 0,05 % på Sira–Kvina (frø 7), ingen gevinst | Nei |
+| SDDP trent med dommerens steg (478 sveip, 420 s) | 0,010 % bak den vanlige ukes-SDDP-en på n = 4 | Nei |
 
-## 5. Til ingeniøren: filer som bør leses linje for linje
+**Det som gikk galt underveis:**
+- Diskret Bellman var ustabil på n = 16: ett av to nett endte på −0,76 %. Sterkere demping (tau = 0,01) ga fem av fem stabile nett.
+- Finpuss på inntekt ødela nettene (−24 %) med for store steg. Med små steg ble fire av fem nett på Sira–Kvina bedre og ett dårligere. Derfor la jeg inn en vakt som beholder beste mellomstopp på frø 7. **Vakten ble lagt til etter at jeg hadde sett resultatet på 71/73**, så den bør prøves på nye frø.
 
-1. [fp_sim.cu](fp_sim.cu): simulatoren og HJB-likningen. Se særlig `frem_` (vannbalanse og klipping), `verdi_` (hvordan SDDP-kutt og nett blir til vannverdier) og `resK`.
-2. [fp_vegg.h](fp_vegg.h): fordelingen av vann mellom kraftverkene. Forbitappingsfeilen lå her.
-3. [fp_sddpkjerne.cpp](fp_sddpkjerne.cpp) og [fp_sddpcpu.py](fp_sddpcpu.py): ukeproblemet, bakoverfeiingen, utvalget av kutt og hoppet i nivå.
-4. [fp_eksport.py](fp_eksport.py): hvordan modellen oversettes til SDDP. Er ukemodellen den samme som i simulatoren?
-5. [dual.py](dual.py) og [dual_stram.py](dual_stram.py): beviset for den øvre grensen, og søket etter største R.
+At to ulike metoder lander på samme verdi for n = 4, tyder på at det er lite mer å hente der. Det er ikke et bevis.
 
-**Spørsmål det er verdt å stille:**
-- Får SDDP nok hjelp? Den lærer med ukesteg, men dømmes med 3,65 dager eller ett døgn.
-- Er korreksjonslaget rettferdig? PINN bruker ett sett tunet på n = 4. SDDP tunes for hver n.
-- Er det riktig at vannet klippes gratis når støyen gjør et magasin tomt?
+## 5. Garantert avstand til det optimale
 
-`SDDP.jl` og `fast_sddp` er ikke kjørt på Sira–Kvina. Modellene deres må utvides med ulik energi per kraftverk først.
+For enhver glatt V gir Itôs formel og HJB-likningen `V* ≤ V(z0) + E ∫ e^(−ρt) sup_S R(t, x_t, S) dt`. Se [dual.py](dual.py) og [dual_stram.py](dual_stram.py).
 
-## Kontroller i dag
+| System, én prisfaktor | Før | Nå |
+|---|---|---|
+| Parallell n = 4 | ≤ 0,51 % | **≤ 0,45 %** |
+| Kaskade n = 4 | ≤ 1,19 % | **≤ 0,85 %** |
+| Parallell n = 8 | ≤ 1,81 % | ≤ 1,52 % |
+| Kaskade n = 8 | ≤ 3,47 % | ≤ 2,95 % |
+
+- Grensen er 40–80 ganger grovere enn forskjellen mellom PINN og SDDP på n = 4. Den kan ikke avgjøre hvem som er best.
+- Den gjelder PINN-policyen fra vanlig trening, i kontinuerlig tid og med uendelig horisont.
+- Største R er funnet med numerisk søk, ikke bevist.
+- Ingen grense er beregnet for flere prisfaktorer eller Sira–Kvina.
+
+## 6. Kontroller
 
 | Kontroll | Resultat |
 |---|---|
-| Ukeproblemet i SDDP for Sira–Kvina mot SLSQP, 60 tilfeller | største avvik 8e-11 |
-| PINN-likningen for Sira–Kvina mot float64-autodiff, 150 punkter | største avvik 8e-5, mot typisk feil 4e-3 |
-| Samme policy vurdert med to ulike V (n = 4) | 15,6310 og 15,6308 |
+| HJB-residual med værfaktor mot float64-autodiff | største avvik 5e-5, typisk residual 1e-2 |
+| GPU-simulator mot uavhengig Python/SLSQP, 120 dager | største avvik 4e-7, vannbalansen går opp |
+| C++-kuttutvalg mot numpy | identisk |
+| Gammelt kaskadesystem etter kodeendringene | samme tall, siffer for siffer |
+| Gratis vann, konstruerte systemer n = 8, 16, 32 | høyst 0,004 % av årsenergien |
+| Verdien når gratis vann må betales | endrer PINN mot SDDP med høyst 0,002 prosentpoeng der begge er målt |
 
-**Feil jeg gjorde:** en datamappe havnet kort i `storage-floquet-perf/`. Den er flyttet ut, og ingen eksisterende filer der ble endret.
+Gratis vann på kaskade n = 8 og 32 er bare målt for PINN, fordi de gamle SDDP-kuttene har et annet filformat.
 
-## Gjenstår: nattkjøring
+## 7. Hva fagfeller vil spørre om
 
-Ikke startet. Start den når PC-en er ledig hele natten:
+1. **Er SDDP konvergert?** Nær på n = 4. Ikke på n = 16 eller Sira–Kvina. På Sira–Kvina var avstanden mellom grensen og simulert verdi i SDDP-ens egen modell 0,7 % etter 1300 s.
+2. **Får begge like mye hjelp?** SDDP har 11 parametre tunet på simulert inntekt. PINN med finpuss på inntekt justerer hele nettet (2213 vekter på Sira–Kvina). SDDP-kuttene kunne i prinsippet fått samme behandling, og det har jeg ikke prøvd. Diskret Bellman har ikke dette problemet, for den bruker bare likningen.
+3. **Er modellen realistisk?** Kvina-grenens magasiner (1062 mill. m³), pumping, minstevannføring og reservemarkeder mangler. Én felles værfaktor er en forenkling, for målte korrelasjoner mellom seriene er bare 0,31–0,49. Sammenhengen mellom pris og tilsig er ikke med.
+4. **Er SDDP-en standard?** Den er vår egen, 72–94 ganger raskere enn SDDP.jl på de konstruerte systemene. SDDP.jl er ikke kjørt på Sira–Kvina.
+5. **Er nettene valgt ut?** Nei. Alle trente frø er med i snittene, og vakten er beskrevet over.
 
-```powershell
-bash fp_nattkjoring.sh
-```
+**Ikke gjort i natt:** finere prisgitter for SDDP med fire faktorer. Kaskade n = 16 med én faktor ble ikke kjørt videre til 450–500 sveip. CPU-tiden gikk til Sira–Kvina og flere prisfaktorer. Kaskade n = 8 og 32 og parallelle systemer over n = 4 er ikke dømt på nytt med verdi på restvannet.
 
-Den kjører kaskade n = 4, 8 og 16 med opptil 1000–2500 sveip, strammere garanti for n = 4 og 8, og Sira–Kvina med finere prisgitter, fem frø og lengre trening. SDDP-delen har tidsgrenser på til sammen ca. 4 timer. GPU-en er dempet til 50 %.
+## 8. Til ingeniøren: filer som bør leses linje for linje
 
-## Anbefaling
+1. **[fp_sim.cu](fp_sim.cu) med [fp_vegg.h](fp_vegg.h):** simulatoren, vannbalansen, tilsiget og HJB-likningen. Alt annet hviler på denne.
+2. **[ev_sddp.py](ev_sddp.py) med [ekte_sddpkjerne.cpp](ekte_sddpkjerne.cpp) og [ev_sddpkjerne.cpp](ev_sddpkjerne.cpp):** SDDP-en. Sjekk særlig kuttutvalget, `varm` og hoppet i nivå.
+3. **[ev.py](ev.py) og [ekte_vaer.py](ekte_vaer.py):** Sira–Kvina-modellen og kalibreringen. Får SDDP og simulatoren samme tilsig og pris?
+4. **[dbell.py](dbell.py):** diskret Bellman, forventningen over støy og den frosne styringen.
+5. **[hale.py](hale.py) og [ev_dom.py](ev_dom.py):** dommeren, verdien av restvannet og hvilke frø som brukes hvor.
 
-1. **Vent med Sira–Kvina-delen av nattkjøringen** til tilsigsmodellen er byttet, men la ingeniøren begynne på filene over med en gang. Det trenger ikke vente.
-2. **Bytt tilsigsmodell på Sira–Kvina før kodefrys**, og kjør alle tester der på nytt. Det er den testen fagfeller vil bry seg mest om.
-3. **Så låst sluttest** på 101 og 103, med hastighet og garanti som hovedpåstand.
+Hvis tiden er knapp: les 1, 2 og 5 først. En feil der endrer konklusjonen.
+
+## 9. Anbefalt vei videre
+
+1. Gjennomgang av filene over, og retting av det som blir funnet.
+2. Kjør SDDP på Sira–Kvina til den flater ut, og n = 16 med finere prisgitter (uten struping). Det er de viktigste åpne testene. `natt/cpu_brems.txt` må settes til 1 først.
+3. Frys koden, og bestem på forhånd hvilke tabeller som skal rapporteres.
+4. Låst sluttest på 101 og 103, én gang.

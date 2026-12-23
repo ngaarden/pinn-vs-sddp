@@ -1,0 +1,4 @@
+my=100: SDDP tunet 16.5025 utunet -0.0115 (tint .5: -0.0098) | PINN LA1 -0.0138 LA0 -0.0356 LA3 -0.0117 | +korr +0.0094 (se 0.0006) 7 s
+my=200: SDDP tunet 16.4515 utunet -0.0097 (tint .5: -0.0083) | PINN LA1 -0.0116 LA0 -0.0193 LA3 -0.0101 | +korr +0.0085 (se 0.0006) 14 s
+my=400: SDDP tunet 16.4480 utunet -0.0089 (tint .5: -0.0076) | PINN LA1 -0.0062 LA0 -0.0088 LA3 -0.0056 | +korr +0.0092 (se 0.0006) 29 s
+my=800: SDDP tunet 16.4568 utunet -0.0081 (tint .5: -0.0066) | PINN LA1 -0.0017 LA0 -0.0025 LA3 -0.0014 | +korr +0.0085 (se 0.0007) 58 s

@@ -1,0 +1,9 @@
+SDDP n4_3x3x3_E8_slutt 76 sv 101 s                   froe 7 raa 17.1184 tunet 17.1281 (46 s)
+SDDP n4_3x3x3_E4_slutt 131 sv 100 s                  froe 7 raa 17.1235 tunet 17.1307 (81 s)
+SDDP n4_5x3x3_E4_slutt 86 sv 101 s                   froe 7 raa 17.1207 tunet 17.1296 (120 s)
+SDDP n4_3x5x3_E4_slutt 86 sv 101 s                   froe 7 raa 17.1231 tunet 17.1315 (162 s)
+froe 71 SDDP n4_3x3x3_E8_slutt 76 sv 101 s                   tunet -0.0246 utunet -0.0869
+froe 71 SDDP n4_3x3x3_E4_slutt 131 sv 100 s                  tunet -0.0040 utunet -0.0553
+froe 71 SDDP n4_5x3x3_E4_slutt 86 sv 101 s                   tunet -0.0138 utunet -0.0766
+froe 71 SDDP n4_3x5x3_E4_slutt 86 sv 101 s                   tunet +0.0000 utunet -0.0560  <- referanse 17.0584
+195 s

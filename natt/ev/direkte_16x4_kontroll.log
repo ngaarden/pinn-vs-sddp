@@ -1,0 +1,9 @@
+froe 71 nett/evk/b_n16_d4_t60_w28_s*.npy                   +0.0268 % (se 0.0027) [0.0145, 0.0327, 0.0332]
+froe 71 nett/direkte_kas16x4_v_s*.npy                      +0.1128 % (se 0.0027) [0.1025, 0.1171, 0.1188]
+froe 71 nett/evk/b_n16_d4_t60_w28_s*.npy +korr             +0.0922 % (se 0.0024) [0.0773, 0.0995, 0.0997]
+froe 71 nett/direkte_kas16x4_v_s*.npy +korr                +0.1145 % (se 0.0024) [0.1039, 0.1206, 0.1191]
+froe 73 nett/evk/b_n16_d4_t60_w28_s*.npy                   +0.0243 % (se 0.0025) [0.0111, 0.0315, 0.0302]
+froe 73 nett/direkte_kas16x4_v_s*.npy                      +0.1098 % (se 0.0025) [0.0996, 0.1143, 0.1155]
+froe 73 nett/evk/b_n16_d4_t60_w28_s*.npy +korr             +0.0903 % (se 0.0023) [0.0756, 0.0981, 0.0972]
+froe 73 nett/direkte_kas16x4_v_s*.npy +korr                +0.1124 % (se 0.0023) [0.102, 0.1187, 0.1165]
+FERDIG
