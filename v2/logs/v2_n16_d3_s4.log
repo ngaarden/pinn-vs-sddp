@@ -1,0 +1,10 @@
+oppsett {'KAP': 1.0, 'P': 1024, 'AAR': 6, 'N': 80000, 'M': 2, 'SA': 14, 'RHO': 0.7, 'BR': 1.0, 'LAMS': (0.0001, 0.001, 0.01, 0.1), 'ALFA': (0.15, 0.3, 0.6, 1.0), 'start': 'nett/direkte_kas16x3_v_s4.npy'}
+it 0 13 s (sist: likninger 5, resten 3) | d rms 0.2071, g`Mg 6.874e-03 | kv 1e-04:-1.03e+09 1e-03:+1.09e-05 1e-02:+9.07e-06 1e-01:+6.83e-06 | steg lam 1e-03 a 1.00: +0.0092 % (se 0.0004)
+it 1 26 s (sist: likninger 5, resten 3) | d rms 0.2187, g`Mg 5.933e-03 | kv 1e-04:-1.03e+09 1e-03:+3.52e-06 1e-02:+2.60e-06 1e-01:+1.75e-06 | steg lam 1e-03 a 1.00: +0.0029 % (se 0.0002)
+it 2 39 s (sist: likninger 5, resten 3) | d rms 0.2194, g`Mg 5.210e-03 | kv 1e-04:-1.03e+09 1e-03:+1.44e-06 1e-02:+9.64e-07 1e-01:+6.06e-07 | steg lam 1e-03 a 1.00: +0.0014 % (se 0.0001)
+it 3 52 s (sist: likninger 5, resten 3) | d rms 0.2242, g`Mg 4.762e-03 | kv 1e-04:-1.03e+09 1e-03:+7.41e-07 1e-02:+4.83e-07 1e-01:+3.11e-07 | steg lam 1e-03 a 1.00: +0.0006 % (se 0.0001)
+it 4 65 s (sist: likninger 5, resten 3) | d rms 0.2254, g`Mg 4.560e-03 | kv 1e-04:-1.03e+09 1e-03:+5.41e-07 1e-02:+3.50e-07 1e-01:+2.21e-07 | steg lam 1e-03 a 1.00: +0.0005 % (se 0.0001)
+it 5 78 s (sist: likninger 5, resten 3) | d rms 0.2285, g`Mg 4.428e-03 | kv 1e-04:-1.03e+09 1e-03:+4.18e-07 1e-02:+2.85e-07 1e-01:+1.96e-07 | steg lam 1e-03 a 1.00: +0.0004 % (se 0.0001)
+it 6 91 s (sist: likninger 5, resten 3) | d rms 0.2335, g`Mg 4.254e-03 | kv 1e-04:-1.03e+09 1e-03:+2.68e-07 1e-02:+1.57e-07 1e-01:+1.05e-07 | steg lam 1e-03 a 1.00: +0.0002 % (se 0.0002)
+it 7 104 s (sist: likninger 5, resten 3) | d rms 0.2363, g`Mg 4.139e-03 | kv 1e-04:-1.02e+09 1e-03:+2.40e-07 1e-02:+1.27e-07 1e-01:+6.95e-08 | steg lam 1e-03 a 1.00: +0.0002 % (se 0.0001)
+FERDIG v2_n16_d3_s4: froe 7 mot start +0.0273 % (se 0.0006), 104 s trening, minne 2.2 GB
