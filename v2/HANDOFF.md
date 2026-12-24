@@ -25,7 +25,7 @@ python v2/experiments/c_adj.py START.npy ut 3                      # grov fase, 
 KAP=.97 python v2/experiments/c_adj.py v2/checkpoints/ut_it2.npy ut2 4 1024 6 400000
 python v2/experiments/evaluer.py 7 1024 merke s1=... navn=fil.npy  # vekter velges bare på frø 7
 ```
-Treneren bruker nå eksakt gradient (KAP=.99). Runde 1 brukte den frosne varianten, se commit 266d3b9. Kommandoene bak hvert nett står i `logs/ko_fro.sh`, `logs/ko_kap.sh`, `logs/ko_brede.sh` og loggen. Bredt nett: `konkat.union` av to smale, så `HW=56 KAP=.95`.
+Treneren bruker nå eksakt gradient (KAP=.99). Runde 1 brukte den frosne varianten, se commit 5caa020. Kommandoene bak hvert nett står i `logs/ko_fro.sh`, `logs/ko_kap.sh`, `logs/ko_brede.sh` og loggen. Bredt nett: `konkat.union` av to smale, så `HW=56 KAP=.95`.
 
 ## Filer
 `motor.py` simulator med Gram-matrise · `blanding.py` simpleks-QP · `adjungert.py` trening · `konkat.py` union/utvidelse · `experiments/e_korr.py` E · `experiments/g_adaptiv.py` G · `experiments/h_*.py` øvre grense · `nett/` ferdige nett.
