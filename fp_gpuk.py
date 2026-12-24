@@ -3,7 +3,7 @@ import cpu,os,sys,math,json,time,ctypes as ct,numpy as np,dataclasses,glob
 if os.environ.get('CUDA_VISIBLE_DEVICES')=='': os.environ.pop('CUDA_VISIBLE_DEVICES')
 import torch
 from pathlib import Path
-HER=Path(__file__).resolve().parent;sys.path.insert(0,str(HER.parent/'storage-floquet-perf'))
+HER=Path(__file__).resolve().parent;(HER/'ptx').mkdir(exist_ok=True)
 import floquet.system as FS
 torch.set_grad_enabled(False)
 _gml=FS.make_system
@@ -140,18 +140,21 @@ class Dommer:
         return s.kj[HW,DEP,GEO]
     def run(s,pol,P=1024,years=40,seed=7,my=100,Zf=None,LA=0):
         """LA: antall fremsynspass, likt for alle policyer, eller liste per policy"""
-        assert seed not in(99,101,103);n=s.sy.n;gen=torch.Generator('cuda').manual_seed(seed);st=[]
+        assert seed not in(99,101,103) or (seed!=99 and os.environ.get('LAAST_SLUTTEST')=='ja'),'laast testfroe';n=s.sy.n;gen=torch.Generator('cuda').manual_seed(seed);st=[]
         for p in pol:
             K=len(p[1]) if p[0] in('nett','nettk') else len(p[2]) if p[0]=='kutt' else 1;st.append([torch.full((K*P,n),.5,device='cuda'),torch.zeros(K*P,s.sy.d,device='cuda'),torch.zeros(K*P,device='cuda',dtype=torch.float64),torch.zeros(K*P,device='cuda',dtype=torch.float64),K])
-        Brems.les();ch=20 if Brems.b>=1 else 10;tot=years*my;b=128
+        Brems.les();ch=20;tot=years*my;b=128      # stoeyen trekkes ALLTID i blokker paa 20 steg, ellers gir samme froe andre baner naar bremsen er paa (rettet 23.12)
         for j0 in range(0,tot,ch):
             jn=min(ch,tot-j0);Z=Zf(jn) if Zf else torch.randn(jn,n+s.sy.d,P,device='cuda',generator=gen)
-            for p,(S,x,D,F,K),la in zip(pol,st,LA if isinstance(LA,(list,tuple)) else [LA]*len(pol)):
-                if p[0] in('nett','nettk'): kj=s.kjerne(**(p[2] if len(p)>2 else {}));kj('simK',K*P,la,K,P,j0,jn,my,0 if p[0]=='nett' else 3,p[1].shape[1],p[1],None,None,None,None,None,0,0,0,Z,S,x,D,F)
-                elif p[0]=='kutt': k=p[1];A,B,Jn,xs,sc=k.arr;s.kjerne()('simK',K*P,la,K,P,j0,jn,my,1,p[2].shape[1],p[2],A,B,Jn,xs,sc,k.K,k.W,k.J,Z,S,x,D,F)
-                else: s.kjerne()('simK',K*P,la,K,P,j0,jn,my,2,0,Z,None,None,None,None,None,0,0,0,Z,S,x,D,F)
-            if Brems.b<1: Brems.pust()
-            elif j0%(5*ch)==0: torch.cuda.synchronize()
+            Z0,jN,j00,bl=Z,jn,j0,20 if Brems.b>=1 else 10      # bl settes en gang per blokk, bremsen kan endre seg underveis
+            for u in range(0,jN,bl):          # med brems: kortere kjernekall, samme tall
+                j0=j00+u;jn=min(bl,jN-u);Z=Z0[u:u+jn].contiguous()
+                for p,(S,x,D,F,K),la in zip(pol,st,LA if isinstance(LA,(list,tuple)) else [LA]*len(pol)):
+                    if p[0] in('nett','nettk'): kj=s.kjerne(**(p[2] if len(p)>2 else {}));kj('simK',K*P,la,K,P,j0,jn,my,0 if p[0]=='nett' else 3,p[1].shape[1],p[1],None,None,None,None,None,0,0,0,Z,S,x,D,F)
+                    elif p[0]=='kutt': k=p[1];A,B,Jn,xs,sc=k.arr;s.kjerne()('simK',K*P,la,K,P,j0,jn,my,1,p[2].shape[1],p[2],A,B,Jn,xs,sc,k.K,k.W,k.J,Z,S,x,D,F)
+                    else: s.kjerne()('simK',K*P,la,K,P,j0,jn,my,2,0,Z,None,None,None,None,None,0,0,0,Z,S,x,D,F)
+                if Brems.b<1: Brems.pust()
+                elif j00%(5*ch)==0: torch.cuda.synchronize()
         s.slutt=[(S,x,K) for S,x,_,_,K in st]                 # sluttilstander, til verdien av vannet som er igjen (hale.py)
         s.flom=[F.view(K,P).mean(1)/years for _,_,_,F,K in st];return [D.view(K,P) for _,_,D,_,K in st]
 def pct(d,b): g=d-b;return 100*float(g.mean()/b.mean()),100*float(g.std()/len(g)**.5/b.mean())

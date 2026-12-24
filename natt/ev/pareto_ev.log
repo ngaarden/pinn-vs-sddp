@@ -1,0 +1,25 @@
+SDDP U335_t200 45 sv 202 s           froe 7 raa 19.9712 tunet 19.9841 V0 20.2162 (62 s)
+SDDP U335_t400 83 sv 405 s           froe 7 raa 19.9743 tunet 19.9856 V0 20.1989 (140 s)
+SDDP U335_t800 150 sv 802 s          froe 7 raa 19.9774 tunet 19.9883 V0 20.1815 (215 s)
+SDDP V355_t2500 127 sv 2505 s        froe 7 raa 19.9838 tunet 19.9929 V0 20.1733 (320 s)
+SDDP W6600_slutt 415 sv 6605 s       froe 7 raa 19.9870 tunet 19.9948 V0 20.1530 (610 s)
+referanse: SDDP W6600_slutt 415 sv 6605 s
+froe 71 SDDP U335_t200 45 sv 202 s                 -0.0554 (se 0.0011) 
+froe 71 SDDP U335_t400 83 sv 405 s                 -0.0472 (se 0.0010) 
+froe 71 SDDP U335_t800 150 sv 802 s                -0.0352 (se 0.0008) 
+froe 71 SDDP V355_t2500 127 sv 2505 s              -0.0144 (se 0.0007) 
+froe 71 SDDP W6600_slutt 415 sv 6605 s             +0.0000 (se 0.0000) 
+froe 71 nett/ev/t60_w28L_s*.npy                    +0.0283 (se 0.0012) [0.0306, 0.0422, 0.0337, 0.0121, 0.0227]
+froe 71 nett/ev/t60_w28dirv_s*.npy                 +0.0573 (se 0.0013) [0.0639, 0.0686, 0.0365, 0.062, 0.0554]
+froe 71 nett/ev/t60_w28cpu4_s*.npy                 -0.0153 (se 0.0013) [-0.0374, -0.0146, 0.0062]
+froe 71 nett/ev/t300_w28cpu4_s*.npy                +0.0230 (se 0.0012) [0.0081, 0.0224, 0.0385]
+froe 73 SDDP U335_t200 45 sv 202 s                 -0.0573 (se 0.0011) 
+froe 73 SDDP U335_t400 83 sv 405 s                 -0.0478 (se 0.0010) 
+froe 73 SDDP U335_t800 150 sv 802 s                -0.0366 (se 0.0009) 
+froe 73 SDDP V355_t2500 127 sv 2505 s              -0.0141 (se 0.0008) 
+froe 73 SDDP W6600_slutt 415 sv 6605 s             +0.0000 (se 0.0000) 
+froe 73 nett/ev/t60_w28L_s*.npy                    +0.0275 (se 0.0012) [0.0292, 0.0408, 0.033, 0.0125, 0.0219]
+froe 73 nett/ev/t60_w28dirv_s*.npy                 +0.0563 (se 0.0013) [0.0632, 0.0673, 0.0357, 0.0613, 0.0542]
+froe 73 nett/ev/t60_w28cpu4_s*.npy                 -0.0157 (se 0.0013) [-0.0368, -0.015, 0.0048]
+froe 73 nett/ev/t300_w28cpu4_s*.npy                +0.0228 (se 0.0012) [0.0074, 0.0226, 0.0384]
+765 s

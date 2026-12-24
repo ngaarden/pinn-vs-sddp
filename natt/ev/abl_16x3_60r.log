@@ -1,0 +1,24 @@
+  kalibrert SIG 2.6e-06 (spredning sist 9.1e-03)
+  abl_16x3_sddp_s0.npy it 10 froe 7 mot start +0.0547 % (se 0.0034) | spredning i par 1.1e-02, stoey 4.4e-03, 95 s
+  abl_16x3_sddp_s0.npy it 20 froe 7 mot start +0.1114 % (se 0.0053) | spredning i par 5.1e-03, stoey 1.8e-03, 161 s
+  abl_16x3_sddp_s0.npy it 30 froe 7 mot start +0.1411 % (se 0.0061) | spredning i par 3.9e-03, stoey 1.5e-03, 226 s
+  abl_16x3_sddp_s0.npy it 40 froe 7 mot start +0.1573 % (se 0.0067) | spredning i par 2.0e-03, stoey 1.1e-03, 290 s
+  abl_16x3_sddp_s0.npy it 50 froe 7 mot start +0.1631 % (se 0.0070) | spredning i par 2.4e-03, stoey 1.0e-03, 354 s
+  abl_16x3_sddp_s0.npy it 60 froe 7 mot start +0.1673 % (se 0.0071) | spredning i par 1.4e-03, stoey 8.8e-04, 417 s
+  beholder it 60
+  kalibrert SIG 5.6e-06 (spredning sist 7.8e-03)
+  abl_16x3_sddp_s1.npy it 10 froe 7 mot start +0.0491 % (se 0.0020) | spredning i par 1.1e-02, stoey 2.9e-03, 94 s
+  abl_16x3_sddp_s1.npy it 20 froe 7 mot start +0.0781 % (se 0.0031) | spredning i par 4.7e-03, stoey 2.1e-03, 160 s
+  abl_16x3_sddp_s1.npy it 30 froe 7 mot start +0.0902 % (se 0.0037) | spredning i par 5.4e-03, stoey 2.0e-03, 224 s
+  abl_16x3_sddp_s1.npy it 40 froe 7 mot start +0.0956 % (se 0.0037) | spredning i par 7.1e-03, stoey 1.8e-03, 288 s
+  abl_16x3_sddp_s1.npy it 50 froe 7 mot start +0.0951 % (se 0.0034) | spredning i par 6.4e-03, stoey 2.1e-03, 351 s
+  abl_16x3_sddp_s1.npy it 60 froe 7 mot start +0.0969 % (se 0.0033) | spredning i par 8.8e-03, stoey 2.2e-03, 415 s
+  beholder it 60
+  kalibrert SIG 7.0e-09 (spredning sist 6.1e-03)
+  abl_16x3_sddp_s2.npy it 10 froe 7 mot start +0.0393 % (se 0.0021) | spredning i par 2.1e-02, stoey 4.3e-03, 94 s
+  abl_16x3_sddp_s2.npy it 20 froe 7 mot start +0.0713 % (se 0.0038) | spredning i par 8.4e-03, stoey 3.5e-03, 159 s
+  abl_16x3_sddp_s2.npy it 30 froe 7 mot start +0.0842 % (se 0.0041) | spredning i par 5.9e-03, stoey 2.7e-03, 223 s
+  abl_16x3_sddp_s2.npy it 40 froe 7 mot start +0.0890 % (se 0.0042) | spredning i par 6.6e-03, stoey 2.5e-03, 287 s
+  abl_16x3_sddp_s2.npy it 50 froe 7 mot start +0.0907 % (se 0.0042) | spredning i par 6.9e-03, stoey 2.5e-03, 350 s
+  abl_16x3_sddp_s2.npy it 60 froe 7 mot start +0.0902 % (se 0.0044) | spredning i par 6.0e-03, stoey 2.3e-03, 414 s
+  beholder it 50

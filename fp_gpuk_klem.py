@@ -3,7 +3,7 @@ import cpu,os,sys,math,json,time,ctypes as ct,numpy as np,dataclasses,glob
 if os.environ.get('CUDA_VISIBLE_DEVICES')=='': os.environ.pop('CUDA_VISIBLE_DEVICES')
 import torch
 from pathlib import Path
-HER=Path(__file__).resolve().parent;sys.path.insert(0,str(HER.parent/'storage-floquet-perf'))
+HER=Path(__file__).resolve().parent;(HER/'ptx').mkdir(exist_ok=True)
 import floquet.system as FS
 torch.set_grad_enabled(False)
 _gml=FS.make_system

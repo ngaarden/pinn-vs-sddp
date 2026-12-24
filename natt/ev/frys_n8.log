@@ -1,0 +1,20 @@
+n8_5_lang_slutt.npz 549 sv 2702 s LA1        froe 7 raa 16.5488 tunet 16.5518 (122 s)
+n8_5_lang_slutt.npz 549 sv 2702 s LA-3       froe 7 raa 16.5484 tunet 16.5516 (359 s)
+froe 71, V fra SDDP, referanse n8_5_lang_slutt.npz 549 sv 2702 s LA1 16.5114
+   n8_5_lang_slutt.npz 549 sv 2702 s LA1          tunet +0.0000 utunet -0.0211 (se 0.0000)
+   n8_5_lang_slutt.npz 549 sv 2702 s LA-3         tunet -0.0005 utunet -0.0249 (se 0.0003)
+   nett/b_kas8_P_s*.npy                           snitt +0.0109 [0.0008, 0.0122, 0.0149, 0.0161, 0.0104] (se 0.0014)
+   nett/b_kas8_P_s*.npy +korr                     snitt +0.0127 [0.0079, 0.0127, 0.0149, 0.015, 0.0131] (se 0.0013)
+   nett/kas8_P_s*.npy                             snitt -0.0440 [-0.0722, -0.0321, -0.0559, -0.0397, -0.0201] (se 0.0021)
+   nett/kas8_P_s*.npy +korr                       snitt +0.0085 [0.0003, 0.0094, 0.0105, 0.0152, 0.0073] (se 0.0014)
+froe 71, V fra PINN, referanse n8_5_lang_slutt.npz 549 sv 2702 s LA1 16.5053
+   n8_5_lang_slutt.npz 549 sv 2702 s LA1          tunet +0.0000 utunet -0.0213 (se 0.0000)
+   n8_5_lang_slutt.npz 549 sv 2702 s LA-3         tunet -0.0005 utunet -0.0251 (se 0.0003)
+   nett/b_kas8_P_s*.npy                           snitt +0.0110 [0.0009, 0.0123, 0.015, 0.0161, 0.0105] (se 0.0014)
+   nett/b_kas8_P_s*.npy +korr                     snitt +0.0128 [0.008, 0.0128, 0.015, 0.0151, 0.0132] (se 0.0013)
+   nett/kas8_P_s*.npy                             snitt -0.0439 [-0.0722, -0.0321, -0.0558, -0.0396, -0.02] (se 0.0021)
+   nett/kas8_P_s*.npy +korr                       snitt +0.0086 [0.0004, 0.0095, 0.0106, 0.0153, 0.0074] (se 0.0014)
+froe 71, uten hale, referanse n8_5_lang_slutt.npz 549 sv 2702 s LA1 14.2769
+   nett/b_kas8_P_s*.npy +korr                     snitt +0.0163 [0.0109, 0.0162, 0.0175, 0.0197, 0.0171] (se 0.0016)
+   nett/kas8_P_s*.npy +korr                       snitt +0.0105 [0.0011, 0.0113, 0.0116, 0.019, 0.0093] (se 0.0016)
+540 s

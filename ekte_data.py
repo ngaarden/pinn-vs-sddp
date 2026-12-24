@@ -7,7 +7,7 @@ kv=[next(r for k,r in P.items() if k.startswith(a)) for a in('Duge','Tj','Tonsta
 vol=[1398.,353.,55.+12+3,161.];e=np.array([r['EnEkv'] for r in kv]);GWh=np.array([r['MidProd_91_20'] for r in kv]);Q=np.array([r['Slukeevne'] for r in kv])*31.5576          # Mm3/aar
 gj=GWh/e;gj[0]=1398/2.92                                          # Svartevatn: Duges nettotall er etter pumping; bruker selskapets reguleringsgrad 292 %
 lok=np.diff(np.r_[0,gj]);F=lok.sum();E=(e*gj).sum();hk=e*F/E;C=np.array(vol)/F;w=lok/F;ub=Q/F
-z=zipfile.ZipFile('../storage-floquet-perf/data/nve_tilsig_2026/zip/tekstfil_format_2026.zip')
+z=zipfile.ZipFile('data_ekte/raa/nve_tilsig_2026_utdrag.zip')
 def serie(n):
     d,v=[],[]
     for l in z.read('txt_nettside_Norden/Norge/'+n).decode('latin1').splitlines()[1:]:
@@ -26,7 +26,7 @@ for n in navn:
 Hq=np.array(Hq)                                                   # (magasin, aar, dag), 1 = middel 1991-2020
 # pris: NO2 dag, delt paa snittet av de foregaaende 364 dagene (kjent naar beslutningen tas)
 acc={}
-for ts,a,p in json.load(open('../storage-floquet-perf/data/prices_NO2_SE3.json')):
+for ts,a,p in json.load(__import__('gzip').open('data_ekte/raa/pris_NO2.json.gz')):
     if a=='NO2': k=ts[:10];u=1. if ts<'2025-10-01' else .25;s,n=acc.get(k,(0,0));acc[k]=(s+u*p,n+u)
 D=sorted(acc);D=[q for q in D if acc[q][1]>12];p=np.array([acc[q][0]/acc[q][1] for q in D]);dd=np.array([dt.date.fromisoformat(q) for q in D]);cs=np.r_[0,p.cumsum()];lv=np.full(len(p),np.nan);lv[364:]=(cs[364:-1]-cs[:-365])/364;y=p/lv
 tt=np.array([(q.timetuple().tm_yday-.5)/365 for q in dd]);kal=np.array([dt.date(2013,1,1)<=q<dt.date(2020,1,1) for q in dd]);B=np.c_[np.ones(kal.sum()),np.cos(2*np.pi*tt[kal]),np.sin(2*np.pi*tt[kal])];b=np.linalg.lstsq(B,y[kal],rcond=None)[0];mu_amp=float(b[1]/b[0]);res=y/b[0]-1-mu_amp*np.cos(2*np.pi*tt);rk=res[kal];rk=rk-rk.mean()

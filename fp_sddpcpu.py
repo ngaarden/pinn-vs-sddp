@@ -5,7 +5,7 @@
 python sddpcpu.py modell sveip M [navn=verdi]   (CORES = kjernemaske)"""
 import cpu,sys,json,math,time,ctypes as ct,numpy as np
 from pathlib import Path
-HER=Path(__file__).resolve().parent;lib=ct.CDLL(str(HER/'fp_sddpkjerne.dll'),winmode=0);lib.kjor.restype=ct.c_long;pd=lambda a:a.ctypes.data_as(ct.c_void_p)
+HER=Path(__file__).resolve().parent;lib=ct.CDLL(__import__('bygg').dll('fp_sddpkjerne.dll'),winmode=0);lib.kjor.restype=ct.c_long;pd=lambda a:a.ctypes.data_as(ct.c_void_p)
 class Mod:
     def __init__(s,fil):
         d=json.load(open(fil)) if not isinstance(fil,dict) else fil;s.d=d;T=lambda v:np.array(v,float);s.navn=d['name'];s.n,s.K,s.W,s.E=d['n'],d['K'],d['weeks'],d['E'];s.D,s.dl,s.gam=d['D'],d['delta'],float(d['gamma']);assert d['eta']==1

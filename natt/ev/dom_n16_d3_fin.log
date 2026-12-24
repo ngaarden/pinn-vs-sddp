@@ -1,0 +1,27 @@
+SDDP n16_3x5x3_lang3600_slutt 388 sv 3604 s          froe 7 raa 17.7741 tunet 17.7987 (169 s)
+SDDP n16_3x5x3_lang_slutt 205 sv 1805 s              froe 7 raa 17.7699 tunet 17.7976 (309 s)
+SDDP n16_5x5x3_fin_slutt 137 sv 3601 s               froe 7 raa 17.7681 tunet 17.7963 (448 s)
+nett/direkte_kas16x3_v_s*.npy                        froe 7 raa 17.8082 korr 17.8090 (487 s)
+nett/evk/b_n16_d3_t60_w28_s*.npy                     froe 7 raa 17.8019 korr 17.8080 (529 s)
+nett/direkte_kas16x3_abl_sddp60r_s*.npy              froe 7 raa 17.8014 korr 17.8029 (567 s)
+   kontroll froe 71, V fra PINN:  {'rekte_kas16x3_v_s*.npy': 0.0734, 'kas16x3_v_s*.npy +korr': 0.0777, '_n16_d3_t60_w28_s*.npy': 0.0022, '3_t60_w28_s*.npy +korr': 0.0636, '6x3_abl_sddp60r_s*.npy': 0.0064, 'l_sddp60r_s*.npy +korr': 0.0139} uten hale {'rekte_kas16x3_v_s*.npy': 0.0837, 'kas16x3_v_s*.npy +korr': 0.0868, '_n16_d3_t60_w28_s*.npy': 0.0023, '3_t60_w28_s*.npy +korr': 0.0709, '6x3_abl_sddp60r_s*.npy': 0.0084, 'l_sddp60r_s*.npy +korr': 0.0145}
+froe 71 SDDP n16_3x5x3_lang3600_slutt 388 sv 3604 s          tunet +0.0000 utunet -0.1920  <- referanse 17.6442
+froe 71 SDDP n16_3x5x3_lang_slutt 205 sv 1805 s              tunet -0.0083 utunet -0.2162
+froe 71 SDDP n16_5x5x3_fin_slutt 137 sv 3601 s               tunet -0.0162 utunet -0.2313
+froe 71 nett/direkte_kas16x3_v_s*.npy                        snitt +0.0729 (se 0.0016) [0.0762, 0.0716, 0.0749, 0.0742, 0.0676]
+froe 71 nett/direkte_kas16x3_v_s*.npy +korr                  snitt +0.0771 (se 0.0018) [0.079, 0.0774, 0.0788, 0.0774, 0.0729]
+froe 71 nett/evk/b_n16_d3_t60_w28_s*.npy                     snitt +0.0020 (se 0.0016) [0.0246, 0.007, -0.0044, 0.0009, -0.0182]
+froe 71 nett/evk/b_n16_d3_t60_w28_s*.npy +korr               snitt +0.0631 (se 0.0018) [0.0705, 0.063, 0.0599, 0.0596, 0.0623]
+froe 71 nett/direkte_kas16x3_abl_sddp60r_s*.npy              snitt +0.0062 (se 0.0018) [0.0211, 0.0035, -0.0059]
+froe 71 nett/direkte_kas16x3_abl_sddp60r_s*.npy +korr        snitt +0.0136 (se 0.0016) [0.0282, 0.0076, 0.0049]
+   kontroll froe 73, V fra PINN:  {'rekte_kas16x3_v_s*.npy': 0.0781, 'kas16x3_v_s*.npy +korr': 0.0837, '_n16_d3_t60_w28_s*.npy': 0.0088, '3_t60_w28_s*.npy +korr': 0.0693, '6x3_abl_sddp60r_s*.npy': 0.0054, 'l_sddp60r_s*.npy +korr': 0.0151} uten hale {'rekte_kas16x3_v_s*.npy': 0.0893, 'kas16x3_v_s*.npy +korr': 0.0938, '_n16_d3_t60_w28_s*.npy': 0.01, '3_t60_w28_s*.npy +korr': 0.0775, '6x3_abl_sddp60r_s*.npy': 0.0073, 'l_sddp60r_s*.npy +korr': 0.0159}
+froe 73 SDDP n16_3x5x3_lang3600_slutt 388 sv 3604 s          tunet +0.0000 utunet -0.1917  <- referanse 17.6839
+froe 73 SDDP n16_3x5x3_lang_slutt 205 sv 1805 s              tunet -0.0069 utunet -0.2161
+froe 73 SDDP n16_5x5x3_fin_slutt 137 sv 3601 s               tunet -0.0176 utunet -0.2342
+froe 73 nett/direkte_kas16x3_v_s*.npy                        snitt +0.0776 (se 0.0018) [0.0805, 0.0757, 0.0798, 0.0797, 0.0724]
+froe 73 nett/direkte_kas16x3_v_s*.npy +korr                  snitt +0.0831 (se 0.0020) [0.0845, 0.0829, 0.0848, 0.0842, 0.079]
+froe 73 nett/evk/b_n16_d3_t60_w28_s*.npy                     snitt +0.0085 (se 0.0018) [0.0301, 0.0128, 0.0029, 0.0075, -0.0106]
+froe 73 nett/evk/b_n16_d3_t60_w28_s*.npy +korr               snitt +0.0687 (se 0.0020) [0.0766, 0.0683, 0.0654, 0.0657, 0.0676]
+froe 73 nett/direkte_kas16x3_abl_sddp60r_s*.npy              snitt +0.0053 (se 0.0021) [0.0216, 0.0028, -0.0086]
+froe 73 nett/direkte_kas16x3_abl_sddp60r_s*.npy +korr        snitt +0.0148 (se 0.0018) [0.0306, 0.0087, 0.0052]
+717 s

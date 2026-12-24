@@ -17,6 +17,10 @@ for f in sorted(glob.glob(sys.argv[2]))[:int(os.environ.get('ANT','2'))]:
     til=lambda q:torch.linalg.solve_triangular(L.T,q[:,None] if q.ndim==1 else q.T,upper=True).T/d      # z-rom -> parametre
     res=float((steg(g,z,h,1,J=False)[0]).pow(2).mean().sqrt());v0=verdi(g.th.float()[None],7,PV)[0]
     beste=(float(v0.mean()),g.th.clone(),0)      # vakt: behold beste mellomstopp paa froe 7 (0 = uendret nett)
+    if os.environ.get('SPR'):      # (ablasjon.py) steglengden settes av malt spredning i inntekt mellom parene i prosent, ikke av likningsresidualen: likt virkelig steg for nett som ikke er trent paa likningen
+        sg=float(os.environ.get('SIG','.02'))
+        for _ in range(4): e=torch.randn(K,Pn,device='cuda',generator=gen).double();q=til(e)*sg*res*5;v=verdi(torch.cat([g.th+q,g.th-q]).float(),6900+_,P);sp=float((v[:K]-v[K:]).mean(1).std()/v0.mean()*100);sg*=min(5.,max(.02,float(os.environ['SPR'])/sp))
+        print('  kalibrert SIG %.1e (spredning sist %.1e)'%(sg,sp),flush=True)
     for it in range(RU):
         e=torch.randn(K,Pn,device='cuda',generator=gen).double();q=til(e)*sg*res*5;T=torch.cat([g.th+q,g.th-q]).float();v=verdi(T,7000+it,P);dv=(v[:K]-v[K:]).mean(1);sd_=(v[:K]-v[K:]).std(1).mean()/math.sqrt(P);G=(dv[:,None]/dv.std()*e).mean(0);mo=.8*mo+.2*G;g.th=g.th+lr*sg*res*5*til(mo)[0]*math.sqrt(K);Brems.pust()
         if it%10==9 or it==RU-1: vv=verdi(g.th.float()[None],7,PV)[0];beste=max(beste,(float(vv.mean()),g.th.clone(),it+1),key=lambda q:q[0]);print('  %s it %d froe 7 mot start %+.4f %% (se %.4f) | spredning i par %.1e, stoey %.1e, %.0f s'%(os.path.basename(f),it+1,*pct(vv,v0),float(dv.std()/v0.mean()*100),float(sd_/v0.mean()*100),time.time()-t0),flush=True)

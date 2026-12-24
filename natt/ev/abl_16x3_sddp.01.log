@@ -1,0 +1,12 @@
+  kalibrert SIG 2.6e-06 (spredning sist 8.9e-03)
+  abl_16x3_sddp_s0.npy it 10 froe 7 mot start +0.0566 % (se 0.0035) | spredning i par 1.2e-02, stoey 4.4e-03, 95 s
+  abl_16x3_sddp_s0.npy it 20 froe 7 mot start +0.1119 % (se 0.0054) | spredning i par 5.1e-03, stoey 1.6e-03, 161 s
+  beholder it 20
+  kalibrert SIG 5.7e-06 (spredning sist 7.6e-03)
+  abl_16x3_sddp_s1.npy it 10 froe 7 mot start +0.0487 % (se 0.0020) | spredning i par 1.1e-02, stoey 2.9e-03, 95 s
+  abl_16x3_sddp_s1.npy it 20 froe 7 mot start +0.0774 % (se 0.0030) | spredning i par 5.6e-03, stoey 2.1e-03, 160 s
+  beholder it 20
+  kalibrert SIG 7.0e-09 (spredning sist 3.4e-03)
+  abl_16x3_sddp_s2.npy it 10 froe 7 mot start +0.0447 % (se 0.0020) | spredning i par 2.1e-02, stoey 4.0e-03, 93 s
+  abl_16x3_sddp_s2.npy it 20 froe 7 mot start +0.0793 % (se 0.0038) | spredning i par 8.1e-03, stoey 2.9e-03, 158 s
+  beholder it 20

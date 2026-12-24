@@ -6,7 +6,8 @@ import cpu,os,sys,math,time,numpy as np
 os.environ.pop('CUDA_VISIBLE_DEVICES',None) if os.environ.get('CUDA_VISIBLE_DEVICES')=='' else None
 import torch
 from pathlib import Path
-REPO=os.environ.get('FLOQUET_REPO',str(Path(__file__).resolve().parent.parent/'storage-floquet-perf')); sys.path.insert(0,REPO)
+REPO=os.environ.get('FLOQUET_REPO')      # bare for aa doemme de gamle nettene
+if REPO: sys.path.insert(0,REPO)
 torch.set_grad_enabled(False); TP=2*math.pi; DL=.08
 dev=os.environ.get('DEV','cuda')
 synk=torch.cuda.synchronize if dev=='cuda' else (lambda:None)

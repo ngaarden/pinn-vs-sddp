@@ -1,0 +1,12 @@
+  kalibrert SIG 1.2e-05 (spredning sist 1.1e-03)
+  abl_ev_sddp_s0.npy it 10 froe 7 mot start +0.0126 % (se 0.0003) | spredning i par 2.1e-03, stoey 5.4e-04, 29 s
+  abl_ev_sddp_s0.npy it 20 froe 7 mot start +0.0251 % (se 0.0005) | spredning i par 2.8e-03, stoey 7.6e-04, 49 s
+  beholder it 20
+  kalibrert SIG 8.3e-06 (spredning sist 1.5e-03)
+  abl_ev_sddp_s1.npy it 10 froe 7 mot start +0.0112 % (se 0.0003) | spredning i par 1.2e-03, stoey 3.8e-04, 29 s
+  abl_ev_sddp_s1.npy it 20 froe 7 mot start +0.0215 % (se 0.0004) | spredning i par 7.8e-04, stoey 3.9e-04, 50 s
+  beholder it 20
+  kalibrert SIG 2.2e-05 (spredning sist 9.0e-04)
+  abl_ev_sddp_s2.npy it 10 froe 7 mot start +0.0081 % (se 0.0003) | spredning i par 2.8e-03, stoey 8.6e-04, 29 s
+  abl_ev_sddp_s2.npy it 20 froe 7 mot start +0.0124 % (se 0.0005) | spredning i par 4.9e-03, stoey 1.3e-03, 50 s
+  beholder it 20

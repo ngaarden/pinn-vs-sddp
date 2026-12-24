@@ -1,0 +1,18 @@
+V355_slutt.npz                     sv 199 3307 s LA+1: froe 7 raa 19.9827 tunet 19.9907 (235 s) [0.71, 0.83, 0.99, 0.03, 0.03, 0.04, 0.0, -0.01, 0.03, 0.03, 0.05]
+V355_slutt.npz                     sv 199 3307 s LA-3: froe 7 raa 19.9846 tunet 19.9934 (706 s) [0.65, 0.86, 0.99, 0.02, 0.03, 0.04, 0.01, -0.0, 0.04, 0.16, 0.04]
+W6600_slutt.npz                    sv 415 6605 s LA+1: froe 7 raa 19.9850 tunet 19.9920 (1234 s) [0.73, 0.82, 1.0, 0.02, 0.03, 0.04, 0.0, -0.0, 0.03, 0.01, 0.05]
+W6600_slutt.npz                    sv 415 6605 s LA-3: froe 7 raa 19.9870 tunet 19.9948 (2297 s) [0.68, 0.87, 0.99, 0.02, 0.02, 0.04, 0.0, -0.01, 0.04, 0.18, 0.04]
+PINN froe 7: raa 20.0070 med korreksjon 20.0075 [-0.001, 0.855, 0.999, 0.009, 0.008, 0.006, 0.003, 0.002, -0.073, -0.044, -0.016] (2325 s)
+kalibrert modell, froe 71        SDDP 20.0303 | utunet -0.041 | PINN +0.057 (se 0.001) [0.064, 0.069, 0.036, 0.062, 0.055] | startregel -3.686 (se 0.017)  | PINN+korr +0.058 (se 0.001) [0.067, 0.069, 0.037, 0.062, 0.056] | V fra PINN paa sluttvannet: [0.058, 0.059]
+kalibrert modell, froe 73        SDDP 20.0126 | utunet -0.041 | PINN +0.056 (se 0.001) [0.063, 0.067, 0.036, 0.061, 0.054] | startregel -3.689 (se 0.017)  | PINN+korr +0.057 (se 0.001) [0.066, 0.068, 0.036, 0.061, 0.054] | V fra PINN paa sluttvannet: [0.057, 0.057]
+modellfeil: pris-sd x1,5         SDDP 20.5718 | utunet -0.055 | PINN +0.097 (se 0.002) [0.09, 0.105, 0.081, 0.108, 0.1] | startregel -4.458 (se 0.020)  | PINN+korr +0.104 (se 0.002) [0.101, 0.113, 0.088, 0.114, 0.107] | V fra PINN paa sluttvannet: [0.098, 0.105]
+modellfeil: pris-sd x0,7         SDDP 19.7107 | utunet -0.039 | PINN +0.064 (se 0.001) [0.074, 0.077, 0.039, 0.07, 0.057] | startregel -2.980 (se 0.014)  | PINN+korr +0.062 (se 0.001) [0.074, 0.075, 0.039, 0.067, 0.055] | V fra PINN paa sluttvannet: [0.064, 0.062]
+modellfeil: tilsig -20 %         SDDP 17.9440 | utunet +0.005 | PINN +0.032 (se 0.001) [0.037, 0.037, 0.013, 0.035, 0.039] | startregel -3.866 (se 0.015)  | PINN+korr +0.033 (se 0.001) [0.039, 0.039, 0.014, 0.035, 0.039] | V fra PINN paa sluttvannet: [0.033, 0.033]
+modellfeil: tilsig +20 %         SDDP 21.8308 | utunet -0.095 | PINN +0.124 (se 0.002) [0.132, 0.136, 0.108, 0.131, 0.112] | startregel -3.193 (se 0.021)  | PINN+korr +0.127 (se 0.002) [0.137, 0.138, 0.11, 0.134, 0.114] | V fra PINN paa sluttvannet: [0.124, 0.128]
+modellfeil: tilsig 1 mnd tidligere SDDP 19.9513 | utunet +0.028 | PINN +0.107 (se 0.002) [0.121, 0.113, 0.103, 0.092, 0.104] | startregel -3.191 (se 0.017)  | PINN+korr +0.091 (se 0.002) [0.107, 0.097, 0.087, 0.076, 0.089] | V fra PINN paa sluttvannet: [0.108, 0.092]
+modellfeil: vaer-CV x2           SDDP 19.0874 | utunet -0.115 | PINN +0.110 (se 0.002) [0.116, 0.127, 0.077, 0.121, 0.109] | startregel -3.259 (se 0.021)  | PINN+korr +0.117 (se 0.002) [0.126, 0.133, 0.084, 0.127, 0.115] | V fra PINN paa sluttvannet: [0.111, 0.118]
+HISTORIE 2013-25 SDDP        259.5 mill. euro/aar, mot SDDP -0.041 % [0.0, -0.083], bare 2020-25 +0.006 % | 35 rekkefoelger -0.079 % (-0.17 til +0.03)
+HISTORIE 2013-25 PINN        260.4 mill. euro/aar, mot SDDP +0.300 % [0.196, 0.132, 0.262, 0.52, 0.393], bare 2020-25 +0.450 % | 35 rekkefoelger +0.672 % (-0.67 til +1.80)
+HISTORIE 2013-25 startregel  250.6 mill. euro/aar, mot SDDP -3.476 % [-3.476], bare 2020-25 -4.336 % | 35 rekkefoelger -3.457 % (-5.07 til -1.50)
+HISTORIE 2013-25 PINN+korr   260.5 mill. euro/aar, mot SDDP +0.320 % [0.225, 0.19, 0.269, 0.542, 0.374], bare 2020-25 +0.484 % | 35 rekkefoelger +0.688 % (-0.63 til +1.77)
+2622 s

@@ -1,0 +1,5 @@
+punkter 56000
+sddp s0 124 GN-steg, avvik i vannverdi per magasin rms 0.1053, median 0.0513 (typisk vannverdi 0.903)
+sddp s1 124 GN-steg, avvik i vannverdi per magasin rms 0.1022, median 0.0472 (typisk vannverdi 0.903)
+sddp s2 124 GN-steg, avvik i vannverdi per magasin rms 6.0698, median 0.0472 (typisk vannverdi 0.903)
+froe 7, FOER finpuss: sddp   mot tunet SDDP [-0.198, -0.115, -0.116]

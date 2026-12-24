@@ -1,0 +1,3 @@
+n16_d4_t60_w28_s3.npy 236 steg, tap 4.64e-05 -> 4.04e-05, tilbakerullinger 2
+n16_d4_t60_w28_s4.npy 242 steg, tap 5.18e-05 -> 4.90e-05, tilbakerullinger 1
+froe 7: etter mot foer +0.1162 % (se 0.0019), per nett [0.1459, 0.0866]

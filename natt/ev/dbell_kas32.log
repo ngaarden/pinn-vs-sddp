@@ -1,0 +1,6 @@
+kas32_P_s0.npy 77 steg, tap 3.37e-05 -> 9.03e-05, tilbakerullinger 8
+kas32_P_s1.npy 94 steg, tap 3.00e-05 -> 2.53e-05, tilbakerullinger 7
+kas32_P_s2.npy 106 steg, tap 3.05e-05 -> 1.61e-05, tilbakerullinger 2
+kas32_P_s3.npy 113 steg, tap 2.96e-05 -> 1.12e-05, tilbakerullinger 0
+kas32_P_s4.npy 103 steg, tap 3.11e-05 -> 1.37e-05, tilbakerullinger 3
+froe 7: etter mot foer +0.0369 % (se 0.0006), per nett [-0.0076, 0.0449, 0.0549, 0.0405, 0.0515]

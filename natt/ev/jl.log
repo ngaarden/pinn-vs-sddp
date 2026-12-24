@@ -1,0 +1,49 @@
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 25 iterasjoner, grense 23.2820, 45 s
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 50 iterasjoner, grense 21.2242, 82 s
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 100 iterasjoner, grense 20.3705, 160 s
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 200 iterasjoner, grense 20.0733, 328 s
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 300 iterasjoner, grense 19.9855, 517 s
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 400 iterasjoner, grense 19.9356, 728 s
+WARNING: numerical stability issues detected
+  - matrix range contains small coefficients
+  - rhs range contains small coefficients
+Very large or small absolute values of coefficients
+can cause numerical stability issues. Consider
+reformulating the model.
+SDDP.jl 600 iterasjoner, grense 19.8840, 1217 s

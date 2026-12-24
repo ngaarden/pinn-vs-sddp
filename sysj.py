@@ -1,6 +1,7 @@
 """JAX-versjon av systemet i floquet.system (samme koeffisienter)."""
 import cpu,sys,os
-REPO=os.environ.get('FLOQUET_REPO',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','storage-floquet-perf')); sys.path.insert(0,REPO)
+REPO=os.environ.get('FLOQUET_REPO')      # bare for aa doemme de gamle nettene
+if REPO: sys.path.insert(0,REPO)
 import jax,jax.numpy as jnp,numpy as np
 from floquet.system import make_system
 TP=2*np.pi

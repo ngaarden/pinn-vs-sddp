@@ -1,0 +1,10 @@
+punkter 69866
+regel s0 130 GN-steg, avvik i vannverdi per magasin rms 0.0004, median 0.0002 (typisk vannverdi 0.808)
+regel s1 129 GN-steg, avvik i vannverdi per magasin rms 0.0002, median 0.0001 (typisk vannverdi 0.808)
+regel s2 129 GN-steg, avvik i vannverdi per magasin rms 0.0001, median 0.0001 (typisk vannverdi 0.808)
+sddp s0 128 GN-steg, avvik i vannverdi per magasin rms 0.0283, median 0.0129 (typisk vannverdi 1.199)
+sddp s1 128 GN-steg, avvik i vannverdi per magasin rms 0.0248, median 0.0114 (typisk vannverdi 1.199)
+sddp s2 128 GN-steg, avvik i vannverdi per magasin rms 0.0267, median 0.0119 (typisk vannverdi 1.199)
+froe 7, FOER finpuss: tilf   mot tunet SDDP [-9.368, -15.262, -13.033]
+froe 7, FOER finpuss: regel  mot tunet SDDP [-2.375, -2.375, -2.374]
+froe 7, FOER finpuss: sddp   mot tunet SDDP [-0.05, -0.041, -0.019]

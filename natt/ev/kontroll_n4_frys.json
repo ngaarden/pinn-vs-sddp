@@ -1,0 +1,110 @@
+{
+ "71|V fra SDDP|kas_n4_d1_5_800.json 800 sv 611 s LA1": [
+  -0.0001,
+  -0.0156
+ ],
+ "71|V fra SDDP|kas_n4_d1_5_800.json 800 sv 611 s LA-3": [
+  0.0,
+  -0.0174
+ ],
+ "71|V fra SDDP|nett/dbell_kas4_P_s*.npy": [
+  0.0095,
+  0.0111,
+  0.011,
+  0.0115,
+  0.0113
+ ],
+ "71|V fra SDDP|nett/dbell_kas4_P_s*.npy +korr": [
+  0.0096,
+  0.0114,
+  0.0112,
+  0.0117,
+  0.0113
+ ],
+ "71|V fra SDDP|nett/kas4_P_s*.npy": [
+  -0.041,
+  -0.042,
+  -0.0472,
+  -0.0019,
+  -0.0097
+ ],
+ "71|V fra SDDP|nett/kas4_P_s*.npy +korr": [
+  0.0116,
+  0.0112,
+  0.0099,
+  0.0109,
+  0.011
+ ],
+ "71|V fra PINN|kas_n4_d1_5_800.json 800 sv 611 s LA1": [
+  -0.0001,
+  -0.0156
+ ],
+ "71|V fra PINN|kas_n4_d1_5_800.json 800 sv 611 s LA-3": [
+  0.0,
+  -0.0174
+ ],
+ "71|V fra PINN|nett/dbell_kas4_P_s*.npy": [
+  0.0095,
+  0.0111,
+  0.0111,
+  0.0116,
+  0.0114
+ ],
+ "71|V fra PINN|nett/dbell_kas4_P_s*.npy +korr": [
+  0.0096,
+  0.0114,
+  0.0112,
+  0.0117,
+  0.0113
+ ],
+ "71|V fra PINN|nett/kas4_P_s*.npy": [
+  -0.041,
+  -0.042,
+  -0.0471,
+  -0.0019,
+  -0.0097
+ ],
+ "71|V fra PINN|nett/kas4_P_s*.npy +korr": [
+  0.0116,
+  0.0112,
+  0.0099,
+  0.0109,
+  0.011
+ ],
+ "71|uten hale|kas_n4_d1_5_800.json 800 sv 611 s LA1": [
+  -0.0007,
+  -0.0162
+ ],
+ "71|uten hale|kas_n4_d1_5_800.json 800 sv 611 s LA-3": [
+  0.0,
+  -0.0184
+ ],
+ "71|uten hale|nett/dbell_kas4_P_s*.npy": [
+  0.0118,
+  0.0135,
+  0.0135,
+  0.0138,
+  0.013
+ ],
+ "71|uten hale|nett/dbell_kas4_P_s*.npy +korr": [
+  0.0117,
+  0.0136,
+  0.0134,
+  0.0138,
+  0.0127
+ ],
+ "71|uten hale|nett/kas4_P_s*.npy": [
+  -0.0458,
+  -0.0472,
+  -0.053,
+  -0.0019,
+  -0.0104
+ ],
+ "71|uten hale|nett/kas4_P_s*.npy +korr": [
+  0.0144,
+  0.0136,
+  0.0125,
+  0.013,
+  0.0135
+ ]
+}

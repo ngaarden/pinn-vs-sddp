@@ -1,3 +1,25 @@
+# STATUS 23.12 kl. 20.20: denne rapporten er delvis utdatert
+
+Dagens kjøringer mot sterkere SDDP erstatter tallene under der de overlapper. Kjøringene ble stoppet før alt var ferdig. Forhåndsplanen er [FORHAANDSPLAN.md](FORHAANDSPLAN.md), og litteraturen er i [LITTERATUR.md](LITTERATUR.md).
+
+| System (frø 71 / 73, SDDP på fire CPU-kjerner) | Ren PINN | PINN + finpuss på inntekt |
+|---|---|---|
+| Sira–Kvina mot SDDP 6605 s | +0,028 / +0,028 % | +0,052 / +0,051 % uten vakt, +0,057 / +0,056 % med vakt |
+| n = 16, 3 prisfaktorer mot SDDP 3604 s | +0,002 / +0,009 % (diskret Bellman) | +0,073 / +0,078 % |
+| n = 16, 4 prisfaktorer mot SDDP 3612 s | +0,002 / +0,004 % (diskret Bellman) | +0,092 / +0,094 % |
+| Kaskade n = 8 mot SDDP 2702 s på én kjerne (flat) | ca. +0,014 % (diskret Bellman) | ikke kjørt |
+
+- **Samme maskinvare, Sira–Kvina:** ren PINN på fire CPU-kjerner gir −0,015 / −0,016 % etter 60 s og +0,023 / +0,023 % etter 300 s mot SDDP på 6605 s (tre nett). SDDP etter 2505 s gir −0,014 %.
+- **Revisor ([revisor.py](revisor.py)):** vannbalanse og inntekt regnet på nytt i float64, avvik ca. 1e-7.
+- **SDDP.jl på en liten Sira–Kvina-modell:** 0,11 % dårligere enn vår SDDP (1217 s mot 90 s på én kjerne), ikke konvergert.
+- **Ablasjon, kontrollfrø:** SDDP-etterligning + finpuss gir −0,03 % på Sira–Kvina (20 runder) og +0,006 / +0,005 % på n = 16 med 3 faktorer (60 runder).
+- **SDDP er ikke flat** på Sira–Kvina (dobling ga +0,007 % på frø 7, grensen var 0,005 %).
+- **Forkastet:** `dom_n16_d4_fin_FEIL_fremsyn.log` brukte feil fremsyn for SDDP. `abl_*`-loggene på frø 7 blander horisonter, så bruk `domH_abl_*` og `dom_n16_d3_fin.log`.
+
+**Gjenstår:** SDDP på Sira–Kvina fra 9000 til 13 200 s og dom, n = 32 (SDDP og dom), prisgitter 5×3×3×3 på n = 4 og dom, to CPU-nett til, én kjerne på nytt med standard batch, ny samlet rapport. Deretter kodegjennomgang, frys og låst sluttest.
+
+---
+
 # Status før uavhengig gjennomgang
 
 Oppdatert 23. desember 2026 etter nattkjøringen. Erstatter versjonen fra 22. desember, som fortsatt ligger i git-historikken.

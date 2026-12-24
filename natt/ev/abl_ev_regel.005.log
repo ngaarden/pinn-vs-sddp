@@ -1,0 +1,8 @@
+  kalibrert SIG 2.7e-05 (spredning sist 4.1e-03)
+  abl_ev_regel_s0.npy it 10 froe 7 mot start +0.1012 % (se 0.0008) | spredning i par 3.6e-02, stoey 1.3e-03, 28 s
+  abl_ev_regel_s0.npy it 20 froe 7 mot start +0.4109 % (se 0.0035) | spredning i par 4.9e-02, stoey 3.0e-03, 46 s
+  abl_ev_regel_s0.npy it 30 froe 7 mot start +0.4926 % (se 0.0048) | spredning i par 1.1e-01, stoey 4.0e-03, 65 s
+  abl_ev_regel_s0.npy it 40 froe 7 mot start +0.5079 % (se 0.0056) | spredning i par 1.3e-01, stoey 4.2e-03, 84 s
+  abl_ev_regel_s0.npy it 50 froe 7 mot start +0.5564 % (se 0.0058) | spredning i par 8.8e-02, stoey 3.9e-03, 103 s
+  abl_ev_regel_s0.npy it 60 froe 7 mot start +0.6802 % (se 0.0074) | spredning i par 6.6e-02, stoey 5.1e-03, 122 s
+  beholder it 60

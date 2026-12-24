@@ -1,0 +1,110 @@
+{
+ "71|V fra SDDP|n8_5_lang_slutt.npz 549 sv 2702 s LA1": [
+  0.0,
+  -0.0211
+ ],
+ "71|V fra SDDP|n8_5_lang_slutt.npz 549 sv 2702 s LA-3": [
+  -0.0005,
+  -0.0249
+ ],
+ "71|V fra SDDP|nett/b_kas8_P_s*.npy": [
+  0.0008,
+  0.0122,
+  0.0149,
+  0.0161,
+  0.0104
+ ],
+ "71|V fra SDDP|nett/b_kas8_P_s*.npy +korr": [
+  0.0079,
+  0.0127,
+  0.0149,
+  0.015,
+  0.0131
+ ],
+ "71|V fra SDDP|nett/kas8_P_s*.npy": [
+  -0.0722,
+  -0.0321,
+  -0.0559,
+  -0.0397,
+  -0.0201
+ ],
+ "71|V fra SDDP|nett/kas8_P_s*.npy +korr": [
+  0.0003,
+  0.0094,
+  0.0105,
+  0.0152,
+  0.0073
+ ],
+ "71|V fra PINN|n8_5_lang_slutt.npz 549 sv 2702 s LA1": [
+  0.0,
+  -0.0213
+ ],
+ "71|V fra PINN|n8_5_lang_slutt.npz 549 sv 2702 s LA-3": [
+  -0.0005,
+  -0.0251
+ ],
+ "71|V fra PINN|nett/b_kas8_P_s*.npy": [
+  0.0009,
+  0.0123,
+  0.015,
+  0.0161,
+  0.0105
+ ],
+ "71|V fra PINN|nett/b_kas8_P_s*.npy +korr": [
+  0.008,
+  0.0128,
+  0.015,
+  0.0151,
+  0.0132
+ ],
+ "71|V fra PINN|nett/kas8_P_s*.npy": [
+  -0.0722,
+  -0.0321,
+  -0.0558,
+  -0.0396,
+  -0.02
+ ],
+ "71|V fra PINN|nett/kas8_P_s*.npy +korr": [
+  0.0004,
+  0.0095,
+  0.0106,
+  0.0153,
+  0.0074
+ ],
+ "71|uten hale|n8_5_lang_slutt.npz 549 sv 2702 s LA1": [
+  0.0,
+  -0.0194
+ ],
+ "71|uten hale|n8_5_lang_slutt.npz 549 sv 2702 s LA-3": [
+  0.0005,
+  -0.0238
+ ],
+ "71|uten hale|nett/b_kas8_P_s*.npy": [
+  0.0039,
+  0.0166,
+  0.0185,
+  0.0219,
+  0.0151
+ ],
+ "71|uten hale|nett/b_kas8_P_s*.npy +korr": [
+  0.0109,
+  0.0162,
+  0.0175,
+  0.0197,
+  0.0171
+ ],
+ "71|uten hale|nett/kas8_P_s*.npy": [
+  -0.0795,
+  -0.0338,
+  -0.0617,
+  -0.0412,
+  -0.0198
+ ],
+ "71|uten hale|nett/kas8_P_s*.npy +korr": [
+  0.0011,
+  0.0113,
+  0.0116,
+  0.019,
+  0.0093
+ ]
+}

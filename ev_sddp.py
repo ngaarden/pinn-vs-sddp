@@ -5,7 +5,7 @@
 import cpu,sys,json,math,time,os,ctypes as ct,numpy as np
 from pathlib import Path
 import ekte_sddpcpu as E0
-lib=ct.CDLL(str(Path(__file__).resolve().parent/'ev_sddpkjerne.dll'),winmode=0);lib.kjor.restype=ct.c_long;E0.lib=lib;pd=E0.pd;loes=E0.loes
+lib=ct.CDLL(__import__('bygg').dll('ev_sddpkjerne.dll'),winmode=0);lib.kjor.restype=ct.c_long;E0.lib=lib;pd=E0.pd;loes=E0.loes
 class CBrems:
     """Stille nattmodus: natt/cpu_brems.txt (0-1) er andelen av tiden de fire traadene faar regne. Pausene trekkes fra i SDDP-klokka, saa oppgitt tid er aktiv regnetid paa full klokke."""
     pause=0.;t=0.;b=1.;tt=0.
@@ -64,6 +64,9 @@ class Rask(E0.Rask):
 def lag(D,sveip,M=48,seed=0,Jm=512,gen=20,f0=30,f1=6,friske=8,nstopp=8,lagre=None,ved=(),tider=(),log=10,maks=1e9,varm=None):
     m=Mod(D);CBrems.les();t0=CBrems.naa();s=Rask(m,M,seed,Jm,gen);tl=0;td=sorted(tider);sek0=0.
     if varm: s.varm(varm);sek0=float(np.load(varm)['sek'])      # friske>0 er noedvendig: kutt kopiert fra nabonoden kan ligge under sann verdi og ville ellers aldri forsvinne (oppdaget 23.12)
+    if varm and friske==0:      # fortsettelse paa SAMME lattis: kuttene er allerede gyldige. Fyll foerst tilstandsutvalget, ellers kaster kuttutvalget kutt som bare er aktive i eldre tilstander
+        z=np.load(varm);assert list(z['niv'])==list(m.niv);s.sv=int(z['it'])
+        for _ in range(gen-1): s.flokk(2);s.pool.append(s.S.copy())
     for i in range(sveip):
         s.flokk(f0 if i in(0,2) else f1);t1=CBrems.naa();dv=s.sveip(ny=i<friske,nivaa=float(i<nstopp));t2=CBrems.naa();e=t2-t0-tl+sek0
         if log and ((i+1)%log==0 or i+1==sveip): print('  sveip %d %.1fs (bakover %.2fs) endring/aar %+.4f V0 %.4f kutt/node %.0f omloest %d forkastet %d'%(i+1,e,t2-t1,dv,s.V0(),s.Jn.mean(),m.omloest,m.forkastet),flush=True)
