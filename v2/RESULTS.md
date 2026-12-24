@@ -1,5 +1,7 @@
 # Resultater v2: Sira-Kvina, 24.12.2026
 
+Tallene her er PINN mot PINN eller lokal SDDP. Mot tunet SDDP (`Y13200`), modellfeil, historie og kaskadene: se `V2_SKALERING.md`.
+
 ## Runde 2: eksakt gradient, E og G (gjeldende tall)
 
 20 år, dagssteg, parede baner, samme restvannverdi. Kontrollfrø **89 og 97**, 2 x 2048 baner, kjørt én gang etter frys (`results/frys_v3_sha256.txt`). Frø 99, 101 og 103 er ikke brukt.

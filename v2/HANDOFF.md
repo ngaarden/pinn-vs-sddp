@@ -2,7 +2,10 @@
 
 Branch `v2-matte`. v1-filene er uendret. Les `RESULTS.md`, så `RESEARCH_LOG.md`.
 
-## Viktigste neste steg: dom mot W6600 på PC #1
+## Status 24.12.2026 kveld
+Dommen mot `Y13200` og skaleringen til n = 16 og n = 32 er gjort, se `V2_SKALERING.md`. Punktet under er historikk. Frø 89 og 97 er brukt opp på alle systemer. Bare låst frø 99 gjenstår.
+
+## Tidligere neste steg (gjort): dom mot W6600 på PC #1
 Krever `kutt/ev/W6600_slutt.npz`. Dommeren er prøvekjørt her med et kort lokalt kutt, men ikke på Windows.
 ```powershell
 python v2/experiments/dom_mot_sddp.py kutt/ev/W6600_slutt.npz 71,73 1024

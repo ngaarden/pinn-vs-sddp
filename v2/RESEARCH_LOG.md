@@ -32,3 +32,9 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **To nye brede nett (eksakt gradient, 4 it.):** W2 fra S0+S4 +0,0222, W3 fra S2+S3 +0,0207 (frø 7). E i tillegg: +0,0011 / +0,0013. E på union av to v1-nett: +0,0068 over unionen.
 - **Kontroll 89/97:** blanding +0,0243/+0,0244, eW1 +0,0239/+0,0238, eW2 +0,0223/+0,0225, eW3 +0,0214/+0,0214. G v1-pulje +0,0043/+0,0043, ny pulje +0,0002/+0,0002. Øvre grense eW1 ≤ 0,164 % (se 0,016).
 - Lokal SDDP på 77 s ligger ca. 0,5 % bak alle nettene. Den er bare restvannverdi og prøvekjøring, ikke en referanse.
+
+## Skalering (24.12.2026, RTX 2080)
+- **Kaskader mot tunet SDDP, frø 89+97:** n = 16 med 3/4 faktorer +0,110/+0,135 %, n = 32 med 1/4 faktorer +0,047/+0,179 %. Alle 20 nett over null på begge frø. Full rapport: `V2_SKALERING.md`.
+- **Støy ved kant:** den deriverte av sqrt(S(1-S)) er uendelig ved full/tomt magasin. Punktvis derivert ga feil fortegn på steget for n = 32. Endelig differanse over 0,005 løste det.
+- **Straff på prisendring (BR):** nødvendig for n = 16 og 32. For stor straff bremser: n = 32 fikk +0,054 % med BR 10 og +0,078 % med BR 1.
+- **n = 32, 4 faktorer:** ledelsen faller fra 0,301 til 0,220 til 0,179 når SDDP får 30, 60 og 120 minutter. SDDP er ikke konvergert.
