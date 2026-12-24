@@ -1,0 +1,24 @@
+froe 97, 2048 baner, mot s1 (%)
+  s1             +0.0000 (se 0.0000) | PINN-hale +0.0000
+  v0             -0.0053 (se 0.0004) | PINN-hale -0.0054
+  v2             -0.0558 (se 0.0006) | PINN-hale -0.0562
+  v3             -0.0060 (se 0.0004) | PINN-hale -0.0062
+  v4             -0.0128 (se 0.0004) | PINN-hale -0.0133
+  S0             +0.0170 (se 0.0004) | PINN-hale +0.0169
+  S1             +0.0196 (se 0.0004) | PINN-hale +0.0199
+  S2             +0.0068 (se 0.0004) | PINN-hale +0.0072
+  S3             +0.0174 (se 0.0004) | PINN-hale +0.0176
+  S4             +0.0120 (se 0.0004) | PINN-hale +0.0118
+  e_s1           +0.0086 (se 0.0002) | PINN-hale +0.0084
+  e_v1union      +0.0129 (se 0.0003) | PINN-hale +0.0128
+  W1             +0.0228 (se 0.0004) | PINN-hale +0.0231
+  W2             +0.0214 (se 0.0004) | PINN-hale +0.0211
+  W3             +0.0202 (se 0.0004) | PINN-hale +0.0206
+  eW1            +0.0238 (se 0.0004) | PINN-hale +0.0241
+  eW2            +0.0225 (se 0.0004) | PINN-hale +0.0222
+  eW3            +0.0214 (se 0.0004) | PINN-hale +0.0218
+  v1-blanding    +0.0060 (se 0.0002) | PINN-hale +0.0061
+  vekter {'eW1': 0.649, 'eW2': 0.347, 'eW3': 0.004}
+  ny blanding    +0.0244 (se 0.0004) | PINN-hale +0.0244
+  ny blanding mot v1-blanding +0.0183 (se 0.0003), vinner paa 92.7 % av banene
+  114 s

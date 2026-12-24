@@ -15,3 +15,6 @@
 - **E:** W_ny = W + grad(phi)/C, phi = sum c_mj T_m(t,x) p_j(S) (integrerbar). Koeffisientene velges med adjungert Gauss-Newton på treningsfrø og steglengde på simulert inntekt. Prøves på v1 s1, på W og på unionen.
 - **G:** (1) nullstilling av virtuelle magasiner til fysisk tilstand hver R-te dag, (2) sesong-/tilstandsavhengige vekter, som er fritt tillatt når kopiene er nullstilt, (3) ukentlig vektendring i nullrommet til [V;1'] uten nullstilling.
 - Valg på frø 7 og egne treningsfrø. Kontroll én gang på **89 og 97**, 2 x 2048 baner. Alt som fryses rapporteres.
+
+### Frysliste E/G (skrevet før 89/97)
+Enkeltpolicyer: S0–S4 (v2), eksS1, eksW, eksW2, eksW3 (siste iterat av alle tre brede), e_s1, e_v1union, e_W, e_W2, e_W3. Blanding av disse med vekter fra frø 7. G: v1-puljen med daglig nullstilling og tilstandsvekter, og ny pulje med tilstandsvekter, begge med vekttabellene som allerede er lagret. Hovedtall: snittet av e_W, e_W2, e_W3, og blandingen.

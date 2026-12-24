@@ -1,0 +1,10 @@
+  vekttabell fast   (1 celler): kryssvalidert gevinst mot W +0.0000 %
+  vekttabell mnd    (12 celler): kryssvalidert gevinst mot W +0.0001 %
+  vekttabell tilst  (108 celler): kryssvalidert gevinst mot W +0.0000 %
+  faste vekter {'W': np.float64(0.937), 'S1': np.float64(0.0), 'S0': np.float64(0.063), 'S2': np.float64(0.0), 'S3': np.float64(0.0), 'S4': np.float64(0.0), 's1': np.float64(0.0), 'v0': np.float64(0.0), 'v2': np.float64(0.0), 'v3': np.float64(0.0), 'v4': np.float64(0.0)}
+pool alle, froe 7, 384 baner, mot faste vekter uten nullstilling (%), vannbrudd ved vektbytte 2.9e-07
+  fast, ingen nullstilling       +0.00000 (se 0.00000)
+  maanedsvekter, 30 d            -0.00002 (se 0.00003)
+  tilstandsvekter, 1 d           +0.00014 (se 0.00008)
+  nullrom ukentlig, tilstand     -0.00134 (se 0.00011) vektbevegelse/uke 0.178
+97 s

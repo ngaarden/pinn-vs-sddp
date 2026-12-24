@@ -20,3 +20,15 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Bredt nett:** union av a1+a3 (HW 56, start +0,0190) → κ=1 1 it. → κ=0,95 3 it. (+0,0220) → κ=0,93 3 it. (+0,0227). Kryssvalidert gevinst ca. 0 i siste runde: flatt.
 - **Feil funnet og rettet:** `h_baner.py` leste brede nett med kjernen for bredde 28 (vannbalansebrudd 27, gap 6e4 %). Rettet til HW_; riktig tall for W er ≤ 0,1725 % (se 0,0175).
 - **Kontroll 79/83 (én gang etter frys):** blanding +0,0217/+0,0219, W +0,0214/+0,0217, union +0,0216/+0,0218. Halen fra PINN endrer dette med høyst 0,0004 prosentpoeng.
+
+## E og G (samme dag)
+- **Feil i gårsdagens adjungerte gradient, funnet med parede endelige differanser:** `flersteg_frosset` holder vannprisen frosset når nivået endres. Nullpunktet (KKT) er riktig, men retningen er skjev når nettklassen ikke kan treffe KKT eksakt. Eksakt: g_t = d_t + βF'g_{t+1}, F = dv+/dv med policyens respons, og dp/dθ tar med ettertilstanden (K, Sa). Kontrollen på frø 79/83 påvirkes ikke, den er ren simulering.
+- F har sjeldne sekantutslag ved knekk (0,2 % av stegene > 2 for s1), klippes ved ±1,5.
+- **Eksakt gradient, videre trening:** S1 +0,0010 % (4 it.), W +0,0008 % (2 it.) på frø 7. Kryssvalidert gevinst ca. 0: reelt platå.
+- **E på v1 s1 (frø 7):** b4 alene +0,0005, a/b/c +0,0015, kryss 3-4 +0,0004, kanter +0,0007, sesong +0,0043, pris+tilsig +0,0024, bare magasin 3-4 +0,0043, alle 176 +0,0079, tre runder +0,0092. Prediksjon og simulering stemmer (0,0078 mot 0,0079).
+- **E på W:** alle 176, to runder: +0,0010.
+- **G, v1-pulje (mot fast v1-blanding, frø 7, 512 baner):** nullstilling hver 365/30/7/1 dag +0,0001/+0,0017/+0,0029/+0,0035; månedsvekter daglig +0,0037; tilstandsvekter (måned x langsom pris x vær) daglig +0,0044.
+- **G, ny pulje:** høyst +0,0001. **Nullrom (11 kopier, ukentlig):** −0,0013 (se 0,0001), vannbrudd 3e-7. Vekten flyttes mot svakere nett, og målvektene er tilpasset felles tilstand, ikke sprikende virtuelle magasiner.
+- **To nye brede nett (eksakt gradient, 4 it.):** W2 fra S0+S4 +0,0222, W3 fra S2+S3 +0,0207 (frø 7). E i tillegg: +0,0011 / +0,0013. E på union av to v1-nett: +0,0068 over unionen.
+- **Kontroll 89/97:** blanding +0,0243/+0,0244, eW1 +0,0239/+0,0238, eW2 +0,0223/+0,0225, eW3 +0,0214/+0,0214. G v1-pulje +0,0043/+0,0043, ny pulje +0,0002/+0,0002. Øvre grense eW1 ≤ 0,164 % (se 0,016).
+- Lokal SDDP på 77 s ligger ca. 0,5 % bak alle nettene. Den er bare restvannverdi og prøvekjøring, ikke en referanse.

@@ -1,0 +1,24 @@
+runde 0 b4 (v1-ideen)  kv-gevinst +0.0004 (lam 1e-02) | simulert +0.0003 (se 0.0000) a 0.80
+runde 0 a,b,c          kv-gevinst +0.0014 (lam 1e-03) | simulert +0.0007 (se 0.0001) a 0.80
+runde 0 kryss 3-4      kv-gevinst +0.0004 (lam 1e-04) | simulert +0.0002 (se 0.0001) a 0.80
+runde 0 kanter         kv-gevinst +0.0007 (lam 1e-02) | simulert +0.0003 (se 0.0001) a 0.80
+runde 0 sesong         kv-gevinst +0.0042 (lam 1e-03) | simulert +0.0029 (se 0.0003) a 0.80
+runde 0 pris+tilsig    kv-gevinst +0.0023 (lam 1e-02) | simulert +0.0013 (se 0.0002) a 0.80
+runde 0 bare mag. 3-4  kv-gevinst +0.0043 (lam 1e-02) | simulert +0.0027 (se 0.0001) a 0.80
+runde 0 alle 176       kv-gevinst +0.0078 (lam 1e-02) | simulert +0.0050 (se 0.0003) a 0.80
+   29 s
+runde 1 alle 176       kv-gevinst +0.0009 (lam 1e-02) | simulert +0.0008 (se 0.0002) a 0.80
+   45 s
+runde 2 alle 176       kv-gevinst +0.0001 (lam 1e-01) | simulert +0.0001 (se 0.0000) a 0.80
+   61 s
+froe 7, mot ukorrigert nett (%):
+  b4 (v1-ideen)    +0.0005 (se 0.0000)
+  a,b,c            +0.0015 (se 0.0001)
+  kryss 3-4        +0.0004 (se 0.0000)
+  kanter           +0.0007 (se 0.0001)
+  sesong           +0.0043 (se 0.0002)
+  pris+tilsig      +0.0024 (se 0.0001)
+  bare mag. 3-4    +0.0043 (se 0.0001)
+  alle 176         +0.0079 (se 0.0002)
+  alle, 3 runder   +0.0092 (se 0.0003)
+82 s

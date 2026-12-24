@@ -1,5 +1,48 @@
 # Resultater v2: Sira-Kvina, 24.12.2026
 
+## Runde 2: eksakt gradient, E og G (gjeldende tall)
+
+20 år, dagssteg, parede baner, samme restvannverdi. Kontrollfrø **89 og 97**, 2 x 2048 baner, kjørt én gang etter frys (`results/frys_v3_sha256.txt`). Frø 99, 101 og 103 er ikke brukt.
+
+| Metode | Mot beste v1-nett (s1) | KI95 | Overført mot W6600 (*) |
+|---|---:|---:|---:|
+| v1-blanding av fem nett (målt på frø 79/83) | +0,0063 % | se 0,0002 | +0,074 % |
+| E på v1 s1: 176 analytiske koeffisienter | +0,0086 % | [0,0083, 0,0090] | +0,077 % |
+| E på union av to v1-nett | +0,0130 % | [0,0127, 0,0134] | +0,081 % |
+| Smale nett S0 / S1 / S2 / S3 / S4 | +0,0170 / 0,0197 / 0,0069 / 0,0175 / 0,0121 % | ± 0,0006 | +0,075 til +0,088 % |
+| Brede nett W1 / W2 / W3 | +0,0229 / 0,0213 / 0,0202 % | ± 0,0006 | +0,091 / 0,089 / 0,088 % |
+| Brede nett + E, snitt av alle tre | **+0,0225 %** | [0,0221, 0,0230] | **+0,090 %** |
+| Beste enkeltpolicy (W1 + E) | +0,0239 % | [0,0233, 0,0244] | +0,092 % |
+| **Blanding (0,65 W1+E, 0,35 W2+E)** | **+0,0243 %** | [0,0238, 0,0248] | **+0,092 %** |
+
+(*) Ikke målt direkte: v1 sin måling av s1 mot W6600 (+0,0679 %) pluss gevinsten her. Må bekreftes på PC #1.
+
+### Eksperiment E
+- Korreksjonen er gradienten av et skalart ledd i verdifunksjonen, så den er integrerbar.
+- På v1 s1 (frø 7): bare W4-ideen fra v1 +0,0005 %, konstant/lineær/kvadratisk per magasin +0,0015 %, sesong +0,0043 %, bare magasin 3-4 +0,0043 %, alt samlet +0,0092 %. Effektene er ikke additive.
+- På de brede nettene gir E bare ca. +0,001 %. De har allerede lært det meste.
+
+### Eksperiment G (tillegg til den faste blandingen, frø 89 / 97)
+| Variant | v1-nett | Nye nett |
+|---|---:|---:|
+| Virtuelle magasiner nullstilt hver dag, faste vekter | +0,0034 / +0,0032 % | |
+| Nullstilt hver dag, vekter etter måned, pris og vær | **+0,0043 / +0,0043 %** | +0,0002 / +0,0002 % |
+| Ukentlig vektendring i nullrommet, elleve kopier (bare frø 7) | | −0,0013 % |
+
+- Etter nullstilling er alle simpleksvekter lovlige uten å skape vann. Hyppigere nullstilling var bedre i alle testene.
+- Metoden hjelper når nettene er uenige. De nye er nesten enige, så gevinsten er borte.
+- Nullromsmetoden bevarte vannet (brudd 3e-7), men tapte. Målvektene er tilpasset felles tilstand, ikke sprikende virtuelle magasiner.
+
+### Rettelse av metoden fra runde 1
+Den adjungerte gradienten i runde 1 holdt vannprisen frosset når nivået endret seg. Parede simuleringer viste at retningen da kan bli feil. Den eksakte varianten (`flersteg`) tar med policyens egen respons, og prediksjonen stemmer nå med simulering (+0,0078 % mot +0,0079 %). Tallene i runde 1 er rene simuleringer og står. Videre trening med eksakt gradient ga ca. +0,001 % på S1 og W1.
+
+### Hvor mye gjenstår?
+Øvre grense for W1+E: høyst 0,16 % (se 0,016) under optimum i 2-årsvinduer. Tre brede nett fra ulike startpunkt lander innenfor 0,003 %, E og G finner nesten ingenting mer, og kryssvalidert gevinst er null. **+0,1 % mot W6600 krever ca. +0,008 % til, og ingenting her tyder på at det finnes i denne modellen.** Det er en indikasjon, ikke et bevis.
+
+---
+
+# Runde 1 (kontrollfrø 79 og 83)
+
 20 år, dagssteg, parede baner, samme restvannverdi for alle. Kontrollfrø 79 og 83, 2 x 2048 baner, kjørt én gang etter frys (`results/frys_sha256.txt`). Frø 99, 101 og 103 er ikke brukt.
 
 | Metode | Mot beste v1-nett (s1) | KI95 | Overført mot W6600 (*) |
@@ -41,4 +84,4 @@ Startnettene S0–S4 er v1 sine fem `dir`-nett, og alle fem er rapportert. Frø 
 Smale nett: ca. 4–9 min ekstra per nett. W: startet fra to smale nett, deretter ca. 14 min. Drift: W trenger ca. 3,5 ganger så mange nettoperasjoner som et smalt nett, blandingen i tillegg to virtuelle magasinsett.
 
 ## Ikke gjort
-Eksperiment E (analytiske korreksjoner), G (adaptive vekter), større systemer (n = 16), modellfeil- og historietestene for de nye nettene.
+Større systemer (n = 16), modellfeil- og historietestene for de nye nettene, og ren lineær Frank–Wolfe.

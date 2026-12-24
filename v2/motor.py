@@ -6,6 +6,15 @@ from hale import *
 import fp_gpuk as gpu
 ROT,V2=plattform.ROT,plattform.V2
 LAAST=(99,101,103)
+NT_,NP_=8,22;KORR=NT_*NP_ if os.environ.get('KORR') else 0
+KORRKODE=r'''
+#define NPAR (NI*HW+HW+(DEP-1)*(HW*HW+HW)+HW+1)
+#define DK_ .03f
+// T: 1,cos,sin,cos2,sin2,x0,x1,y (skalert). p(S): s_i, s_i^2/2, s_i^3/3 (4 hver), s1 s2 , s3 s4 (s=S-1/2), exp(-S/DK) og exp((S-1)/DK) (4 hver)
+FN void netk_(const float*v,float t,const float*x,const float*S,float*W){net_(v,t,x,S,W);const float*c=v+NPAR;float T[8],b[22],s[4];T[0]=1;T[1]=cosf(TPI*t);T[2]=sinf(TPI*t);T[3]=cosf(2*TPI*t);T[4]=sinf(2*TPI*t);for(int k=0;k<3;k++)T[5+k]=XSK_[k]*x[k];
+  for(int j=0;j<22;j++){b[j]=0;for(int m=0;m<8;m++)b[j]+=T[m]*c[m*22+j];}for(int i=0;i<4;i++)s[i]=S[i]-.5f;
+  for(int i=0;i<4;i++)W[i]+=(b[i]+b[4+i]*s[i]+b[8+i]*s[i]*s[i]+(i==0?b[12]*s[1]:i==1?b[12]*s[0]:i==2?b[13]*s[3]:b[13]*s[2])-b[14+i]*expf(-S[i]/DK_)+b[18+i]*expf((S[i]-1)/DK_))/C_[i];}
+'''
 class Kilde:
     def __truediv__(s,n): return s if n=='fp_sim.cu' else ROT/n
     def read_text(s):
@@ -18,6 +27,10 @@ class Kilde:
         b('ub_t=U;','ub_t=U;if(rec){for(int i=0;i<NN;i++){rec[i]=u[i];rec[NN+i]=o[i]-u[i];}rec[2*NN]=U;}')
         i=q.index('void simK(');j=q.index('){',i);q=q[:j]+',float* rec'+q[j:]
         b('frem_(t,dt,x,S,W,z,P,r,fl,U);','frem_(t,dt,x,S,W,z,P,r,fl,U,rec+((j-j0)*P*npol+k)*(2*NN+1));')
+        if KORR:      # eksperiment E: W += grad(phi)/C, koeffisientene ligger bak nettvektene i samme parameterrad. KORR er antall koeffisienter
+            i=q.index('FN void heur_(');q=q[:i]+KORRKODE+q[i:]
+            a='FN void verdi_('                                # alle bruk av nettet etter dette punktet gaar via netk_
+            i=q.index(a);h_,t_=q[:i],q[i:];q=h_+t_.replace('net_(','netk_(')
         return q
 gpu.HER=Kilde()
 SY=ev_sy();N4=4;MY_=365

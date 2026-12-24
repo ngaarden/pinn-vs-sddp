@@ -1,0 +1,18 @@
+pool v1, froe 89, 1024 baner, mot faste vekter uten nullstilling (%), vannbrudd ved vektbytte 0.0e+00
+  fast, ingen nullstilling       +0.00000 (se 0.00000)
+  fast, nullstilt hver 1. dag    +0.00337 (se 0.00009)
+  tilstandsvekter, 1 d           +0.00432 (se 0.00012)
+44 s
+pool ny, froe 89, 768 baner, mot faste vekter uten nullstilling (%), vannbrudd ved vektbytte 0.0e+00
+  fast, ingen nullstilling       +0.00000 (se 0.00000)
+  tilstandsvekter, 1 d           +0.00017 (se 0.00005)
+34 s
+pool v1, froe 97, 1024 baner, mot faste vekter uten nullstilling (%), vannbrudd ved vektbytte 0.0e+00
+  fast, ingen nullstilling       +0.00000 (se 0.00000)
+  fast, nullstilt hver 1. dag    +0.00322 (se 0.00009)
+  tilstandsvekter, 1 d           +0.00427 (se 0.00012)
+44 s
+pool ny, froe 97, 768 baner, mot faste vekter uten nullstilling (%), vannbrudd ved vektbytte 0.0e+00
+  fast, ingen nullstilling       +0.00000 (se 0.00000)
+  tilstandsvekter, 1 d           +0.00017 (se 0.00005)
+34 s

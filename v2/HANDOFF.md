@@ -3,12 +3,17 @@
 Branch `v2-matte`. v1-filene er uendret. Les `RESULTS.md`, så `RESEARCH_LOG.md`.
 
 ## Viktigste neste steg: dom mot W6600 på PC #1
-Krever `kutt/ev/W6600_slutt.npz`. Bruker v1 sin egen dommer og ferdig tunede SDDP-parametre (frø 71/73). Ikke prøvekjørt, siden kuttene mangler her.
+Krever `kutt/ev/W6600_slutt.npz`. Dommeren er prøvekjørt her med et kort lokalt kutt, men ikke på Windows.
 ```powershell
-$env:FP_FRI="1"; $env:FP_EKS="3"; $env:BRUKPAR="_W6600"; $env:KUNSIM="1"; $env:MERKE="_v2W"; python ev_dom.py "v2/nett/v2W_w56_s*.npy"
-$env:MERKE="_v2S"; python ev_dom.py "v2/nett/v2S_w28_s*.npy"
+python v2/experiments/dom_mot_sddp.py kutt/ev/W6600_slutt.npz 71,73 1024
 ```
-Forventet: v2W ca. +0,089 %, v2S i snitt ca. +0,082 %. Døm også mot `Y13200` når den er tunet.
+Den bruker tunede SDDP-parametre fra `natt/ev/par_W6600.json`, LA=-3, og W6600 som restvannverdi for alle. Se tabellen «MOT TUNET SDDP». Forventet: s1 +0,068 %, eW1-3 ca. +0,089 til +0,092 %, blandingen ca. +0,092 %.
+
+Uavhengig kontroll med v1 sin egen dommer (de brede nettene uten E):
+```powershell
+$env:FP_FRI="1"; $env:FP_EKS="3"; $env:BRUKPAR="_W6600"; $env:KUNSIM="1"; $env:MERKE="_v3W"; python ev_dom.py "v2/nett/v3W_w56_s*.npy"
+```
+Døm også mot `Y13200` når den er tunet. Det er den sterkeste SDDP-en, og den er aldri dømt.
 
 ## Linux/GTX 960
 `v2/plattform.py` må importeres først; den oversetter DLL-navn, bygger C++ som .so og kompilerer CUDA for sm_52. Python: `~/venvs/sciml/bin/python`. QP-løseren ligger i `v2/bygg/qpenv` (`uv venv`, så `numpy scipy clarabel`). Samme frø gir andre baner enn på PC #1.
@@ -20,9 +25,9 @@ python v2/experiments/c_adj.py START.npy ut 3                      # grov fase, 
 KAP=.97 python v2/experiments/c_adj.py v2/checkpoints/ut_it2.npy ut2 4 1024 6 400000
 python v2/experiments/evaluer.py 7 1024 merke s1=... navn=fil.npy  # vekter velges bare på frø 7
 ```
-Kommandoene bak hvert nett står i `logs/ko_fro.sh`, `logs/ko_kap.sh` og loggen. Bredt nett: `konkat.union` av to smale, så `HW=56 KAP=.95`.
+Treneren bruker nå eksakt gradient (KAP=.99). Runde 1 brukte den frosne varianten, se commit 266d3b9. Kommandoene bak hvert nett står i `logs/ko_fro.sh`, `logs/ko_kap.sh`, `logs/ko_brede.sh` og loggen. Bredt nett: `konkat.union` av to smale, så `HW=56 KAP=.95`.
 
 ## Filer
-`motor.py` simulator med Gram-matrise · `blanding.py` simpleks-QP · `adjungert.py` trening · `konkat.py` union/utvidelse · `experiments/h_*.py` øvre grense · `nett/` ferdige nett.
+`motor.py` simulator med Gram-matrise · `blanding.py` simpleks-QP · `adjungert.py` trening · `konkat.py` union/utvidelse · `experiments/e_korr.py` E · `experiments/g_adaptiv.py` G · `experiments/h_*.py` øvre grense · `nett/` ferdige nett.
 
-Frø 7, 71 og 73 er brukt, og nå også 79 og 83. Nye metoder trenger nye kontrollfrø.
+Frø 7, 71, 73, 79, 83, 89 og 97 er brukt. Nye metoder trenger nye kontrollfrø.
