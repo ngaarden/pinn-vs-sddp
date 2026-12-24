@@ -21,3 +21,8 @@
 - Felles: κ = 1, 1024 baner × 6 år, 80 000 punkter, 2 antitetiske par, ρ = 0,7, demping valgt ved kryssvalidering blant 1e-4 … 1e-1, 8 runder. Egen frøserie per nett (SA = 10 + s). Siste iterat brukes, uten utvelgelse.
 - n = 16, 3 faktorer: start fra v1 sine fem `direkte_kas16x3_v`-nett, straff BR = 1 (valgt på nett s0). Samme oppsett brukes uendret på 4 faktorer.
 - n = 32: start fra diskret Bellman-nettene. BR velges på nett s0 med 1 faktor og brukes uendret på 4 faktorer.
+
+### Låst 24.12 kl. 21:00, før noe er dømt på 89/97 for kaskader
+- `n = 32`: BR = 1 (valgt på nett s0, frø 7: BR 10 +0,054 %, BR 3 +0,064 %, BR 1 +0,078 % mot startnettet). Samme verdi brukes for 1 og 4 prisfaktorer. Alt annet er uendret.
+- s0 fra valget av BR er det endelige s0-nettet, siden oppsettet er identisk (ingen ny trening av s0).
+- s1–s4 har ikke vært brukt til noe valg.
