@@ -1,0 +1,10 @@
+SDDP n4_3x3x3x3_full_slutt 270 sv 1500 s             froe 7 raa 17.2767 tunet 17.2845 (136 s)
+SDDP n4_3x5x3x3_full_slutt 283 sv 2507 s             froe 7 raa 17.2786 tunet 17.2862 (281 s)
+SDDP n4_5x3x3x3_full_slutt 285 sv 2503 s             froe 7 raa 17.2778 tunet 17.2851 (448 s)
+froe 71 SDDP n4_3x3x3x3_full_slutt 270 sv 1500 s             tunet -0.0153 utunet -0.0779
+froe 71 SDDP n4_3x5x3x3_full_slutt 283 sv 2507 s             tunet +0.0000 utunet -0.0574  <- referanse 17.2880
+froe 71 SDDP n4_5x3x3x3_full_slutt 285 sv 2503 s             tunet -0.0106 utunet -0.0674
+froe 73 SDDP n4_3x3x3x3_full_slutt 270 sv 1500 s             tunet -0.0143 utunet -0.0767
+froe 73 SDDP n4_3x5x3x3_full_slutt 283 sv 2507 s             tunet +0.0000 utunet -0.0573  <- referanse 17.2525
+froe 73 SDDP n4_5x3x3x3_full_slutt 285 sv 2503 s             tunet -0.0106 utunet -0.0674
+510 s

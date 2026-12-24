@@ -1,0 +1,158 @@
+{
+ "71|V fra SDDP|n16_5_lang_slutt.npz 1182 sv 2702 s LA1": [
+  0.0,
+  -0.037
+ ],
+ "71|V fra SDDP|n16_5_lang_slutt.npz 1182 sv 2702 s LA-3": [
+  -0.0016,
+  -0.0413
+ ],
+ "71|V fra SDDP|n16_5_lang_t1200.npz 634 sv 1202 s LA1": [
+  -0.0069,
+  -0.0476
+ ],
+ "71|V fra SDDP|n16_5_lang_t1200.npz 634 sv 1202 s LA-3": [
+  -0.0087,
+  -0.0521
+ ],
+ "71|V fra SDDP|kas_n16_d1_5_slutt.json 350 sv 1060 s LA1": [
+  -0.0042,
+  -0.0434
+ ],
+ "71|V fra SDDP|kas_n16_d1_5_slutt.json 350 sv 1060 s LA-3": [
+  -0.0063,
+  -0.0478
+ ],
+ "71|V fra SDDP|nett/dbell_kas16_T_s*.npy": [
+  0.0113,
+  0.0119,
+  0.0171,
+  0.0147,
+  0.0093
+ ],
+ "71|V fra SDDP|nett/dbell_kas16_T_s*.npy +korr": [
+  0.0214,
+  0.0216,
+  0.0217,
+  0.0206,
+  0.0197
+ ],
+ "71|V fra SDDP|nett/kas16_P_s*.npy": [
+  -0.0377,
+  -0.037,
+  -0.0275,
+  -0.0351,
+  -0.0488
+ ],
+ "71|V fra SDDP|nett/kas16_P_s*.npy +korr": [
+  0.0185,
+  0.018,
+  0.0204,
+  0.0167,
+  0.0164
+ ],
+ "71|V fra PINN|n16_5_lang_slutt.npz 1182 sv 2702 s LA1": [
+  0.0,
+  -0.0373
+ ],
+ "71|V fra PINN|n16_5_lang_slutt.npz 1182 sv 2702 s LA-3": [
+  -0.0016,
+  -0.0416
+ ],
+ "71|V fra PINN|n16_5_lang_t1200.npz 634 sv 1202 s LA1": [
+  -0.007,
+  -0.048
+ ],
+ "71|V fra PINN|n16_5_lang_t1200.npz 634 sv 1202 s LA-3": [
+  -0.0087,
+  -0.0525
+ ],
+ "71|V fra PINN|kas_n16_d1_5_slutt.json 350 sv 1060 s LA1": [
+  -0.0042,
+  -0.0437
+ ],
+ "71|V fra PINN|kas_n16_d1_5_slutt.json 350 sv 1060 s LA-3": [
+  -0.0063,
+  -0.0482
+ ],
+ "71|V fra PINN|nett/dbell_kas16_T_s*.npy": [
+  0.0114,
+  0.0121,
+  0.0173,
+  0.0149,
+  0.0095
+ ],
+ "71|V fra PINN|nett/dbell_kas16_T_s*.npy +korr": [
+  0.0215,
+  0.0218,
+  0.0219,
+  0.0208,
+  0.0199
+ ],
+ "71|V fra PINN|nett/kas16_P_s*.npy": [
+  -0.0376,
+  -0.0369,
+  -0.0273,
+  -0.035,
+  -0.0486
+ ],
+ "71|V fra PINN|nett/kas16_P_s*.npy +korr": [
+  0.0187,
+  0.0182,
+  0.0206,
+  0.0169,
+  0.0166
+ ],
+ "71|uten hale|n16_5_lang_slutt.npz 1182 sv 2702 s LA1": [
+  0.0,
+  -0.0367
+ ],
+ "71|uten hale|n16_5_lang_slutt.npz 1182 sv 2702 s LA-3": [
+  -0.0008,
+  -0.0417
+ ],
+ "71|uten hale|n16_5_lang_t1200.npz 634 sv 1202 s LA1": [
+  -0.0078,
+  -0.048
+ ],
+ "71|uten hale|n16_5_lang_t1200.npz 634 sv 1202 s LA-3": [
+  -0.0088,
+  -0.0532
+ ],
+ "71|uten hale|kas_n16_d1_5_slutt.json 350 sv 1060 s LA1": [
+  -0.0041,
+  -0.043
+ ],
+ "71|uten hale|kas_n16_d1_5_slutt.json 350 sv 1060 s LA-3": [
+  -0.0059,
+  -0.0481
+ ],
+ "71|uten hale|nett/dbell_kas16_T_s*.npy": [
+  0.0154,
+  0.0156,
+  0.0219,
+  0.0182,
+  0.012
+ ],
+ "71|uten hale|nett/dbell_kas16_T_s*.npy +korr": [
+  0.0267,
+  0.0263,
+  0.0269,
+  0.0246,
+  0.0237
+ ],
+ "71|uten hale|nett/kas16_P_s*.npy": [
+  -0.0403,
+  -0.04,
+  -0.0286,
+  -0.0387,
+  -0.0542
+ ],
+ "71|uten hale|nett/kas16_P_s*.npy +korr": [
+  0.0226,
+  0.0214,
+  0.0249,
+  0.0194,
+  0.019
+ ]
+}

@@ -1,0 +1,89 @@
+Sira-Kvina froe 71: SDDP Y13200_slutt.npz (13201 s) 20.0278, utunet -0.0371
+   nett/ev/t60_w28L_s*.npy                        +0.0230 (se bane 0.0012, nett 0.0051) [0.0252, 0.0369, 0.0284, 0.0068, 0.0174]
+   nett/ev/t60_w28L_s*.npy +korr                  +0.0269 (se bane 0.0012, nett 0.0046) [0.0302, 0.0379, 0.0331, 0.0118, 0.0214]
+   nett/ev/t60_w28dir_s*.npy                      +0.0472 (se bane 0.0013, nett 0.0102) [0.0586, 0.0633, 0.0071, 0.0567, 0.0501]
+   nett/ev/t60_w28dir_s*.npy +korr                +0.0481 (se bane 0.0013, nett 0.0102) [0.0613, 0.064, 0.0086, 0.0565, 0.0503]
+   nett/ev/t60_w28dirv_s*.npy                     +0.0520 (se bane 0.0012, nett 0.0056) [0.0586, 0.0633, 0.0312, 0.0567, 0.0501]
+   nett/ev/t60_w28dirv_s*.npy +korr               +0.0528 (se bane 0.0013, nett 0.0057) [0.0613, 0.064, 0.0317, 0.0565, 0.0503]
+   nett/ev/t60_w28cpu4_s*.npy                     -0.0334 (se bane 0.0013, nett 0.0106) [-0.0427, -0.02, 0.0009, -0.0473, -0.0578]
+   nett/ev/t60_w28cpu4_s*.npy +korr               -0.0293 (se bane 0.0013, nett 0.0103) [-0.0403, -0.0156, 0.0039, -0.0417, -0.0528]
+   nett/ev/t300_w28cpu4_s*.npy                    +0.0160 (se bane 0.0012, nett 0.0051) [0.0027, 0.0171, 0.0332, 0.0169, 0.01]
+   nett/ev/t300_w28cpu4_s*.npy +korr              +0.0200 (se bane 0.0012, nett 0.0053) [0.0075, 0.0216, 0.0384, 0.0208, 0.0115]
+Sira-Kvina froe 73: SDDP Y13200_slutt.npz (13201 s) 20.0099, utunet -0.0370
+   nett/ev/t60_w28L_s*.npy                        +0.0228 (se bane 0.0012, nett 0.0048) [0.0245, 0.0361, 0.0283, 0.0077, 0.0172]
+   nett/ev/t60_w28L_s*.npy +korr                  +0.0265 (se bane 0.0012, nett 0.0045) [0.0294, 0.0371, 0.033, 0.0122, 0.0211]
+   nett/ev/t60_w28dir_s*.npy                      +0.0467 (se bane 0.0013, nett 0.0103) [0.0584, 0.0626, 0.0063, 0.0566, 0.0495]
+   nett/ev/t60_w28dir_s*.npy +korr                +0.0475 (se bane 0.0013, nett 0.0102) [0.061, 0.0631, 0.0076, 0.0561, 0.0496]
+   nett/ev/t60_w28dirv_s*.npy                     +0.0516 (se bane 0.0013, nett 0.0056) [0.0584, 0.0626, 0.0309, 0.0566, 0.0495]
+   nett/ev/t60_w28dirv_s*.npy +korr               +0.0522 (se bane 0.0013, nett 0.0057) [0.061, 0.0631, 0.0315, 0.0561, 0.0496]
+   nett/ev/t60_w28cpu4_s*.npy                     -0.0334 (se bane 0.0013, nett 0.0105) [-0.0416, -0.0198, 0.0001, -0.0475, -0.0584]
+   nett/ev/t60_w28cpu4_s*.npy +korr               -0.0296 (se bane 0.0013, nett 0.0102) [-0.0394, -0.0156, 0.0027, -0.0422, -0.0535]
+   nett/ev/t300_w28cpu4_s*.npy                    +0.0160 (se bane 0.0011, nett 0.0052) [0.0026, 0.0179, 0.0337, 0.0159, 0.0097]
+   nett/ev/t300_w28cpu4_s*.npy +korr              +0.0198 (se bane 0.0012, nett 0.0054) [0.0074, 0.0223, 0.0387, 0.0195, 0.0112]
+   (115 s)
+n=4, 1 faktor froe 71: SDDP kas_n4_d1_5_800.json (611 s) 16.5043, utunet -0.0184
+   nett/dbell_kas4_P_s*.npy                       +0.0081 (se bane 0.0006, nett 0.0005) [0.0061, 0.0083, 0.0085, 0.0087, 0.0089]
+   nett/dbell_kas4_P_s*.npy +korr                 +0.0083 (se bane 0.0005, nett 0.0005) [0.0062, 0.0087, 0.0089, 0.0089, 0.0089]
+   nett/kas4_P_s*.npy                             -0.0320 (se bane 0.0007, nett 0.0094) [-0.0437, -0.0463, -0.0513, -0.0053, -0.0137]
+   nett/kas4_P_s*.npy +korr                       +0.0084 (se bane 0.0005, nett 0.0002) [0.0092, 0.0087, 0.0078, 0.0082, 0.0082]
+n=4, 1 faktor froe 73: SDDP kas_n4_d1_5_800.json (611 s) 16.5315, utunet -0.0188
+   nett/dbell_kas4_P_s*.npy                       +0.0096 (se bane 0.0006, nett 0.0004) [0.0081, 0.0096, 0.0096, 0.0103, 0.0102]
+   nett/dbell_kas4_P_s*.npy +korr                 +0.0098 (se bane 0.0006, nett 0.0004) [0.0083, 0.0101, 0.01, 0.0106, 0.0102]
+   nett/kas4_P_s*.npy                             -0.0313 (se bane 0.0007, nett 0.0093) [-0.0433, -0.045, -0.0503, -0.0045, -0.0133]
+   nett/kas4_P_s*.npy +korr                       +0.0096 (se bane 0.0006, nett 0.0003) [0.0103, 0.01, 0.0089, 0.0096, 0.0093]
+   (15 s)
+n=8, 1 faktor froe 71: SDDP n8_5_lang_slutt.npz (2702 s) 16.5316, utunet -0.0250
+   nett/b_kas8_P_s*.npy                           +0.0136 (se bane 0.0006, nett 0.0027) [0.0034, 0.0154, 0.0175, 0.0188, 0.0127]
+   nett/b_kas8_P_s*.npy +korr                     +0.0158 (se bane 0.0006, nett 0.0013) [0.0112, 0.0158, 0.0181, 0.0181, 0.016]
+   nett/kas8_P_s*.npy                             -0.0418 (se bane 0.0008, nett 0.0088) [-0.0686, -0.03, -0.0539, -0.038, -0.0184]
+   nett/kas8_P_s*.npy +korr                       +0.0111 (se bane 0.0006, nett 0.0023) [0.0036, 0.0118, 0.0129, 0.0174, 0.0096]
+n=8, 1 faktor froe 73: SDDP n8_5_lang_slutt.npz (2702 s) 16.5518, utunet -0.0252
+   nett/b_kas8_P_s*.npy                           +0.0137 (se bane 0.0007, nett 0.0026) [0.004, 0.0153, 0.0179, 0.0185, 0.0126]
+   nett/b_kas8_P_s*.npy +korr                     +0.0154 (se bane 0.0007, nett 0.0012) [0.0111, 0.0153, 0.018, 0.0172, 0.0153]
+   nett/kas8_P_s*.npy                             -0.0412 (se bane 0.0008, nett 0.0088) [-0.0679, -0.0296, -0.0532, -0.0373, -0.0182]
+   nett/kas8_P_s*.npy +korr                       +0.0111 (se bane 0.0007, nett 0.0023) [0.0036, 0.0121, 0.013, 0.0179, 0.0091]
+   (24 s)
+n=16, 1 faktor froe 71: SDDP n16_5_lang_slutt.npz (2702 s) 16.5706, utunet -0.0406
+   nett/dbell_kas16_T_s*.npy                      +0.0133 (se bane 0.0007, nett 0.0015) [0.012, 0.0125, 0.0178, 0.015, 0.009]
+   nett/dbell_kas16_T_s*.npy +korr                +0.0209 (se bane 0.0008, nett 0.0006) [0.0213, 0.0221, 0.0218, 0.0203, 0.0189]
+   nett/kas16_P_s*.npy                            -0.0371 (se bane 0.0008, nett 0.0037) [-0.0375, -0.0364, -0.0269, -0.0346, -0.0499]
+   nett/kas16_P_s*.npy +korr                      +0.0182 (se bane 0.0008, nett 0.0009) [0.0186, 0.0189, 0.0208, 0.0167, 0.0159]
+n=16, 1 faktor froe 73: SDDP n16_5_lang_slutt.npz (2702 s) 16.5758, utunet -0.0387
+   nett/dbell_kas16_T_s*.npy                      +0.0116 (se bane 0.0006, nett 0.0013) [0.01, 0.011, 0.0157, 0.013, 0.0081]
+   nett/dbell_kas16_T_s*.npy +korr                +0.0191 (se bane 0.0007, nett 0.0005) [0.0191, 0.0204, 0.0197, 0.0182, 0.0179]
+   nett/kas16_P_s*.npy                            -0.0386 (se bane 0.0007, nett 0.0034) [-0.039, -0.0385, -0.0285, -0.0368, -0.05]
+   nett/kas16_P_s*.npy +korr                      +0.0162 (se bane 0.0006, nett 0.0008) [0.0164, 0.0169, 0.0189, 0.0143, 0.0146]
+   (50 s)
+n=32, 1 faktor froe 71: SDDP n32_5_lang_slutt.npz (2705 s) 16.5493, utunet -0.0727
+   nett/b_kas32_P_s*.npy                          -0.0016 (se bane 0.0008, nett 0.0169) [-0.0691, 0.0194, 0.0164, 0.0136, 0.0118]
+   nett/b_kas32_P_s*.npy +korr                    +0.0187 (se bane 0.0010, nett 0.0075) [-0.0106, 0.0295, 0.0266, 0.0209, 0.027]
+   nett/kas32_P_s*.npy                            -0.0540 (se bane 0.0009, nett 0.0050) [-0.0677, -0.0424, -0.0579, -0.0424, -0.0595]
+   nett/kas32_P_s*.npy +korr                      +0.0266 (se bane 0.0010, nett 0.0012) [0.0238, 0.0297, 0.0256, 0.0288, 0.0247]
+n=32, 1 faktor froe 73: SDDP n32_5_lang_slutt.npz (2705 s) 16.5382, utunet -0.0695
+   nett/b_kas32_P_s*.npy                          -0.0030 (se bane 0.0008, nett 0.0162) [-0.0678, 0.0178, 0.0131, 0.0117, 0.01]
+   nett/b_kas32_P_s*.npy +korr                    +0.0159 (se bane 0.0010, nett 0.0067) [-0.0101, 0.0267, 0.0217, 0.0172, 0.0239]
+   nett/kas32_P_s*.npy                            -0.0550 (se bane 0.0009, nett 0.0047) [-0.0672, -0.0433, -0.0603, -0.0443, -0.0597]
+   nett/kas32_P_s*.npy +korr                      +0.0237 (se bane 0.0009, nett 0.0011) [0.0225, 0.027, 0.0211, 0.0256, 0.0224]
+   (136 s)
+n=16, 3 faktorer froe 71: SDDP n16_3x5x3_lang3600_slutt.npz (3604 s) 17.6442, utunet -0.1920
+   nett/direkte_kas16x3_v_s*.npy                  +0.0729 (se bane 0.0016, nett 0.0015) [0.0762, 0.0716, 0.0749, 0.0742, 0.0676]
+   nett/direkte_kas16x3_v_s*.npy +korr            +0.0771 (se bane 0.0018, nett 0.0011) [0.079, 0.0774, 0.0788, 0.0774, 0.0729]
+   nett/evk/b_n16_d3_t60_w28_s*.npy               +0.0020 (se bane 0.0016, nett 0.0070) [0.0246, 0.007, -0.0044, 0.0009, -0.0182]
+   nett/evk/b_n16_d3_t60_w28_s*.npy +korr         +0.0631 (se bane 0.0018, nett 0.0020) [0.0705, 0.063, 0.0599, 0.0596, 0.0623]
+n=16, 3 faktorer froe 73: SDDP n16_3x5x3_lang3600_slutt.npz (3604 s) 17.6839, utunet -0.1917
+   nett/direkte_kas16x3_v_s*.npy                  +0.0776 (se bane 0.0018, nett 0.0016) [0.0805, 0.0757, 0.0798, 0.0797, 0.0724]
+   nett/direkte_kas16x3_v_s*.npy +korr            +0.0831 (se bane 0.0020, nett 0.0011) [0.0845, 0.0829, 0.0848, 0.0842, 0.079]
+   nett/evk/b_n16_d3_t60_w28_s*.npy               +0.0085 (se bane 0.0018, nett 0.0066) [0.0301, 0.0128, 0.0029, 0.0075, -0.0106]
+   nett/evk/b_n16_d3_t60_w28_s*.npy +korr         +0.0687 (se bane 0.0020, nett 0.0020) [0.0766, 0.0683, 0.0654, 0.0657, 0.0676]
+   (77 s)
+n=16, 4 faktorer froe 71: SDDP n16_3x3x3x3_lang3600_slutt.npz (3612 s) 17.8622, utunet -0.2155
+   nett/direkte_kas16x4_v_s*.npy                  +0.0917 (se bane 0.0024, nett 0.0044) [0.0826, 0.0994, 0.101, 0.0962, 0.0795]
+   nett/direkte_kas16x4_v_s*.npy +korr            +0.0964 (se bane 0.0022, nett 0.0031) [0.0875, 0.1029, 0.1031, 0.0972, 0.0912]
+   nett/evk/b_n16_d4_t60_w28_s*.npy               +0.0021 (se bane 0.0024, nett 0.0053) [-0.0052, 0.015, 0.0144, -0.0029, -0.0107]
+   nett/evk/b_n16_d4_t60_w28_s*.npy +korr         +0.0692 (se bane 0.0021, nett 0.0047) [0.0572, 0.0802, 0.0805, 0.0649, 0.0631]
+n=16, 4 faktorer froe 73: SDDP n16_3x3x3x3_lang3600_slutt.npz (3612 s) 17.8073, utunet -0.2089
+   nett/direkte_kas16x4_v_s*.npy                  +0.0938 (se bane 0.0024, nett 0.0043) [0.0853, 0.1014, 0.1029, 0.0977, 0.0817]
+   nett/direkte_kas16x4_v_s*.npy +korr            +0.0993 (se bane 0.0022, nett 0.0030) [0.0908, 0.1056, 0.106, 0.0999, 0.0944]
+   nett/evk/b_n16_d4_t60_w28_s*.npy               +0.0038 (se bane 0.0024, nett 0.0053) [-0.0033, 0.0174, 0.0156, -0.0019, -0.0087]
+   nett/evk/b_n16_d4_t60_w28_s*.npy +korr         +0.0730 (se bane 0.0021, nett 0.0047) [0.0615, 0.0845, 0.0837, 0.069, 0.0664]
+   (90 s)

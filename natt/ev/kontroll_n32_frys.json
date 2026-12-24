@@ -1,0 +1,134 @@
+{
+ "71|V fra SDDP|n32_5_lang_slutt.npz 362 sv 2705 s LA1": [
+  0.0,
+  -0.0707
+ ],
+ "71|V fra SDDP|n32_5_lang_slutt.npz 362 sv 2705 s LA-3": [
+  -0.0026,
+  -0.0742
+ ],
+ "71|V fra SDDP|n32_5_lang_t1200.npz 178 sv 1200 s LA1": [
+  -0.0172,
+  -0.0958
+ ],
+ "71|V fra SDDP|n32_5_lang_t1200.npz 178 sv 1200 s LA-3": [
+  -0.021,
+  -0.0996
+ ],
+ "71|V fra SDDP|nett/b_kas32_P_s*.npy": [
+  -0.0724,
+  0.0173,
+  0.0138,
+  0.0108,
+  0.0079
+ ],
+ "71|V fra SDDP|nett/b_kas32_P_s*.npy +korr": [
+  -0.014,
+  0.0268,
+  0.0235,
+  0.0181,
+  0.0235
+ ],
+ "71|V fra SDDP|nett/kas32_P_s*.npy": [
+  -0.07,
+  -0.0439,
+  -0.0603,
+  -0.0434,
+  -0.0619
+ ],
+ "71|V fra SDDP|nett/kas32_P_s*.npy +korr": [
+  0.0203,
+  0.0269,
+  0.0231,
+  0.0263,
+  0.0217
+ ],
+ "71|V fra PINN|n32_5_lang_slutt.npz 362 sv 2705 s LA1": [
+  0.0,
+  -0.0712
+ ],
+ "71|V fra PINN|n32_5_lang_slutt.npz 362 sv 2705 s LA-3": [
+  -0.0026,
+  -0.0747
+ ],
+ "71|V fra PINN|n32_5_lang_t1200.npz 178 sv 1200 s LA1": [
+  -0.0173,
+  -0.0964
+ ],
+ "71|V fra PINN|n32_5_lang_t1200.npz 178 sv 1200 s LA-3": [
+  -0.0211,
+  -0.1003
+ ],
+ "71|V fra PINN|nett/b_kas32_P_s*.npy": [
+  -0.0724,
+  0.0175,
+  0.0141,
+  0.011,
+  0.0081
+ ],
+ "71|V fra PINN|nett/b_kas32_P_s*.npy +korr": [
+  -0.0138,
+  0.0271,
+  0.0238,
+  0.0184,
+  0.0238
+ ],
+ "71|V fra PINN|nett/kas32_P_s*.npy": [
+  -0.07,
+  -0.0438,
+  -0.0601,
+  -0.0432,
+  -0.0618
+ ],
+ "71|V fra PINN|nett/kas32_P_s*.npy +korr": [
+  0.0205,
+  0.0272,
+  0.0234,
+  0.0266,
+  0.022
+ ],
+ "71|uten hale|n32_5_lang_slutt.npz 362 sv 2705 s LA1": [
+  0.0,
+  -0.0722
+ ],
+ "71|uten hale|n32_5_lang_slutt.npz 362 sv 2705 s LA-3": [
+  -0.0012,
+  -0.0763
+ ],
+ "71|uten hale|n32_5_lang_t1200.npz 178 sv 1200 s LA1": [
+  -0.0189,
+  -0.0995
+ ],
+ "71|uten hale|n32_5_lang_t1200.npz 178 sv 1200 s LA-3": [
+  -0.0226,
+  -0.104
+ ],
+ "71|uten hale|nett/b_kas32_P_s*.npy": [
+  -0.0786,
+  0.0217,
+  0.0162,
+  0.0146,
+  0.0112
+ ],
+ "71|uten hale|nett/b_kas32_P_s*.npy +korr": [
+  -0.0147,
+  0.0295,
+  0.0243,
+  0.0199,
+  0.0258
+ ],
+ "71|uten hale|nett/kas32_P_s*.npy": [
+  -0.0753,
+  -0.0482,
+  -0.0686,
+  -0.0468,
+  -0.0687
+ ],
+ "71|uten hale|nett/kas32_P_s*.npy +korr": [
+  0.0247,
+  0.0296,
+  0.0237,
+  0.0297,
+  0.0235
+ ]
+}

@@ -1,0 +1,4 @@
+PINN froe 7: raa 20.0034 med korreksjon 20.0038 [-0.001, 0.854, 0.999, 0.01, 0.008, 0.005, 0.003, 0.002, -0.073, -0.044, -0.015] (0 s)
+kalibrert modell, froe 71        SDDP 20.0278 | utunet -0.037 | PINN -0.030 (se 0.001) [-0.038, -0.027, -0.012, -0.019, -0.052] | startregel -3.691 (se 0.017)  | PINN+korr -0.026 (se 0.001) [-0.033, -0.025, -0.008, -0.016, -0.049] | V fra PINN paa sluttvannet: [-0.03, -0.026]
+kalibrert modell, froe 73        SDDP 20.0099 | utunet -0.037 | PINN -0.029 (se 0.001) [-0.037, -0.028, -0.011, -0.02, -0.051] | startregel -3.694 (se 0.017)  | PINN+korr -0.026 (se 0.001) [-0.032, -0.025, -0.007, -0.017, -0.048] | V fra PINN paa sluttvannet: [-0.029, -0.026]
+93 s

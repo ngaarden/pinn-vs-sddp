@@ -18,3 +18,12 @@ Tre nett er for få til et troverdig usikkerhetsanslag. For n = 16 med tre og fi
 - 17.58: dobling 3307 -> 6605 s ga +0,007 % paa froe 7 (over 0,005 %). Fortsetter til 13 200 s etter regelen.
 - 20.15: PINN paa fire CPU-kjerner faar ogsaa froe 3 og 4 (samme oppskrift, 60 og 300 s). Alle fem rapporteres. Paa 1 kjerne gjentas 240 s med standard batch.
 - 23.12 kl. 23.30 (foer kjoering): n = 16, en faktor, faar ny SDDP paa 2700 s (fire kjerner, fra bunnen), slik n = 32 faar. Referansen er den som er best paa froe 7. PINN-nettene er frosne.
+
+## Låst sluttest på 101 og 103 (skrevet 24.12.2026 før kjøringen)
+
+- **Kjøring:** `python laast_sluttest.py laast`, én gang, på merkelappen `v1-frozen`. Ingen tuning. Alle parametre, nett og SDDP-kutt er de samme som i `natt/ev/slutt_kontroll.json`.
+- **Rapporteres:** alle tall i `natt/ev/slutt_laast.json`, for alle sju systemer og alle fem nett, med standardfeil over baner og over treningsfrø. Ingenting utelates.
+- **Hovedvariant, uten korreksjonslag:** `t60_w28dirv` på Sira–Kvina, `direkte_kas16x3_v` og `direkte_kas16x4_v` med flere prisfaktorer, `dbell_kas4_P`, `b_kas8_P`, `dbell_kas16_T` og `b_kas32_P` med én prisfaktor.
+- **Regel for «PINN best» (og «SDDP best»):** snittet har samme fortegn på begge frø og er større enn to samlede standardfeil, der de to feilene legges sammen kvadratisk. Ellers uavgjort.
+- **Hvis kjøringen stopper av en teknisk feil:** det rapporteres, og bare systemene som ikke var dømt, kjøres videre med uendret kode.
+- Historie, feil modell, ablasjon og konvergens kjøres ikke på nye frø.

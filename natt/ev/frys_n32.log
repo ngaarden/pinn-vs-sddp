@@ -1,0 +1,26 @@
+n32_5_lang_slutt.npz 362 sv 2705 s LA1       froe 7 raa 16.5396 tunet 16.5469 (172 s)
+n32_5_lang_slutt.npz 362 sv 2705 s LA-3      froe 7 raa 16.5392 tunet 16.5466 (517 s)
+n32_5_lang_t1200.npz 178 sv 1200 s LA1       froe 7 raa 16.5369 tunet 16.5450 (684 s)
+n32_5_lang_t1200.npz 178 sv 1200 s LA-3      froe 7 raa 16.5364 tunet 16.5446 (1016 s)
+froe 71, V fra SDDP, referanse n32_5_lang_slutt.npz 362 sv 2705 s LA1 16.5444
+   n32_5_lang_slutt.npz 362 sv 2705 s LA1         tunet +0.0000 utunet -0.0707 (se 0.0000)
+   n32_5_lang_slutt.npz 362 sv 2705 s LA-3        tunet -0.0026 utunet -0.0742 (se 0.0004)
+   n32_5_lang_t1200.npz 178 sv 1200 s LA1         tunet -0.0172 utunet -0.0958 (se 0.0011)
+   n32_5_lang_t1200.npz 178 sv 1200 s LA-3        tunet -0.0210 utunet -0.0996 (se 0.0011)
+   nett/b_kas32_P_s*.npy                          snitt -0.0045 [-0.0724, 0.0173, 0.0138, 0.0108, 0.0079] (se 0.0028)
+   nett/b_kas32_P_s*.npy +korr                    snitt +0.0156 [-0.014, 0.0268, 0.0235, 0.0181, 0.0235] (se 0.0023)
+   nett/kas32_P_s*.npy                            snitt -0.0559 [-0.07, -0.0439, -0.0603, -0.0434, -0.0619] (se 0.0024)
+   nett/kas32_P_s*.npy +korr                      snitt +0.0237 [0.0203, 0.0269, 0.0231, 0.0263, 0.0217] (se 0.0020)
+froe 71, V fra PINN, referanse n32_5_lang_slutt.npz 362 sv 2705 s LA1 16.5349
+   n32_5_lang_slutt.npz 362 sv 2705 s LA1         tunet +0.0000 utunet -0.0712 (se 0.0000)
+   n32_5_lang_slutt.npz 362 sv 2705 s LA-3        tunet -0.0026 utunet -0.0747 (se 0.0004)
+   n32_5_lang_t1200.npz 178 sv 1200 s LA1         tunet -0.0173 utunet -0.0964 (se 0.0011)
+   n32_5_lang_t1200.npz 178 sv 1200 s LA-3        tunet -0.0211 utunet -0.1003 (se 0.0011)
+   nett/b_kas32_P_s*.npy                          snitt -0.0043 [-0.0724, 0.0175, 0.0141, 0.011, 0.0081] (se 0.0028)
+   nett/b_kas32_P_s*.npy +korr                    snitt +0.0159 [-0.0138, 0.0271, 0.0238, 0.0184, 0.0238] (se 0.0023)
+   nett/kas32_P_s*.npy                            snitt -0.0558 [-0.07, -0.0438, -0.0601, -0.0432, -0.0618] (se 0.0024)
+   nett/kas32_P_s*.npy +korr                      snitt +0.0239 [0.0205, 0.0272, 0.0234, 0.0266, 0.022] (se 0.0020)
+froe 71, uten hale, referanse n32_5_lang_slutt.npz 362 sv 2705 s LA1 14.3047
+   nett/b_kas32_P_s*.npy +korr                    snitt +0.0170 [-0.0147, 0.0295, 0.0243, 0.0199, 0.0258] (se 0.0027)
+   nett/kas32_P_s*.npy +korr                      snitt +0.0262 [0.0247, 0.0296, 0.0237, 0.0297, 0.0235] (se 0.0024)
+1291 s
