@@ -1,0 +1,23 @@
+# Plan for v2-skalering (skrevet 24.12.2026, før noen dom på 89/97)
+
+## Regler
+- Alt valg (startnett, κ, demping, antall runder, steglengde) skjer på frø 7 og egne treningsfrø (5000+, 9000+). Frø 99, 101 og 103 røres ikke.
+- Kontroll på frø 89 og 97. **Forbehold:** på Sira–Kvina er de to frøene brukt én gang før (runde 2, etter frys av W1/eW1). Nettene er ikke endret siden, men frøene er ikke friske der. På kaskadene er de friske.
+- Alle fem treningsfrø rapporteres. Det velges ikke bort nett.
+- Alle policyer i en sammenligning får samme støy og samme verdi på restvannet (SDDP-kuttenes V). Verdi fra et PINN-nett brukes som kontroll.
+- SDDP bruker parametrene som v1 tunet på frø 7 (`par_Y13200.json`, `kas_n16_d3_fin.json`, `kas_n16_d4_fin.json`, `par_n32_frys.json`), med den SDDP-en som var best på frø 7. Ny SDDP (n = 32, 4 faktorer) tunes på samme måte.
+
+## Dommerregel
+- Per nett: paret differanse mot SDDP på samme bane, KI95 = ±1,96 SE over 2 × 1024 baner.
+- Per metode (snitt av fem nett): KI95 med t-fordeling over treningsfrø (4 frihetsgrader, 2,776) lagt sammen i kvadrat med banestøyen.
+- «PINN best» krever at hele KI95 ligger over null på begge frø. «Stabilt» for n = 32 krever at alle fem nett har KI95 over null på begge frø.
+
+## Steg
+1. Sira–Kvina: W1 og eW1 (og W2, W3, eW2, eW3, s1 og v1-nettene) mot Y13200. Kalibrert modell, seks modellfeil og historie 2013–25 og 2021–25.
+2. `adjungert_kas.py`: samme metode for kaskade, med fallhøyde, soneledd og støy i magasin. Gradienten kontrolleres mot parede simuleringer før trening. Oppsettet velges på ett nett for n = 16 med 3 faktorer og ett for n = 32, og brukes så likt på alle fem.
+3. n = 16 med 3 og 4 faktorer, n = 32 med 1 faktor, og n = 32 med 4 faktorer mot ny SDDP (mellomstopp 1800 s, slutt 3600 s).
+
+## Fryst oppsett (valgt på frø 7, før 89/97 er brukt på kaskadene)
+- Felles: κ = 1, 1024 baner × 6 år, 80 000 punkter, 2 antitetiske par, ρ = 0,7, demping valgt ved kryssvalidering blant 1e-4 … 1e-1, 8 runder. Egen frøserie per nett (SA = 10 + s). Siste iterat brukes, uten utvelgelse.
+- n = 16, 3 faktorer: start fra v1 sine fem `direkte_kas16x3_v`-nett, straff BR = 1 (valgt på nett s0). Samme oppsett brukes uendret på 4 faktorer.
+- n = 32: start fra diskret Bellman-nettene. BR velges på nett s0 med 1 faktor og brukes uendret på 4 faktorer.

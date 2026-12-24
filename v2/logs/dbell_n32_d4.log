@@ -1,0 +1,6 @@
+n32_d4_t60_w28_s0.npy 172 steg, tap 7.33e-05 -> 8.90e-05, tilbakerullinger 3
+n32_d4_t60_w28_s1.npy 169 steg, tap 7.82e-05 -> 7.24e-05, tilbakerullinger 3
+n32_d4_t60_w28_s2.npy 175 steg, tap 1.29e-04 -> 5.35e-05, tilbakerullinger 2
+n32_d4_t60_w28_s3.npy 174 steg, tap 5.69e-05 -> 5.61e-05, tilbakerullinger 2
+n32_d4_t60_w28_s4.npy 170 steg, tap 6.05e-05 -> 5.30e-05, tilbakerullinger 3
+froe 7: etter mot foer +0.2805 % (se 0.0032), per nett [0.1889, 0.2685, 0.5387, 0.1679, 0.2394]
