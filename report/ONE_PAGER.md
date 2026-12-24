@@ -1,0 +1,33 @@
+# Water values from a periodic HJB-PINN, compared with tuned SDDP
+
+*One-page summary, 25 December 2026. Paper: [main.pdf](main.pdf). Code and raw data: https://github.com/PinnSpace/pinn-vs-sddp (branch `v2-matte`).*
+
+**The question.** Hydropower producers use SDDP to compute water values, the price of using a cubic metre now instead of later. Can a small neural network that solves the underlying Hamilton–Jacobi–Bellman equation do the job with less computing?
+
+**The method.** A network with 2213 to 7561 weights starts from random values and learns the seasonal value function in three stages: the continuous equation, the discrete Bellman equation, and an adjoint step that weights each price error by what it costs in income.
+
+**The comparison.** The baseline is our own C++ SDDP with 11 tuned parameters. In development tests it was 72 to 94 times faster than SDDP.jl at equal quality. Both methods face the same simulator, random paths and end value. The systems are a stylised Sira–Kvina model (4 reservoirs, calibrated to NVE inflow and NO2 prices) and synthetic cascades with up to 32 reservoirs.
+
+| Main results | PINN against tuned SDDP |
+|---|---|
+| Locked final test, run once, 7 systems (v1) | better on 6 by 0.01 to 0.09 %, tie on 1 |
+| Same four CPU cores, Sira–Kvina (v1) | +0.018 % after 5 min, against SDDP after 220 min |
+| Sira–Kvina with adjoint training (v2) | +0.083 ± 0.004 % |
+| 16 reservoirs, 3 / 4 price factors (v2) | +0.110 ± 0.003 % / +0.135 ± 0.004 % |
+| 32 reservoirs, 1 price factor (v2) | +0.047 ± 0.009 % |
+| 32 reservoirs, 4 price factors (v2) | +0.301 / +0.220 / +0.179 % against 30 / 60 / 121 min of SDDP |
+| Six kinds of model error, Sira–Kvina (v2) | ahead in all six, +0.039 to +0.189 % |
+| Distance to the optimum, Sira–Kvina (v2) | at most 0.16 % (SE 0.016), a statistical bound over two years |
+
+**What we claim.** Comparable or slightly better policies in minutes instead of hours. On Sira–Kvina the network passed the SDDP policy with 1/44 of its computing budget on the same processor cores. We do not claim a decisive gain in income.
+
+**What to keep in mind**
+
+- SDDP was still improving slowly on the largest systems. For 32 reservoirs and 4 factors, the lead would probably settle near +0.14 %. That is an extrapolation.
+- SDDP uses weekly stages and a coarse price grid. Quantised grids have not been tested.
+- The network is tuned more freely than SDDP. Trained on the continuous equation alone, it *loses* on all four single-factor cascades.
+- The v2 results come from separate control seeds, not from a locked test. Apart from the CPU row, PINN times are on a GPU.
+- The model is simpler than ProdRisk: no Kvina branch, pumping, minimum flow or reserve markets, and one weather factor for all inflow. The cascades are synthetic.
+- On observed 2021–2025 data the gain is +1.01 ± 0.81 %. Five years and one price history support the result but do not prove it.
+
+**What we are looking for.** Critical readers, a test against ProdRisk or a similar industrial model, and a stronger SDDP baseline. The same approach could later be tried on gas storage and batteries.

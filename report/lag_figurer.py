@@ -1,0 +1,73 @@
+"""Builds every figure in report/fig from stored raw data. No simulation, no typed-in results.
+Run from anywhere:  python report/lag_figurer.py"""
+import json
+from pathlib import Path
+import numpy as np, matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scipy.stats import t as tf
+R=Path(__file__).resolve().parent;D=R/'data';V=R.parent/'v2/results';(R/'fig').mkdir(exist_ok=True)
+J=lambda p:json.load(open(p,encoding='utf-8'))
+INK,GRAY,GRID,AX='#191919','#666666','#e7e7e7','#c2c2c2';BL,OR,AQ='#257de0','#f47230','#00b894'
+plt.rcParams.update({'font.family':'serif','font.serif':['STIXGeneral'],'mathtext.fontset':'stix','font.size':9,'axes.labelsize':9,'axes.titlesize':9.5,'axes.titlelocation':'left','xtick.labelsize':8.5,'ytick.labelsize':8.5,'legend.fontsize':8.5,'legend.frameon':False,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':AX,'axes.labelcolor':INK,'xtick.color':GRAY,'ytick.color':GRAY,'text.color':INK,'axes.grid':True,'grid.color':GRID,'grid.linewidth':.6,'axes.axisbelow':True,'lines.linewidth':1.6,'pdf.fonttype':42,'savefig.dpi':300})
+def lagre(f,n):
+    for e in('pdf','png'): f.savefig(R/'fig'/f'{n}.{e}',bbox_inches='tight',pad_inches=.03)
+    plt.close(f)
+def ki(X):
+    """mean and 95 % half-width: Student t over training seeds plus path noise, as in v2/analysis/kas_tabell.py"""
+    X=np.asarray(X,float);K=len(X);m=X.mean(1);b=X.mean(0).std(ddof=1)/X.shape[1]**.5
+    return m.mean(),((tf.ppf(.975,K-1)*m.std(ddof=1)/K**.5)**2+(1.96*b)**2)**.5
+def kas(n): z=np.load(V/f'kasdom_{n}.npz');return {k:z[k].astype(float) for k in z.files}
+def robust():
+    Z=np.load(V/'robust_baner.npz');return lambda test,nett:np.stack([np.concatenate([Z[f'{test}|{s}|{q}'] for s in(89,97)]) for q in nett])
+V1=[f'v1 s{i}' for i in range(5)];VS=[f'v2 S{i}' for i in range(5)];VW=['W1','W2','W3']
+
+def tid():
+    """gain against the 13,201 s SDDP on four CPU cores. The SDDP rows were stored relative to the 6,605 s run; the shift between the two references
+    is measured with the three networks judged against both (same seeds)."""
+    P=J(D/'pareto_ev.json');K=J(D/'slutt_kontroll.json')['Sira-Kvina'];ks=[k for k in P if k.startswith('SDDP')]
+    c=['nett/ev/t60_w28cpu4_s*.npy','nett/ev/t300_w28cpu4_s*.npy'];sh=np.mean([np.array(P[k]['froe%d'%s][:3])-np.array(K['froe'][str(s)][k]['alle'][:3]) for k in c for s in(71,73)])
+    sd=sorted((P[k]['sek'],np.mean([np.mean(P[k]['froe%d'%s]) for s in(71,73)])-sh) for k in ks)+[(K['sddp']['sek'],0.)]
+    pi=[(t,np.array([K['froe'][str(s)][k]['alle'] for s in(71,73)]).mean(0)) for t,k in zip((60,300),c)];return np.array(sd),pi,sh
+def fig_tid():
+    sd,pi,sh=tid();f,a=plt.subplots(figsize=(5.4,3.0));a.axhline(0,color=AX,lw=1);a.plot(sd[:,0],sd[:,1],'-o',color=OR,ms=5.5,label='tuned SDDP')
+    a.plot([p[0] for p in pi],[p[1].mean() for p in pi],'-s',color=BL,ms=6,label='HJB-PINN, mean of five seeds')
+    for t,q in pi: a.plot([t]*5,q,'o',mfc='none',mec=BL,ms=4,mew=.8,alpha=.75,label='HJB-PINN, single seeds' if t==60 else None)
+    a.set_xscale('log');a.set_xlim(45,18000);a.set_xticks([60,300,800,2500,6600,13200],['1 min','5 min','13 min','42 min','110 min','220 min']);a.minorticks_off();a.set_ylabel('value relative to SDDP\nafter 220 min (%)');a.set_xlabel('computing time on the same four CPU cores');a.legend(loc='lower right');a.xaxis.grid(False);lagre(f,'fig_time_to_quality')
+def fig_faktor():
+    f,ax=plt.subplots(1,2,figsize=(6.6,2.75),sharey=True);C=['#84b9f3','#257de0','#0e3d7e'];M='o^s'
+    for a,kn,ds,ts,ti in((ax[0],'par',range(1,9),('2','5','10'),'(a) four parallel reservoirs'),(ax[1],'kas',(1,2,4,8),('4','10','20'),'(b) four-reservoir cascade')):
+        for t,c,m in zip(ts,C,M): a.plot(ds,[-min(J(D/f'skal_{kn}_d{d}.json')['dv'][t]) for d in ds],'-'+m,color=c,ms=5,label=f'{t} s of training')
+        a.set_yscale('log');a.set_xticks(list(ds));a.set_xlabel('number of stochastic price factors');a.set_title(ti);a.xaxis.grid(False);a.minorticks_off()
+        a.legend(loc='lower right' if kn=='par' else 'lower left')
+    ax[0].set_yticks([.001,.01,.1,1],['0.001','0.01','0.1','1']);ax[0].set_ylim(4e-4,1);ax[0].set_ylabel('distance to long-trained\nPINN, worst seed (%)');f.tight_layout(w_pad=1.2);lagre(f,'fig_price_factors')
+SYS=[('Sira–Kvina\n4 res., 3 factors',None),('cascade\n16 res., 3 factors','n16_d3'),('cascade\n16 res., 4 factors','n16_d4'),('cascade\n32 res., 1 factor','n32_d1'),('cascade\n32 res., 4 factors','n32_d4')]
+def par(m):
+    if m is None: r=robust();return r('kalibrert',V1),r('kalibrert',VW)
+    z=kas(m);n=[k for k in z if k!='v2' and 'korr' not in k and '60' not in k];assert len(n)==1,list(z);return z[n[0]],z['v2']
+def kurve(): return [(J(V/f'kasdom_{m}.json')['sddp']['sek'],J(V/f'kasdom_{m}.json')['sddp']['sveip'],*ki(kas(m)['v2'])) for m in('n32_d4_30min','n32_d4_60min','n32_d4')]
+def fig_v2():
+    f,(a,b)=plt.subplots(1,2,figsize=(6.6,3.0),gridspec_kw=dict(width_ratios=[2.5,1]),sharey=True)
+    for i,(nm,m) in enumerate(SYS):
+        for X,dx,c,mk in zip(par(m),(-.16,.16),(OR,BL),'so'):
+            g,h=ki(X);a.plot(i+dx+np.linspace(-.05,.05,len(X)),X.mean(1),'o',mfc='none',mec=c,ms=3.6,mew=.8,alpha=.8);a.errorbar(i+dx+.12*np.sign(dx),g,h,fmt=mk,color=c,ms=5,capsize=2.5,lw=1.3,label={-1:'before adjoint training',1:'after adjoint training'}[int(np.sign(dx))] if i==0 else None)
+    a.axhline(0,color=GRAY,lw=1);a.set_xticks(range(5),[s[0] for s in SYS],fontsize=7.2);a.set_ylabel('gain over tuned SDDP (%)');a.legend(loc='lower left');a.xaxis.grid(False);a.set_title('(a) all systems')
+    k=kurve();b.axhline(0,color=GRAY,lw=1);b.errorbar([q[0]/60 for q in k],[q[2] for q in k],[q[3] for q in k],fmt='-o',color=BL,ms=5,capsize=2.5,lw=1.3);b.set_xlim(0,135);b.set_xticks([30,60,121]);b.set_xlabel('SDDP time (min)');b.xaxis.grid(False);b.set_title('(b) 32 res., 4 factors')
+    for q in k: b.annotate('+%.3f'%q[2],(q[0]/60,q[2]),xytext=(0,8),textcoords='offset points',ha='center',fontsize=8)
+    a.set_ylim(-.3,.36);f.tight_layout(w_pad=1);lagre(f,'fig_adjoint_scaling')
+TEST={'kalibrert':'calibrated model'};NAVN=['calibrated model','price volatility × 1.5','price volatility × 0.7','inflow −20 %','inflow +20 %','inflow one month earlier','weather variability × 2']
+def fig_robust():
+    r=robust();T=[e['test'] for e in J(V/'robust.json')['sim']];f,a=plt.subplots(figsize=(5.6,2.9));y=np.arange(len(T))[::-1]
+    for N,dy,c,mk,l in((V1,.15,OR,'s','before adjoint training (five nets)'),(VW,-.15,BL,'o','after adjoint training (three wide nets)')):
+        q=np.array([ki(r(t,N)) for t in T]);a.errorbar(q[:,0],y+dy,xerr=q[:,1],fmt=mk,color=c,ms=5,capsize=2.5,lw=1.3,label=l)
+    a.axvline(0,color=GRAY,lw=1);a.set_yticks(y,NAVN,color=INK);a.set_xlabel('gain over tuned SDDP (%)');a.yaxis.grid(False);a.set_xlim(-.005,.21);a.legend(loc='upper center',bbox_to_anchor=(.42,1.2),ncol=2,columnspacing=1,handletextpad=.3);print(T);lagre(f,'fig_model_error')
+def r2(): k=J(D/'vaer.json')['kal'];d,m=np.array(k['data']),np.array(k['modell']);return k['k'],d,m,1-((d-m)**2).sum()/((d-d.mean())**2).sum()
+def fig_vaer():
+    k,d,m,r=r2();q=J(D/'vaer.json')['kal']['kvantiler'];f,(a,b)=plt.subplots(1,2,figsize=(6.6,2.6))
+    a.plot(k,m,'-',color=BL,label='model');a.plot(k,d,'o',color=OR,ms=5.5,label='gauges');a.set_xscale('log');a.set_xticks([1,3,7,14,30,91,365],['1','3','7','14','30','91','365']);a.minorticks_off();a.set_ylim(0,.85);a.set_xlabel('averaging window (days)');a.set_ylabel('standard deviation of\nnormalised inflow');a.legend(loc='lower left');a.xaxis.grid(False);a.set_title('(a) variability, $R^2=%.2f$'%r)
+    p=[100*x for x in q['p']];x=range(len(p));b.plot(x,q['modell'],'-',color=BL,label='model');b.plot(x,q['data'],'o',color=OR,ms=5.5,label='gauges');b.set_xticks(x,['%g'%z for z in p]);b.set_xlabel('percentile of daily inflow (%)');b.set_ylabel('normalised inflow');b.set_title('(b) distribution, tails too thin');b.xaxis.grid(False);b.legend(loc='upper left');f.tight_layout(w_pad=1.5);lagre(f,'fig_inflow_calibration')
+if __name__=='__main__':
+    for g in(fig_vaer,fig_tid,fig_faktor,fig_v2,fig_robust): g()
+    sd,pi,sh=tid();print('reference shift %.4f'%sh,sd.round(4).tolist(),[(t,q.mean().round(4)) for t,q in pi]);print('R2 %.4f'%r2()[3])
+    for s,m in SYS: print(s.replace('\n',' '),*('%+.3f ± %.3f'%ki(X) for X in par(m)))
+    print([('%.0f s'%q[0],q[1],'%+.3f ± %.3f'%q[2:]) for q in kurve()])

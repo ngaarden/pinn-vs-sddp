@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,booktabs,graphicx,microtype,xcolor,tikz,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\usetikzlibrary{arrows.meta,positioning}
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=1.5em
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pct}{\,\%}
+\hypersetup{pdftitle={Water values from a periodic HJB-PINN: a locked-seed comparison with tuned SDDP on reservoir cascades},pdfauthor={PinnSpace}}
+
+\title{\textbf{Water values from a periodic HJB-PINN:\\ a locked-seed comparison with tuned SDDP\\ on reservoir cascades}}
+\author{PinnSpace\\ \small\url{https://github.com/PinnSpace/pinn-vs-sddp}}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A hydropower producer must decide every day whether to use water now or save it. Stochastic dual dynamic programming (SDDP) is the standard tool for this problem. We ask whether a physics-informed neural network (PINN) that solves the periodic Hamilton--Jacobi--Bellman (HJB) equation can deliver equally good water values with less computation.
+The network starts from random weights and is trained by Gauss--Newton steps. It is then refined on the discrete Bellman equation, and finally by an adjoint step that weights each price error by its economic cost.
+We compare it with our own tuned C++ SDDP on a model of the Norwegian Sira--Kvina system and on synthetic cascades with up to 32 reservoirs. All policies face the same simulator, the same random paths and the same value of leftover water.
+In a final test on locked seeds, run once, the first version of the method was better than SDDP on six of seven systems, by 0.01 to 0.09\pct, and tied on the seventh.
+On the same four CPU cores, the network passed the Sira--Kvina SDDP policy of 220 minutes after 5 minutes of training.
+With adjoint training the margin grew to between 0.05 and 0.18\pct{} on separate control seeds, and all five training seeds were ahead on every cascade.
+A statistical dual bound places one refined Sira--Kvina policy at most 0.16\pct{} (standard error 0.016) below the optimum of a two-year problem.
+The margins are small, and SDDP was not fully converged on the largest systems. We therefore claim comparable or slightly better policies at much lower computing time, not a decisive gain in income.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Water in a reservoir is free, but using it is not. A cubic metre released today cannot be sold next winter. The \emph{water value} is the price that captures this trade-off: the expected future income from one more unit of stored water. Once the water values are known, daily operation reduces to a small optimisation problem.
+
+Computing them is hard because the reservoirs are coupled, inflow and prices are uncertain, and the seasons never end. Stochastic dual dynamic programming, introduced by \citet{pereira1991}, builds the value function from linear cuts and is the workhorse of the industry \citep{gjelsvik2010}. It is reliable, but the number of price nodes grows quickly when several uncertain factors drive the price.
+
+This paper studies an alternative. We represent the value function by one small neural network and train it to satisfy the HJB equation, in the spirit of physics-informed neural networks \citep{raissi2019}. The network needs no price grid and gives water values at any state by differentiation.
+
+\paragraph{What we claim.} The question is not whether a neural network ``beats'' SDDP in income. Both methods approach the same optimum, and the differences we measure are at most a few tenths of a per cent. The practical question is how much computation a good policy costs. We make three contributions.
+\begin{enumerate}
+\item \textbf{A controlled comparison.} We compare an HJB-PINN with a tuned periodic SDDP on systems with 4 to 32 reservoirs, using paired paths, five training seeds, rules written in advance and a locked final test. To our knowledge this is the first such comparison on cascades of this size.
+\item \textbf{A training recipe that works, and an account of why.} A network trained on the continuous-time equation alone loses to SDDP on every single-factor cascade. We show which steps close the gap and which did not help.
+\item \textbf{An estimate of what remains.} Information relaxation gives a statistical upper bound on the income that any policy could still gain.
+\end{enumerate}
+
+\subsection{Related work}
+
+\paragraph{SDDP.} Our baseline belongs to the class of periodic multistage programs studied by \citet{shapiro2020}. \citet{ju2023} treat the stationary case. Price uncertainty enters through a Markov chain, as in \citet{lohndorf2013} and \citet{lohndorf2019}. The library \texttt{SDDP.jl} \citep{dowson2021} is a common reference implementation. The recent \texttt{fast\_sddp} \citep{wozabal2026} reports speed-ups of 7 to 96 times over \texttt{SDDP.jl} on linear problems with a finite horizon. SDDP run times are therefore a moving target, and our timings refer only to our own code on our own machine.
+
+\paragraph{Neural policies and value functions.} The closest comparison is TS-DDR \citep{rosemberg2024}, which trains a neural decision rule through the dual variables of the stage problems. On a Bolivian system with 11 hydro plants it costs 0.15\pct{} more than SDDP with a conic grid model, after 0.4 hours of training against 1.1 hours. \citet{yang2026} embed neural value functions in the stage problem. They come within 0.14\pct{} on convex test problems and do better than SDDP on a hydrothermal model with integer decisions. \citet{warin2023} uses neural networks and conditional cuts for storage problems. Neural SDDP \citep{dai2021} and TranSDDP \citep{kim2023transddp} learn to propose cuts across many related problems. In a Québec case study, \citet{hajji2024} finds SDDP ahead of reinforcement learning.
+
+\paragraph{HJB equations for storage.} InFlow \citep{affognon2026} solves the same type of one-year periodic HJB equation on a grid and finds close agreement with periodic SDDP for one and two reservoirs. Classical HJB methods have also been applied to pumped storage \citep{picarelli2019} and hydrothermal systems \citep{benhammouda2024}. \citet{szabo2026} uses a neural HJB solver for a gas, wind and storage asset, without an SDDP comparison.
+
+\paragraph{Building blocks.} The parts of our method are known. Gauss--Newton and natural-gradient training of PINNs are described by \citet{muller2023} and \citet{webb2026}. The gap between continuous-time and discrete-time value functions is analysed by \citet{zhu2024}. Adjoint training with neural networks is studied by \citet{ji2022} and \citet{fang2026}, and direct search on simulated income is standard in water management \citep{giuliani2016}. \citet{kim2025} warn that a small residual does not certify a good policy, and our experience agrees. Our contribution is the combination, and the measurement against a strong baseline.
+
+\section{Problem formulation}\label{sec:problem}
+
+\subsection{Reservoirs}
+
+Consider $n$ reservoirs arranged in chains. Water released from reservoir $i-1$ flows into reservoir $i$. Let $S_i\in[0,1]$ be the filling and $C_i$ the capacity of reservoir $i$. Each reservoir has a turbine release $u_i$ and a release $b_i$ past the turbine (bypass or spill), with total $o_i=u_i+b_i$. The water balance is
+\begin{equation}\label{eq:balance}
+C_i\,dS_i=\bigl(q_i+o_{i-1}-o_i\bigr)\,dt,\qquad 0\le u_i\le \bar u_i,\quad b_i\ge 0,\quad 0\le S_i\le 1,
+\end{equation}
+where $q_i$ is natural inflow and $o_{i-1}=0$ at the top of a chain. The limits on $S_i$ are \emph{hard walls}: a full reservoir must pass on its surplus, and an empty one can release only what flows in. The synthetic cascades add a small random term to \eqref{eq:balance}, which vanishes at both walls.
+
+\subsection{Prices and income}
+
+The power price $P$ is a seasonal curve plus $d$ random factors, some fast and some slow, which revert to zero:
+\begin{equation}\label{eq:price}
+P(t,x)=\mu(t)+\sum_k x_k,\qquad dx_k=-a_kx_k\,dt+\sigma_k(t)\,dB_k .
+\end{equation}
+In cascades with three or more factors, the third factor is a price difference between two zones and enters with opposite sign in each.
+
+Income is revenue minus small convex costs. With $h_i$ the energy obtained per unit of water and $U=\sum_i h_iu_i$ the total production, the income rate is
+\begin{equation}\label{eq:reward}
+r=P\,U-\tfrac{\gamma}{2}U^2-\sum_i\Bigl(\tfrac{\varepsilon_i}{2}u_i^2+\tfrac{\varepsilon_i}{4}b_i^2\Bigr).
+\end{equation}
+The term with $\gamma$ says that large production lowers the producer's own price. The terms with $\varepsilon_i$ represent falling turbine efficiency at high load and a cost of bypassing water. In the synthetic cascades $h_i$ increases with $S_i$, since a fuller reservoir gives more head. On Sira--Kvina $h_i$ is constant.
+
+\subsection{The periodic HJB equation}
+
+Let $V(t,x,S)$ be the greatest expected discounted income from now on, with discount rate $\rho$. The water value of reservoir $i$ is
+\[
+W_i=\frac{1}{C_i}\frac{\partial V}{\partial S_i}.
+\]
+Holding water must earn the same return as money in the bank. That balance is the HJB equation:
+\begin{equation}\label{eq:hjb}
+\rho V=\partial_tV+\mathcal L_xV+\sum_iq_iW_i+\max_{(u,b)\in\mathcal A(S)}\Bigl\{r-\sum_i\bigl(W_i-W_{i+1}\bigr)o_i\Bigr\}.
+\end{equation}
+Here $\mathcal L_x$ collects the drift and variance terms of the random factors, and $W_{i+1}=0$ below the last reservoir in a chain. The set $\mathcal A(S)$ contains the releases that respect \eqref{eq:balance}, including the walls. The random term in the synthetic cascades adds a second derivative in each $S_i$.
+
+The maximisation has a simple reading. Water used in turbine $i$ earns income now, costs $W_i$ here, and gives back $W_{i+1}$ downstream.
+
+Every year looks alike, so $V(t+1,x,S)=V(t,x,S)$ and no terminal condition is needed. We build this into the network by letting time enter only through sines and cosines with a period of one year. The seasonal cycle then holds exactly, and no training effort is spent on it.
+
+\subsection{The Sira--Kvina model}
+
+Our main case is the main river line of the Sira--Kvina system in southern Norway: four reservoirs in one chain with volumes of 1398, 353, 70 and 161 million~m$^3$, a mean inflow of 5783 million~m$^3$ per year and a mean production of 5559~GWh per year. The model is stylised and is not the producer's own (\cref{sec:limits}).
+
+\paragraph{Inflow.} Inflow is a seasonal curve multiplied by a weather factor:
+\begin{equation}\label{eq:inflow}
+q_i(t,y)=\bar q_i(t)\,e^{y-v/2},\qquad dy=-a_yy\,dt+\sigma_y\,dB .
+\end{equation}
+The exponential keeps inflow positive, and $v$ is the stationary variance of $y$, so the mean is correct. The factor $y$ has a half-life of 7.5 days and is shared by all four reservoirs. It is calibrated to Norwegian gauge records (NVE) for 1991--2020. \Cref{fig:inflow} shows the fit. The model reproduces how the variability of inflow falls when it is averaged over 1 to 365 days, with $R^2=0.99$. This figure concerns those seven standard deviations only. It does not measure how well single days are predicted. The model's tails are thinner than the data.
+
+\paragraph{Price.} One fast and one slow factor are calibrated to daily prices in the NO2 area for 2013--2019, divided by the average of the previous 364 days. The standard deviation is 0.251 in the model and 0.254 in the data. The state thus has three random factors: two for price and one for weather.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.95\linewidth]{fig/fig_inflow_calibration.pdf}
+\caption{Calibration of the weather factor. (a) Standard deviation of normalised inflow averaged over windows of 1 to 365 days. (b) Percentiles of daily inflow. The model is too narrow in both tails.}\label{fig:inflow}
+\end{figure}
+
+\subsection{Synthetic cascades}
+
+To test scaling we use synthetic cascades with $n=4$, 8, 16 and 32 reservoirs, built from rivers of four reservoirs that share one power market. They have 1, 3 or 4 price factors. These systems are designed for testing. Neither the reservoirs nor the extra price factors are calibrated to real assets.
+
+\section{Method}\label{sec:method}
+
+Training has up to three stages (\cref{fig:pipeline}). Each stage starts from the network produced by the one before.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm,box/.style={draw=black!45,rounded corners=2pt,align=center,text width=33mm,minimum height=17mm,font=\footnotesize,inner sep=3pt},ar/.style={-{Stealth[length=2mm]},black!60}]
+\node[box](a){\textbf{1. Cold start}\\ continuous HJB, Gauss--Newton from random weights};
+\node[box,right=of a](b){\textbf{2. Refinement}\\ discrete Bellman, and in v1 also search on simulated income};
+\node[box,right=of b](c){\textbf{3. Adjoint training}\\ price errors weighted by their economic cost (v2)};
+\node[box,right=of c,fill=black!5](d){\textbf{Common judge}\\ same paths, walls and end value for PINN and SDDP};
+\draw[ar](a)--(b);\draw[ar](b)--(c);\draw[ar](c)--(d);
+\end{tikzpicture}
+\caption{Training stages. Version 1 (v1) stops after stage 2 and was judged in the locked test. Version 2 (v2) adds stage 3 and was judged on separate control seeds.}\label{fig:pipeline}
+\end{figure}
+
+\subsection{Stage 1: cold start on the HJB equation}\label{sec:stage1}
+
+The value function is a network $V_\theta$ with three hidden layers of 28 $\tanh$ units, which gives 2213 weights for Sira--Kvina and 4593 for the largest cascade. Its inputs are the seasonal sines and cosines, the random factors, the fillings, and two boundary features per reservoir that change rapidly near full and near empty.
+
+\paragraph{Gauss--Newton.} Let $R(\theta)$ be the residual of \eqref{eq:hjb} at a batch of states. We want it to be zero everywhere. Gradient descent is slow on such problems, so we solve a small least-squares problem in each step:
+\begin{equation}\label{eq:gn}
+\bigl(J^\top J+\lambda D\bigr)\,\Delta\theta=-J^\top R,\qquad J=\partial R/\partial\theta,
+\end{equation}
+where $D$ is the diagonal of $J^\top J$ and the damping $\lambda$ adapts to progress. Large residuals are down-weighted. The matrix has only a few thousand rows, so a step is cheap. Residuals and Jacobians are computed in single precision and the weights are stored in double precision.
+
+\paragraph{Where to train.} The training states come from a swarm of simulated reservoirs that follow the current policy, mixed with states near the walls and random states. The network learns the most where the system actually operates.
+
+\paragraph{Cold start.} No SDDP solution, demonstration or pre-solved case is used in this stage. At first the policy is blended with a simple rule for water values, and this support is phased out to zero.
+
+\paragraph{Time damping.} On large systems, plain training sometimes settled on wrong solutions with a small residual. We therefore add a term that lets the solution change only gradually:
+\begin{equation}\label{eq:prox}
+R_\tau(\theta)=R(\theta)+\frac{V_\theta-V_{\text{lag}}}{\tau},\qquad \tau=0.3\text{ years}.
+\end{equation}
+$V_{\text{lag}}$ is a copy of the network that is refreshed every fourth step. When training settles, $V_\theta=V_{\text{lag}}$ and the extra term vanishes, so the solution is not biased.
+
+\subsection{Exact release decisions at the walls}
+
+Every residual requires the best release for given water values, also when some reservoirs are full or empty. With one common market price this is a concave problem along each chain. A little more water sent downstream is worth less and less, so its marginal value is a decreasing, piecewise linear curve.
+
+We build these curves from the bottom of the chain to the top and read the optimal releases off on the way back, much like pulling a string tight between two walls. An outer search finds the market price that is consistent with total production. The result is exact up to rounding: the optimality conditions hold to $2.3\times10^{-14}$ on 200,000 test states, and all 300 cases checked against a general-purpose solver agree. The same routine is used in training and in the simulator.
+
+\subsection{Stage 2: the discrete Bellman equation}\label{sec:stage2}
+
+Equation \eqref{eq:hjb} assumes that decisions are revised continuously. The simulator, like a real producer, holds a decision for a step $h$. That small mismatch costs money, so the network is refined on the equation that matches the simulator:
+\begin{equation}\label{eq:bellman}
+V(t,x,S)=\max_{(u,b)}\Bigl\{h\,r+e^{-\rho h}\,\E\bigl[V(t+h,x',S')\bigr]\Bigr\}.
+\end{equation}
+The expectation over the $d$ random factors uses $2d$ points. When \eqref{eq:bellman} is differentiated, the decision is held fixed, which is justified because it is optimal.
+
+For Sira--Kvina and the cascades with 3 or 4 price factors, v1 also uses a random search directly on simulated income, on its own training seeds. We call this the \emph{income polish}. It keeps the best intermediate network as measured on the tuning seed.
+
+\subsection{Stage 3: adjoint training of water values}\label{sec:adjoint}
+
+A small residual in \eqref{eq:hjb} does not guarantee good decisions, because decisions depend on the water values and not on $V$ itself. Stage 3 therefore works on the water values.
+
+\paragraph{The optimality condition.} If the policy is optimal, water has the same value today as it is expected to have tomorrow, after discounting. Otherwise it would pay to move some. Let $p_t$ be the vector of water values that the policy uses at step $t$, let $L_t$ be the marginal value of water at the start of the step under the resulting decision, and let $\beta=e^{-\rho h}$. The one-step error is
+\begin{equation}\label{eq:d}
+d_t=\beta\,\E_t[L_{t+1}]-p_t .
+\end{equation}
+When a reservoir is full or empty, $L_t$ is set by the wall and not by $p_t$, which the computation takes into account.
+
+\paragraph{Carrying errors back in time.} Water saved by mistake today also changes later decisions. Let $F_t$ describe how a little extra water at the start of step $t$ changes storage at its end, under the current policy. The total error is
+\begin{equation}\label{eq:g}
+g_t=d_t+\beta\,F_{t+1}^\top g_{t+1},
+\end{equation}
+computed backwards along each simulated path. In the synthetic cascades, head effects and reservoir noise add further terms. On Sira--Kvina the memory of this recursion was also shortened slightly for some networks to limit noise.
+
+\paragraph{What an error costs.} A wrong water value matters only if it changes production. The matrix
+\begin{equation}\label{eq:M}
+M_t=-\frac{\partial(\text{net outflow})}{\partial p_t}
+\end{equation}
+measures that response. It is the \emph{economic sensitivity matrix}, called $M_E$ in the code repository. To second order, a price error $e$ costs $\tfrac12e^\top M_te$. An error made while the turbine runs at full capacity costs nothing. The derivative of expected income $J$ with respect to the weights is
+\begin{equation}\label{eq:grad}
+\frac{\partial J}{\partial\theta}=\E\sum_t\beta^t h\,\Bigl(\frac{\partial p_t}{\partial\theta}\Bigr)^{\!\top}M_t\,g_t .
+\end{equation}
+
+\paragraph{The update.} We choose the weight change that removes as much of the costly error as possible:
+\begin{equation}\label{eq:wgn}
+\min_{\Delta\theta}\ \E\Bigl\|\,g_t-\frac{\partial p_t}{\partial\theta}\Delta\theta\,\Bigr\|^2_{M_t}+\text{damping}.
+\end{equation}
+For the cascades, each round uses 1024 paths of six years and 80,000 sampled states. The damping is chosen by cross-validation, and eight rounds are run. We checked the derivative against paired simulations: the predicted and simulated gains were $+0.0078$ and $+0.0079\pct$ on Sira--Kvina, and $+0.0016$ and $+0.0017\pct$ on a cascade.
+
+\section{Baseline and dual bound}\label{sec:baseline}
+
+\subsection{A strong SDDP}
+
+A comparison is only as good as its baseline. Ours is a purpose-built C++ SDDP with an infinite periodic horizon, weekly stages and price nodes from the Rouwenhorst method \citep{kopecky2010}. Between nodes, water values are interpolated linearly. The same daily optimisation is used for SDDP and the network, so SDDP does not suffer from its coarser planning step in the release decision itself.
+
+\paragraph{Tuning.} Raw SDDP water values are corrected by a rule with 11 parameters, tuned on simulated income. This matters: without it, SDDP loses 0.02 to 0.21\pct{} on the locked seeds. The reference is always the variant with the highest income on the tuning seed, chosen among several price grids, run times and look-ahead settings.
+
+\paragraph{Speed.} In development tests on the parallel reservoir model, our code matched a tuned \texttt{SDDP.jl} run of 3000 iterations to within 0.005\pct{} in 57 seconds against 5394 for $n=4$, and in 99 against 7149 for $n=8$. That is 94 and 72 times faster on one CPU thread. The gain comes mainly from a tailored interior-point solver for the weekly problem, which takes about 9 microseconds.
+
+\paragraph{Checks.} The baseline and simulator were verified in five ways:
+\begin{itemize}
+\item Weekly problem values agree with HiGHS \citep{huangfu2018} to a relative $1.6\times10^{-7}$ for $n=4$, and to $2.4\times10^{-7}$ for $n=4$, 16 and 32.
+\item On a small Sira--Kvina model, \texttt{SDDP.jl} was 0.109\pct{} below our SDDP after 1217 seconds against 90. It had not converged, so this shows only that our baseline is not weak.
+\item \texttt{fast\_sddp} was run on a simplified linear 52-week model. It converged in about 8 seconds with one or two price factors but not within 90 seconds with three or four. This model differs from ours, so it illustrates the difficulty and is not a direct check of our numbers.
+\item An independent double-precision auditor recomputed water balance and income for both methods, with deviations around $10^{-7}$.
+\item Repeating the full evaluation of all seven systems changed no result by more than $8\times10^{-15}$.
+\end{itemize}
+
+\subsection{A statistical upper bound}\label{sec:dual}
+
+Comparing two policies does not show how far both are from the best possible one. Information relaxation \citep{brown2010} does. Suppose a planner could see all future prices and inflows. That planner would earn at least as much as any real policy. The advantage of foresight is then removed, as far as possible, by a penalty that has zero mean for every real policy:
+\begin{equation}\label{eq:dual}
+J^\star\le\E\Bigl[\max_{a}\ \sum_t\beta^t h\,r_t(a_t)-\sum_t\beta^{t+1}w_{t+1}^\top v_{t+1}+\beta^Tp_T^\top v_T\Bigr],\qquad \E_t[w_{t+1}]=0 .
+\end{equation}
+Here $a$ is the full plan of releases, $v_t$ is stored water, and $w_{t+1}$ is the surprise in the policy's own water value from one day to the next. The last term values the final storage at the policy's own prices. The inner problem is a sparse concave quadratic program, solved with \texttt{Clarabel} \citep{goulart2024}.
+
+The inequality holds exactly for the expectation. We estimate it from 64 paths of two years, so the result carries sampling error. It bounds the two-year problem with that end value, not the infinite horizon. We call it a \emph{statistical} bound for these reasons.
+
+\section{Experimental protocol}\label{sec:protocol}
+
+Differences of a few hundredths of a per cent are easily created by accident. The protocol was designed to prevent this.
+
+\paragraph{Common judge.} Both methods are simulated by the same code on the same random paths. Sira--Kvina is simulated for 20 years in daily steps. The cascades are simulated for 40 years with 100 steps per year. Each seed has 1024 paths. We report the mean paired difference as a percentage of the total SDDP value, which is income plus the value of leftover water.
+
+\paragraph{Leftover water.} If water left at the end had no value, a policy could look good by emptying the reservoirs. All policies therefore receive the same end value, taken from SDDP. Using a network's value instead changed the results by at most 0.0013 percentage points on the systems tested in v2.
+
+\paragraph{Seeds.} Each seed has one role (\cref{tab:seeds}). The locked seeds 101 and 103 were used once, after the v1 code was frozen, with rules written beforehand. A method is called better only if the difference has the same sign on both seeds and exceeds two combined standard errors on each. Both seeds judge the same five networks, so they are not two independent tests of the training.
+
+\paragraph{Choices made after seeing control seeds.} Two v1 choices were made after results on seeds 71 or 73 were known. One is the rule that keeps the best intermediate network in the income polish. Without it, the locked Sira--Kvina result is $+0.048\pct$ instead of $+0.053\pct$. The other is the written rule for which variant to report for $n=8$ and $n=32$. This is why a locked test was needed.
+
+\begin{table}[t]
+\centering\small
+\caption{Random seeds and their use.}\label{tab:seeds}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Seeds & Role & Status\\
+\midrule
+7 & all tuning and design choices & open\\
+71, 73 & v1 control & seen many times\\
+101, 103 & v1 final test, locked & used once\\
+89, 97 & v2 control & fresh for the cascades, used once before on Sira--Kvina\\
+99 & reserve & never used\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Version 2 is not a locked test.} The v2 seeds 89 and 97 were set aside in a written plan before any cascade was judged on them. For v2 we report 95\pct{} confidence intervals that combine path noise with the variation between training seeds (Student~$t$), and we require the whole interval to be above zero on both seeds.
+
+\paragraph{All seeds reported.} We train five networks per system and report all of them, including failures. The three wide v2 networks for Sira--Kvina are the one exception to the number five.
+
+\section{Results}\label{sec:results}
+
+\subsection{Locked final test (v1)}
+
+\Cref{tab:locked} shows the main result. Version 1 is better than tuned SDDP on six of seven systems. With 32 reservoirs the result is a tie, because one of the five networks was damaged in stage 2 and ended at $-0.07\pct$.
+
+\begin{table}[t]
+\centering\small
+\caption{Locked final test. Value relative to tuned SDDP (\%), mean of five training seeds. SE combines paths and training seeds. ``Untuned SDDP'' is the SDDP policy without its 11-parameter correction (seed 101). Factors count all random factors, including weather on Sira--Kvina.}\label{tab:locked}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+System & Factors & SDDP time & Untuned & \multicolumn{2}{c}{PINN v1} & SE & Verdict\\
+\cmidrule(lr){5-6}
+ & & (s) & SDDP & seed 101 & seed 103 & & \\
+\midrule
+Sira--Kvina, $n=4$ & 3 & 13,201 & $-0.036$ & $+0.053$ & $+0.053$ & 0.006 & PINN\\
+Cascade, $n=4$ & 1 & 611 & $-0.018$ & $+0.010$ & $+0.011$ & 0.001 & PINN\\
+Cascade, $n=8$ & 1 & 2,702 & $-0.025$ & $+0.013$ & $+0.013$ & 0.003 & PINN\\
+Cascade, $n=16$ & 1 & 2,702 & $-0.038$ & $+0.014$ & $+0.013$ & 0.002 & PINN\\
+Cascade, $n=32$ & 1 & 2,705 & $-0.070$ & $-0.002$ & $-0.004$ & 0.017 & tie\\
+Cascade, $n=16$ & 3 & 3,604 & $-0.193$ & $+0.073$ & $+0.074$ & 0.002 & PINN\\
+Cascade, $n=16$ & 4 & 3,612 & $-0.214$ & $+0.093$ & $+0.091$ & 0.005 & PINN\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Refinement is necessary.} Networks from stage 1 alone are ahead on Sira--Kvina ($+0.025\pct$) but behind SDDP on all four single-factor cascades, by 0.030 to 0.056\pct. When these networks receive the same type of 11-parameter correction as SDDP, they are ahead on all four, by 0.010 to 0.025\pct. With 16 reservoirs and 3 or 4 factors, the discrete Bellman step alone gives a tie ($+0.002$ and $+0.004\pct$ on seed 101). The lead there comes from the income polish.
+
+\subsection{Equal hardware: four CPU cores}\label{sec:cpu}
+
+Graphics cards and processors are hard to compare fairly. We therefore trained the Sira--Kvina network on the same four CPU cores that ran SDDP. This network has only been through stage 1.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.76\linewidth]{fig/fig_time_to_quality.pdf}
+\caption{Policy value against computing time on the same four CPU cores, Sira--Kvina, mean of control seeds 71 and 73. Zero is SDDP after 13,201 seconds. The shorter SDDP runs were measured against the 6605-second run and shifted by $-0.005$ percentage points, the difference between the two references measured with the same networks. Tuning and compilation are excluded for both methods.}\label{fig:time}
+\end{figure}
+
+After 60 seconds the network is 0.033\pct{} below the 13,201-second SDDP, which is about where SDDP stands after 13 minutes (\cref{fig:time}). After 300 seconds it is 0.016\pct{} \emph{above} it, and 0.018\pct{} above on both locked seeds. All five training seeds are ahead at that point.
+
+The network thus passed the best SDDP policy with 1/44 of its computing budget (300 against 13,201 seconds). This is a ratio of budgets at comparable quality on one system. It is not a general speed-up factor. The machine also ran other jobs during these measurements, so the times are approximate.
+
+\subsection{One to eight price factors}\label{sec:factors}
+
+A price grid with $m$ levels per factor has $m^d$ nodes, while the network only gains one input per factor. In a pilot with four reservoirs we trained networks with 1 to 8 factors and measured how quickly they reach their own long-run quality (\cref{fig:factors}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=.95\linewidth]{fig/fig_price_factors.pdf}
+\caption{Pilot study with four reservoirs. Distance in value to networks trained for 60~s (a) or 90~s (b) on one GPU, worst of three training seeds. The reference is the PINN itself, so the figure shows training speed and not optimality.}\label{fig:factors}
+\end{figure}
+
+In the parallel system, five seconds of training bring every case to within about 0.02\pct. The time needed does not grow visibly from 2 to 8 factors. The cascade is less regular: after 20 seconds the worst seed is between 0.006 and 0.075\pct{} away.
+
+This pilot has clear limits. Factors 5 to 8 are not calibrated, only $n=4$ was tested, and the case with eight factors was never checked against SDDP. We have not run 32 reservoirs with more than four factors.
+
+\subsection{Adjoint training (v2)}\label{sec:v2}
+
+\Cref{fig:v2,tab:v2} show the effect of stage 3. The margin over SDDP grows on every system, and the spread between training seeds shrinks sharply. On all four cascades, all five networks are ahead of SDDP on both seeds. The weak network with 32 reservoirs has recovered.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig/fig_adjoint_scaling.pdf}
+\caption{Adjoint training on control seeds 89 and 97. Open circles are single training seeds, filled symbols are means with 95\pct{} intervals. (a) On Sira--Kvina, ``before'' shows five networks of width 28 and ``after'' three networks of width 56. (b) The margin for 32 reservoirs and four factors shrinks as SDDP is given more time.}\label{fig:v2}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Gain over tuned SDDP (\%) before and after adjoint training, seeds 89 and 97 pooled, with 95\pct{} intervals. PINN time is total GPU time per network. SDDP time is on four CPU cores, so the two columns are not the same hardware.}\label{tab:v2}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & Factors & Before (v1) & After (v2) & PINN time & SDDP time\\
+\midrule
+Sira--Kvina, $n=4$ & 3 & $+0.051\pm0.015$ & $+0.083\pm0.004$ & see text & 220 min\\
+Cascade, $n=16$ & 3 & $+0.075\pm0.005$ & $+0.110\pm0.003$ & 8 min & 60 min\\
+Cascade, $n=16$ & 4 & $+0.092\pm0.012$ & $+0.135\pm0.004$ & 8 min & 60 min\\
+Cascade, $n=32$ & 1 & $-0.003\pm0.047$ & $+0.047\pm0.009$ & 7 min & 45 min\\
+Cascade, $n=32$ & 4 & $-0.181\pm0.110$ & $+0.179\pm0.008$ & 8 min & 121 min\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The largest case depends on SDDP's budget.} With 32 reservoirs and four factors, the margin is $+0.301\pct$ against SDDP after 30 minutes, $+0.220\pct$ after 60 and $+0.179\pct$ after 121. Each doubling roughly halves the improvement. SDDP had not converged. If the pattern continues, the margin would settle near $+0.14\pct$, but this is an extrapolation and not a measurement. Without stage 3 the network loses clearly here ($-0.181\pct$), so this is also where the adjoint step matters most.
+
+\paragraph{Time on Sira--Kvina.} Adjoint training of a network of width 28 took 4 to 9 minutes on an older graphics card (GTX~960) and gave $+0.076\pm0.006\pct$ over five seeds. The first network of width 56 (7561 weights) was started from two of these and took about 14 minutes more. The cascades were trained on an RTX~2080.
+
+\subsection{Wrong models and real history}
+
+A policy will always be used in a world that differs from its model. We therefore simulated the policies, without retraining, in six altered versions of the Sira--Kvina model (\cref{fig:robust}). The adjoint-trained networks are ahead of SDDP in all six, by between $+0.039\pct$ with 20\pct{} less inflow and $+0.189\pct$ with doubled weather variability. SDDP was not retrained either. The numbers are in \cref{tab:robust}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.8\linewidth]{fig/fig_model_error.pdf}
+\caption{Gain over tuned SDDP on Sira--Kvina when the simulated world differs from the model used for planning. Seeds 89 and 97, 95\pct{} intervals.}\label{fig:robust}
+\end{figure}
+
+We also ran the policies on observed prices and inflows. For 2021--2025, which was not used for calibration, the gain is $+1.01\pm0.81\pct$. For 2013--2025, which overlaps the calibration period, it is $+0.71\pm0.59\pct$. The corresponding figures for v1 are $+0.51\pm1.41\pct$ and $+0.31\pm0.68\pct$. These numbers support the simulations but prove little. There is one price history, five years are few, the years are not independent, and prices in 2021--2022 were extreme.
+
+\subsection{How far from the optimum?}
+
+For a Sira--Kvina network with adjoint training and a small analytical correction, the bound \eqref{eq:dual} gives a gap of at most 0.16\pct{} of operating income (standard error 0.016). For the same network without the correction it is 0.17\pct{} (0.018), and for the best v1 network 0.25\pct{} (0.026).
+
+The bound is about twice the measured lead over SDDP, so it cannot tell how much of the gap is real. Three observations suggest that little remains in this model. Wide networks from different starting points end within 0.003\pct{} of each other, further corrections add almost nothing, and the cross-validated gain has fallen to zero. This is an indication, not a proof.
+
+For the single-factor synthetic systems we have older, continuous-time bounds for stage-1 networks: 0.45\pct{} and 0.85\pct{} for four reservoirs (parallel and cascade), and 1.52\pct{} and 2.95\pct{} for eight. One term in these bounds was found by numerical search and is not proven. We have no bound for 16 or 32 reservoirs.
+
+\section{Limitations, negative findings and future work}\label{sec:limits}
+
+\subsection{Limitations}
+
+\paragraph{SDDP was not fully converged.} Our rule, written in advance, was to regard SDDP as converged when doubling its time gained less than 0.005\pct. On Sira--Kvina the last doubling, from 6605 to 13,201 seconds, still gained 0.0065\pct. The last extension gained 0.007 to 0.011\pct{} for 32 reservoirs with one factor and for 16 reservoirs with 3 or 4 factors. The single-factor cascade with 16 reservoirs was borderline. A longer run would narrow the margins and could erase the smallest ones, which are near 0.01\pct.
+
+\paragraph{The SDDP price grid is coarse.} It has 3 to 5 levels per factor. At $n=16$, finer grids were 0.016 to 0.037\pct{} worse for the same computing time. At $n=4$ with four factors, where the finer grid had time to finish, it was 0.013 to 0.014\pct{} better. Part of the lead with several price factors may therefore be grid error. We have not tested optimally quantised grids, which \texttt{fast\_sddp} uses.
+
+\paragraph{SDDP plans in weekly stages.} The simulator uses days on Sira--Kvina and 100 steps per year on the cascades. We tested SDDP with the simulator's own step only at $n=4$ with one factor. It was 0.009 to 0.010\pct{} worse there, in a shorter run (420 against 611 seconds).
+
+\paragraph{Tuning is not equally free.} SDDP has 11 tuned parameters, while the income polish and stage 3 adjust thousands of weights along simulated paths. SDDP cuts could be refined in the same way, and we have not tried. The v1 results with one price factor use neither polish nor stage 3, and the margin there is only 0.01\pct.
+
+\paragraph{Some starting networks used SDDP.} The income polish on Sira--Kvina and on the cascades with $n=16$ and 3 or 4 factors valued leftover water with SDDP cuts. The v2 networks for these systems start from the polished ones. Neither the CPU comparison in \cref{sec:cpu}, nor any single-factor cascade, nor any result with 32 reservoirs used SDDP in training.
+
+\paragraph{The hydrological model is simplified.} Compared with an operational tool such as ProdRisk, it lacks the reservoirs in the Kvina branch, pumping, minimum flow, head effects on Sira--Kvina and reserve markets. One weather factor drives all inflow, although the measured correlations between the gauges are only 0.31 to 0.49. The network has not been compared with ProdRisk.
+
+\paragraph{Different hardware.} Apart from \cref{sec:cpu}, PINN times are for a GPU and SDDP times for four CPU cores.
+
+\subsection{Negative findings}
+
+\begin{itemize}
+\item \textbf{Polish alone is not enough.} With the same income polish on Sira--Kvina, a random start ended at $-13.8\pct$, a simple rule at $-2.45\pct$, a network fitted to the SDDP value function at $-0.03\pct$, and the PINN start at $+0.057\pct$ (seed 71, against SDDP at 6605 seconds). With 16 reservoirs and three factors, the SDDP start reached only $+0.006\pct$ after three times as many rounds, against $+0.073\pct$. The PINN training is essential.
+\item \textbf{A small residual can mislead.} Networks trained on states from the simple starting rule had a very small residual and still lost 0.65\pct{} in value.
+\item \textbf{Policy iteration} lost 7 to 13\pct{} with 16 reservoirs. Rolling back after instabilities gave false solutions in three of five cases. River-based coordinates gave no gain. A weaker time damping ($\tau=1$) lost 0.075\pct.
+\item \textbf{Mixing policies did not pay.} A mixture chosen from 68 candidate policies gained 0.0063\pct{} over the best single v1 network, the same as mixing only the five v1 networks. SDDP received zero weight.
+\item \textbf{Other corrections were negligible.} Redistributing bypass water gave $+0.0001\pct$. Weekly changes of mixture weights gave $-0.0013\pct$.
+\end{itemize}
+
+\subsection{Future work}
+
+The most urgent step is to strengthen the baseline further, with quantised price grids, refined cuts and a full-scale industrial model. The method itself is not tied to water: gas storage, batteries and seasonal energy derivatives share the same structure, namely a bounded store, a mean-reverting price and a yearly cycle. The longer-term goal is a single physics-informed neural operator for storage, trained across capacities, efficiencies and price parameters, that returns storage values for a new asset without retraining.
+
+\section{Conclusion}
+
+A small neural network, trained from random weights on the periodic HJB equation and refined where price errors cost money, produces water values that match or slightly exceed those of a carefully tuned SDDP. On Sira--Kvina it reached that level in 5 minutes on the same four CPU cores that SDDP used for 220. The approach carried over to 32 coupled reservoirs with four price factors. The gain in income is small, and part of it may disappear against a stronger SDDP. The saving in computing time is the more robust result.
+
+\paragraph{Code and data.} Code, frozen networks, raw results, checksums and the plans written before each test are available at \url{https://github.com/PinnSpace/pinn-vs-sddp}. The locked test corresponds to the tag \texttt{v1-frozen} (commit \texttt{a26b041}). Version 2 and this paper are on the branch \texttt{v2-matte}. The figures are generated from stored raw data by \texttt{report/lag\_figurer.py}. The SDDP cut files are too large for the repository and must be recomputed.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{Additional results}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Gain over tuned SDDP (\%) on Sira--Kvina under model error, seeds 89 and 97 pooled, with 95\pct{} intervals. The data are those of \cref{fig:robust}.}\label{tab:robust}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Simulated world & v1, five networks & v2, five of width 28 & v2, three of width 56\\
+\midrule
+Calibrated model & $+0.051\pm0.015$ & $+0.076\pm0.006$ & $+0.083\pm0.004$\\
+Price volatility $\times1.5$ & $+0.090\pm0.013$ & $+0.130\pm0.014$ & $+0.141\pm0.016$\\
+Price volatility $\times0.7$ & $+0.058\pm0.019$ & $+0.075\pm0.005$ & $+0.080\pm0.013$\\
+Inflow $-20\pct$ & $+0.021\pm0.013$ & $+0.030\pm0.012$ & $+0.039\pm0.011$\\
+Inflow $+20\pct$ & $+0.119\pm0.016$ & $+0.162\pm0.009$ & $+0.173\pm0.023$\\
+Inflow one month earlier & $+0.104\pm0.014$ & $+0.120\pm0.008$ & $+0.119\pm0.020$\\
+Weather variability $\times2$ & $+0.109\pm0.024$ & $+0.178\pm0.004$ & $+0.189\pm0.004$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Gain over tuned SDDP (\%) for each v2 training seed on the cascades, seeds 89 and 97 pooled.}\label{tab:seedsv2}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+System & Factors & s0 & s1 & s2 & s3 & s4\\
+\midrule
+Cascade, $n=16$ & 3 & $+0.111$ & $+0.111$ & $+0.109$ & $+0.109$ & $+0.109$\\
+Cascade, $n=16$ & 4 & $+0.132$ & $+0.135$ & $+0.136$ & $+0.136$ & $+0.136$\\
+Cascade, $n=32$ & 1 & $+0.034$ & $+0.050$ & $+0.050$ & $+0.050$ & $+0.050$\\
+Cascade, $n=32$ & 4 & $+0.182$ & $+0.175$ & $+0.172$ & $+0.182$ & $+0.185$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Four CPU cores, Sira--Kvina: values as measured (\%). SDDP rows are relative to SDDP after 6605~s, PINN rows to SDDP after 13,201~s.}\label{tab:cpu}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Time (s) & Seed 71 & Seed 73 & Seed 101 & Seed 103\\
+\midrule
+SDDP & 202 & $-0.055$ & $-0.057$ & & \\
+SDDP & 405 & $-0.047$ & $-0.048$ & & \\
+SDDP & 802 & $-0.035$ & $-0.037$ & & \\
+SDDP & 2505 & $-0.014$ & $-0.014$ & & \\
+PINN, stage 1 & 60 & $-0.033$ & $-0.033$ & $-0.032$ & $-0.034$\\
+PINN, stage 1 & 300 & $+0.016$ & $+0.016$ & $+0.018$ & $+0.018$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Parameters of the Sira--Kvina model. Rates are per year. The price is normalised to a mean near one, and volumes to the annual flow.}\label{tab:par}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Symbol & Value\\
+\midrule
+Fast price factor: reversion, volatility & $a_1,\sigma_1$ & 65.26, 1.250\\
+Slow price factor: reversion, volatility & $a_2,\sigma_2$ & 3.215, 0.574\\
+Weather factor: reversion, volatility, variance & $a_y,\sigma_y,v$ & 33.57, 5.011, 0.374\\
+Seasonal price amplitude & & 0.109\\
+Own price effect & $\gamma$ & 0.025\\
+Discount rate & $\rho$ & 0.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
