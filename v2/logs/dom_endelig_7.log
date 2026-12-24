@@ -1,0 +1,12 @@
+froe 7, 1024 baner, mot s1 (%)
+  s1             +0.0000 (se 0.0000) | PINN-hale +0.0000
+  S0             +0.0181 (se 0.0006) | PINN-hale +0.0179
+  S1             +0.0193 (se 0.0005) | PINN-hale +0.0194
+  S2             +0.0067 (se 0.0006) | PINN-hale +0.0071
+  S3             +0.0181 (se 0.0006) | PINN-hale +0.0183
+  S4             +0.0130 (se 0.0006) | PINN-hale +0.0127
+  W              +0.0227 (se 0.0005) | PINN-hale +0.0230
+  vekter {'S0': 0.188, 'W': 0.812}
+  ny blanding    +0.0230 (se 0.0005) | PINN-hale +0.0231
+  halv H-avstand (%):
+  19 s

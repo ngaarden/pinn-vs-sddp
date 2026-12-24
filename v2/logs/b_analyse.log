@@ -1,0 +1,41 @@
+beste enkeltpolicyer mot s1 (%), hale SDDP / hale PINN
+  t60_w28dir_s1                +0.0000 (se 0.0000) / +0.0000
+  direkte_ev_a_s0              -0.0046 (se 0.0006) / -0.0047
+  direkte_ev_a_s3              -0.0063 (se 0.0006) / -0.0065
+  direkte_ev_a_s4              -0.0119 (se 0.0006) / -0.0124
+  t60_w40b60_s0                -0.0235 (se 0.0006) / -0.0238
+  direkte_ev_c_s0              -0.0238 (se 0.0008) / -0.0239
+  t60_w28L_s1                  -0.0256 (se 0.0004) / -0.0259
+  b_t60_w28L_s0                -0.0261 (se 0.0006) / -0.0263
+  t300_w28cpu4_s2              -0.0281 (se 0.0006) / -0.0284
+  t60_w28b60_s0                -0.0300 (se 0.0007) / -0.0300
+  direkte_ev_v_s2              -0.0307 (se 0.0006) / -0.0309
+  t60_w28L_s2                  -0.0335 (se 0.0006) / -0.0338
+  t20_w28L_s1                  -0.0358 (se 0.0009) / -0.0363
+  t60_w28c60_s0                -0.0359 (se 0.0008) / -0.0363
+  SDDPkort_tunet               -0.5077 (se 0.0146)
+  SDDPkort_raa                 -0.6459 (se 0.0165)
+  SDDPjl_raa                   -1.8166 (se 0.0114)
+  SDDPjl_tunet                 -1.7265 (se 0.0115)
+
+full blanding: +0.0063 % paa pilot, stoette 5
+   0.413 t60_w28dir_s1
+   0.274 direkte_ev_a_s0
+   0.217 direkte_ev_a_s3
+   0.075 direkte_ev_a_s4
+   0.021 direkte_ev_c_s0
+v1 fem       inn-utvalg +0.00634  kryssvalidert +0.00632 (se 0.00028)
+alle nett    inn-utvalg +0.00635  kryssvalidert +0.00632 (se 0.00029)
+alle + SDDP  inn-utvalg +0.00635  kryssvalidert +0.00632 (se 0.00029)
+  ridge 1e-04 kryssvalidert +0.00632
+  ridge 1e-03 kryssvalidert +0.00630
+  ridge 1e-02 kryssvalidert +0.00511
+graadig: 1 +0.00000 t60_w28dir_s1
+graadig: 2 +0.00481 (kv +0.00480) +direkte_ev_a_s0
+graadig: 3 +0.00622 (kv +0.00620) +direkte_ev_a_s3
+graadig: 4 +0.00634 (kv +0.00632) +direkte_ev_a_s4
+graadig: 5 +0.00635 (kv +0.00632) +direkte_ev_c_s0
+graadig: 7 +0.00635 (kv +0.00632) +SDDPjl_raa
+graadig: 10 +0.00635 (kv +0.00632) +t60_w40b60_s0
+graadig: 15 +0.00635 (kv +0.00632) +t60_w28cpu4_s3
+graadig: 20 +0.00635 (kv +0.00632) +t60_w28b60_s0

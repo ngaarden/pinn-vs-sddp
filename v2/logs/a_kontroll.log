@@ -1,0 +1,10 @@
+froe 7 22 s | lokal hale minus W6600-hale: snitt +0.06915, sd 0.89245 | G maks rel.avvik 1.2e-01
+  nett mot s1 i %: lokal [-0.00461  0.      -0.05554 -0.00633 -0.01191] | v1 [-0.00499  0.      -0.05587 -0.00618 -0.01378]
+  blanding mot s1: lokal +0.00630 % | v1 +0.00615 %
+  direkte evaluert blanding mot Gram-identitet: maks avvik per bane 3.3e-07
+froe 71 12 s | lokal hale minus W6600-hale: snitt +0.00965, sd 0.87413 | G maks rel.avvik 1.2e-01
+  nett mot s1 i %: lokal [-0.00477  0.      -0.05636 -0.00585 -0.01245] | v1 [-0.00462  0.      -0.05612 -0.00658 -0.01311]
+  blanding mot s1: lokal +0.00627 % | v1 +0.00612 %
+froe 73 12 s | lokal hale minus W6600-hale: snitt +0.03303, sd 0.86085 | G maks rel.avvik 1.2e-01
+  nett mot s1 i %: lokal [-0.00479  0.      -0.05625 -0.00637 -0.0132 ] | v1 [-0.00415  0.      -0.05627 -0.00603 -0.0131 ]
+  blanding mot s1: lokal +0.00612 % | v1 +0.00639 %

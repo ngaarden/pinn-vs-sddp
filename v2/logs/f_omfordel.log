@@ -1,0 +1,5 @@
+enhetstest: minste gevinst mot tilfeldig fordeling 9.75e-05 (skal vaere >= 0)
+stoerste KKT-brudd 3.8e-14
+optimale vekter  F-gevinst +0.000092 % (se 0.000010), minste bane -3.0e-16
+like vekter      F-gevinst +0.000157 % (se 0.000014), minste bane -9.1e-19
+22 s

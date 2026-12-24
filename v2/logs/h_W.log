@@ -1,0 +1,2 @@
+status {'Solved'} policyens vannbalansebrudd maks 8.4e-08
+64 baner a 730 dager, 8 s: gap <= 0.1725 % av driftsinntekt (se 0.0175), min 0.06155 maks 1.06400
