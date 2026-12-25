@@ -61,13 +61,24 @@ def fig_robust():
     for N,dy,c,mk,l in((V1,.15,OR,'s','before adjoint training (five nets)'),(VW,-.15,BL,'o','after adjoint training (three wide nets)')):
         q=np.array([ki(r(t,N)) for t in T]);a.errorbar(q[:,0],y+dy,xerr=q[:,1],fmt=mk,color=c,ms=5,capsize=2.5,lw=1.3,label=l)
     a.axvline(0,color=GRAY,lw=1);a.set_yticks(y,NAVN,color=INK);a.set_xlabel('gain over tuned SDDP (%)');a.yaxis.grid(False);a.set_xlim(-.005,.21);a.legend(loc='upper center',bbox_to_anchor=(.42,1.2),ncol=2,columnspacing=1,handletextpad=.3);print(T);lagre(f,'fig_model_error')
+LS=[('Sira–Kvina, 4 res., 3 factors','Sira-Kvina'),('cascade, 4 res., 1 factor','n=4, 1 faktor'),('cascade, 8 res., 1 factor','n=8, 1 faktor'),('cascade, 16 res., 1 factor','n=16, 1 faktor'),('cascade, 32 res., 1 factor','n=32, 1 faktor'),('cascade, 16 res., 3 factors','n=16, 3 faktorer'),('cascade, 16 res., 4 factors','n=16, 4 faktorer')]
+def laast(s):
+    """locked test: [(five networks averaged over seeds 101 and 103, larger of the two standard errors)] before and after the last v1 step"""
+    F=J(D/'slutt_laast.json')[s]['froe'];k=[q for q in F['101'] if q!='SDDP' and '+korr' not in q];k=('nett/ev/t60_w28L_s*.npy','nett/ev/t60_w28dirv_s*.npy') if s=='Sira-Kvina' else (k[1],k[0])
+    return [(np.mean([F[x][q]['alle'] for x in('101','103')],0),max((F[x][q]['se_bane']**2+F[x][q]['se_nett']**2)**.5 for x in('101','103'))) for q in k]
+def fig_laast():
+    f,a=plt.subplots(figsize=(5.8,3.3));y=np.arange(len(LS))[::-1]
+    for i,(n,s) in enumerate(LS):
+        for (X,se),dy,c,mk,l in zip(laast(s),(.17,-.17),(OR,BL),'so',('before the last v1 step','v1 as judged')):
+            a.plot(X,[y[i]+dy]*len(X),mk,mfc='none',mec=c,ms=3.8,mew=.8,alpha=.75);a.errorbar(X.mean(),y[i]+dy,xerr=2*se,fmt=mk,color=c,ms=5.2,capsize=2.5,lw=1.3,label=l if i==0 else None)
+    a.axvline(0,color=GRAY,lw=1);a.set_yticks(y,[n for n,_ in LS],color=INK);a.set_xlabel('gain over tuned SDDP (%)');a.yaxis.grid(False);a.legend(loc='upper center',bbox_to_anchor=(.4,1.13),ncol=2,columnspacing=1.2,handletextpad=.3);lagre(f,'fig_locked_test')
 def r2(): k=J(D/'vaer.json')['kal'];d,m=np.array(k['data']),np.array(k['modell']);return k['k'],d,m,1-((d-m)**2).sum()/((d-d.mean())**2).sum()
 def fig_vaer():
     k,d,m,r=r2();q=J(D/'vaer.json')['kal']['kvantiler'];f,(a,b)=plt.subplots(1,2,figsize=(6.6,2.6))
     a.plot(k,m,'-',color=BL,label='model');a.plot(k,d,'o',color=OR,ms=5.5,label='gauges');a.set_xscale('log');a.set_xticks([1,3,7,14,30,91,365],['1','3','7','14','30','91','365']);a.minorticks_off();a.set_ylim(0,.85);a.set_xlabel('averaging window (days)');a.set_ylabel('standard deviation of\nnormalised inflow');a.legend(loc='lower left');a.xaxis.grid(False);a.set_title('(a) variability, $R^2=%.2f$'%r)
     p=[100*x for x in q['p']];x=range(len(p));b.plot(x,q['modell'],'-',color=BL,label='model');b.plot(x,q['data'],'o',color=OR,ms=5.5,label='gauges');b.set_xticks(x,['%g'%z for z in p]);b.set_xlabel('percentile of daily inflow (%)');b.set_ylabel('normalised inflow');b.set_title('(b) distribution, tails too thin');b.xaxis.grid(False);b.legend(loc='upper left');f.tight_layout(w_pad=1.5);lagre(f,'fig_inflow_calibration')
 if __name__=='__main__':
-    for g in(fig_vaer,fig_tid,fig_faktor,fig_v2,fig_robust): g()
+    for g in(fig_vaer,fig_tid,fig_faktor,fig_v2,fig_robust,fig_laast): g()
     sd,pi,sh=tid();print('reference shift %.4f'%sh,sd.round(4).tolist(),[(t,q.mean().round(4)) for t,q in pi]);print('R2 %.4f'%r2()[3])
     for s,m in SYS: print(s.replace('\n',' '),*('%+.3f ± %.3f'%ki(X) for X in par(m)))
     print([('%.0f s'%q[0],q[1],'%+.3f ± %.3f'%q[2:]) for q in kurve()])

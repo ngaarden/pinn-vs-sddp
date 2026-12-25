@@ -50,6 +50,21 @@ q=J(V/'robust.json')['sim'][0]['froe'];tot=np.mean([z['sddp'] for z in q.values(
 har('about %.1f~million~EUR in present value'%(tot*ki(r('kalibrert',VW))[0]/100),T,'gain in EUR');har('is about %.2f~million~EUR'%(tot*1e-4),T,'0.01 % in EUR')
 m={e['test']:ki(r(e['test'],VW))[0] for e in J(V/'robust.json')['sim']};c=m.pop('kalibrert');u=sorted(x for x in m.values() if x>1.2*c);assert len(m)==6 and len(u)==4 and min(m.values())>0
 har('between $+%.3f$ and $+%.3f'%(u[0],u[-1]),T,'range');har('by %.2f to %.2f{} in four of them'%(u[0],u[-1]),T,'range in abstract');har('grew to %.2f to %.2f{} in four'%(u[0],u[-1]),T,'range in conclusion');har('calmer prices ($+%.3f'%m['pris-sd x0,7'],T,'calm');har('less inflow ($+%.3f'%m['tilsig -20 %'],T,'dry')
+# starting networks before the income polish: values from the raw runs, rounds from the training logs, on main
+G=lambda p:subprocess.run(['git','-C',str(R.parent),'show','origin/main:natt/ev/'+p],capture_output=True,encoding='utf-8',check=True).stdout
+ab=rader('tab:abl');ut=lambda n:[z['PINN']['snitt'] for z in json.loads(G('domH_abl_%s.json'%n))[:2]];linje=lambda a,n,m,v:har(' & %d & %d & '%(n,m)+' & '.join(f(x)+'$' for x in v),[l for l in ab if a in l][0],'polish from '+a)
+runder=lambda p,n:max(int(x) for x in re.findall(re.escape(n)+r'\S* it (\d+) froe',G(p)))
+linje('Random',1,runder('abl_ev_tilf.log','abl_ev_tilf'),ut('tilf'));linje('simple rule',1,runder('abl_ev_regel.005.log','abl_ev_regel'),ut('regel.005'))
+sd3=[ut('sddp.'+x) for x in('0015','005','015')];linje('Fitted to the SDDP',3,runder('abl_ev_sddp.015.log','abl_ev_sddp'),max(sd3));linje('stage 1',5,runder('direkte_evv.log','t60_w28L'),[P['nett/ev/t60_w28dirv_s*.npy']['froe'+x][0] and np.mean(P['nett/ev/t60_w28dirv_s*.npy']['froe'+x]) for x in('71','73')])
+q=G('dom_n16_d3_fin.log');hent=lambda n:[float(re.search('froe %s nett/%s_s\\*\\.npy +snitt ([+-][\\d.]+)'%(x,n),q)[1]) for x in('71','73')];ab=ab[-2:]
+linje('Fitted to the SDDP',3,runder('abl_16x3_60r.log','abl_16x3_sddp'),hent('direkte_kas16x3_abl_sddp60r'));linje('stages 1 and 2',5,runder('direkte_16x3v.log','b_n16_d3'),hent('direkte_kas16x3_v'))
+# reservoir and cascade parameters
+s=J(R.parent/'data_ekte/sirakvina.json')
+for k,l in enumerate(rader('tab:res')[1:]): har('%.0f & '%s['kal']['vol'][k]+' & '.join('%.4f'%s[q][k] for q in('C','w','ubar','hk','eps')),l,'reservoir %d'%k)
+g=lambda p:(R.parent/p).read_text(encoding='utf-8');y=g('floquet/system.py');z=g('fp_gpuk.py');tc=tabell('tab:casc')
+for a,b in[('1.6, 1.0, 2.2, 0.8 & 0.30, 0.45, 0.25, 0.35','mountain_r = [1.6, 1.0, 2.2, 0.8]'),('0.9, 0.45 & 0.5, 0.85','amp.append(0.9 if m else 0.5)'),('0.1 & 0.5','(0.1 if k == "mountain" else 0.5)'),('$3f_i$ & $2f_i$','(3.0 if k == "mountain" else 2.0)'),('0.3\\cos2\\pi t','mu_amp: float = 0.3'),('\\gamma=0.5','gamma: float = 0.5'),('\\rho=0.05','rho: float = 0.05')]: har(a,tc,a);har(b,y,'SOURCE '+b)
+har('FAK=[(12.,1.5,.4,1.,0.),(1.,.2*math.sqrt(2),0.,1.,0.),(6.,.15*math.sqrt(12),0.,0.,1.),(3.,.15*math.sqrt(6),0.,1.,0.)',z,'SOURCE price factors');har('eps=[.2/c for c in cum],nu=[.12*v for v in w]',z,'SOURCE eps, nu')
+for a in('& 12 & $1.5\\,(1+0.4\\cos2\\pi t)','& 1 & $0.2\\sqrt2$','& 6 & $0.15\\sqrt{12}$','& 3 & $0.15\\sqrt6$'): har(a,tc,'price factor')
 # pilot
 w=lambda kn,ds,t:[-min(J(D/f'skal_{kn}_d{d}.json')['dv'][t]) for d in ds];x=w('kas',(1,2,4,8),'20');har('between %.3f and %.3f'%(min(x),max(x)),T,'pilot cascade');assert round(max(w('par',range(1,9),'5')),2)<=.02
 # Sira-Kvina parameters

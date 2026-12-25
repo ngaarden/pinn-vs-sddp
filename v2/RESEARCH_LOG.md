@@ -55,3 +55,8 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Euro:** +0,083 % (W1–W3) av samlet SDDP-verdi (20,017 enheter × 5559 GWh × 50 EUR/MWh = 5564 mill. EUR) er 4,6 mill. EUR nåverdi over 20 år. Foreslåtte +0,086 % / 4,85 mill. er ikke brukt: 0,086 er ett utvalgt nett (eW1), og beløpet lot seg ikke gjenskape (0,086 % gir 4,8).
 - **Modellfeil:** forspranget vokser til 0,12–0,19 % i fire av seks verdener, er likt ved roligere priser (0,080) og faller ved 20 % mindre tilsig (0,039). Alle tre står i artikkelen.
 - **Kjernen:** vannverdifeil vektet med M er løftet frem i sammendrag, introduksjon, 3.4 og konklusjon. Det står fortsatt at byggeklossene er kjent.
+
+## 2026-12-25: rettet M-setning, og tre ting hentet inn i artikkelen (ingen kjøringer)
+- **Rettet feil:** «en feil koster ingenting når turbinen går for fullt» gjaldt ikke generelt. Vannverdien styrer også tappingen fra magasinet ovenfor. På tilfeldige tilstander koster feilen i 72 % av tilfellene når tappingen ovenfor kan endres, og 0 % ellers (`report/sjekk_formler.py`, punkt 5).
+- **Nytt:** figur med alle treningsfrø i den låste testen, tabell over startnett før inntektsfinpuss, tabeller med magasin- og kaskadeparametere.
+- **Presisert:** tilfeldig start og enkel regel fikk 60 runder finpuss på Sira–Kvina (ett nett hver), PINN og SDDP-start fikk 20. Sto ikke tydelig før. Kilde: `natt/ev/ko_abl*.sh` og treningsloggene.

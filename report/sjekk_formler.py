@@ -1,6 +1,7 @@
 """Checks the formulas of Appendix B against the release routine fp_vegg.h on random states (double precision, CPU, a few seconds, needs g++).
  1 constraints and the closed-form split between turbine and bypass   2 the KKT system, with the shadow price measured as a derivative of the optimal value
- 3 the branch rule for L_t used in training, against that shadow price     4 the second-order loss 1/2 e'Me"""
+ 3 the branch rule for L_t used in training, against that shadow price     4 the second-order loss 1/2 e'Me
+ 5 a turbine at capacity does not make a price error free: the reservoir above may react"""
 import ctypes as C,subprocess,tempfile
 from pathlib import Path
 import numpy as np
@@ -32,3 +33,5 @@ for s in(.02,.002):
     E=r.normal(size=(N,4))*s;o2,u2=los(p+E);tap=g0-G(None,o2,u2,p);M=np.zeros((N,4,4))
     for j in range(4): d=np.zeros(4);d[j]=1e-5;M[:,:,j]=-(nt(los(p+d)[0])-nt(los(p-d)[0]))/2e-5
     k2=.5*np.einsum('ni,nij,nj->n',E,M,E);j=k2>1e-12;print('4 price error of size %.3f: total loss / total of 1/2 eMe = %.4f, median ratio %.6f, smallest loss %.0e'%(s,tap.sum()/k2.sum(),np.median(tap[j]/k2[j]),tap.min()))
+kap=(u>=ub-t)&(b<=t)&(z>l+1e-6)&(z<m-1e-6);v2=np.einsum('nii->ni',M)>1e-6;ovf=np.c_[np.zeros(N,bool),((u<ub-t)|(b>t))[:,:-1]&(o[:,:-1]>t)]
+print('5 turbine at capacity, no bypass, off the walls: a price error still costs in %.0f %% of cases when the release above can move, %.0f %% when it cannot'%(100*v2[kap&ovf].mean(),100*v2[kap&~ovf].mean()))

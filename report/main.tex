@@ -24,7 +24,7 @@
 \begin{abstract}
 \noindent
 A hydropower producer must decide every day whether to use water now or save it. Stochastic dual dynamic programming (SDDP) is the standard tool for this problem. We ask whether a physics-informed neural network (PINN) that solves the periodic Hamilton--Jacobi--Bellman (HJB) equation can deliver equally good water values with less computation.
-A plain PINN minimises the error in an equation for the value function. Operation, however, depends on the water values, and an error there costs money only where it changes production. After Gauss--Newton training from random weights and refinement on the discrete Bellman equation, we therefore train the water values directly, with each error weighted by its economic cost.
+A plain PINN minimises the error in an equation for the value function. Operation, however, depends on the water values, and an error there costs money only where it changes the releases. After Gauss--Newton training from random weights and refinement on the discrete Bellman equation, we therefore train the water values directly, with each error weighted by its economic cost.
 We compare the method with our own tuned C++ SDDP on a model of the Norwegian Sira--Kvina system and on synthetic cascades with up to 32 reservoirs. All policies face the same simulator and random paths.
 In a final test on locked seeds, run once, the first version of the method was better than SDDP on six of seven systems, by 0.01 to 0.09\pct, and tied on the seventh.
 On the same four CPU cores, the network passed the Sira--Kvina SDDP policy of 220 minutes after 5 minutes of training.
@@ -45,7 +45,7 @@ This paper studies an alternative. We represent the value function by one small 
 
 \paragraph{Why small percentages matter.} In large-scale hydropower, hundredths of a per cent are real money. The Sira--Kvina model produces 5559~GWh per year. At an illustrative price of 50~EUR/MWh, 0.01\pct{} of its total discounted value is about 0.56~million~EUR. This is modelled value, not realised income.
 
-\paragraph{The central idea.} A standard PINN minimises the squared error in the HJB equation for the value function $V$. Operation is governed by something else: the water value $p$, and how strongly production reacts to it. If $M$ is the sensitivity of net outflow to the water value, an error $e$ in the water value costs $\tfrac12e^\top Me$. The error is expensive where production reacts and free where a limit decides. Our last training stage uses this economic measure in place of the equation error. It joins the physics of the reservoirs to the economics of the decision, and is more than a faster way to solve the same equation.
+\paragraph{The central idea.} A standard PINN minimises the squared error in the HJB equation for the value function $V$. Operation is governed by something else: the water value $p$, and how strongly the releases react to it. If $M$ is the sensitivity of net outflow to the water value, an error $e$ in the water value costs $\tfrac12e^\top Me$. The error is expensive where releases react strongly, and free where no release reacts at all. Our last training stage uses this economic measure in place of the equation error. It joins the physics of the reservoirs to the economics of the decision, and is more than a faster way to solve the same equation.
 
 \paragraph{Contributions.} We make three.
 \begin{enumerate}
@@ -106,7 +106,7 @@ Every year looks alike, so $V(t+1,x,S)=V(t,x,S)$ and no terminal condition is ne
 
 \subsection{The Sira--Kvina model}
 
-Our main case is the main river line of the Sira--Kvina system in southern Norway: four reservoirs in one chain with volumes of 1398, 353, 70 and 161 million~m$^3$, a mean inflow of 5783 million~m$^3$ per year and a mean production of 5559~GWh per year. The model is stylised and is not the producer's own (\cref{sec:limits}).
+Our main case is the main river line of the Sira--Kvina system in southern Norway: four reservoirs in one chain with volumes of 1398, 353, 70 and 161 million~m$^3$, a mean inflow of 5783 million~m$^3$ per year and a mean production of 5559~GWh per year. The model is stylised and is not the producer's own (\cref{sec:limits}). The parameters are listed in \cref{tab:par,tab:res}.
 
 \paragraph{Inflow.} Inflow is a seasonal curve multiplied by a weather factor:
 \begin{equation}\label{eq:inflow}
@@ -123,7 +123,7 @@ The exponential keeps inflow positive, and $v$ is the stationary variance of $y$
 
 \subsection{Synthetic cascades}
 
-To test scaling we use synthetic cascades with $n=4$, 8, 16 and 32 reservoirs, built from rivers of four reservoirs that share one power market. They have 1, 3 or 4 price factors. These systems are designed for testing. Neither the reservoirs nor the extra price factors are calibrated to real assets.
+To test scaling we use synthetic cascades with $n=4$, 8, 16 and 32 reservoirs, built from rivers of four reservoirs that share one power market. They have 1, 3 or 4 price factors. These systems are designed for testing. Neither the reservoirs nor the extra price factors are calibrated to real assets. \Cref{tab:casc} lists the parameters.
 
 \section{Method}\label{sec:method}
 
@@ -193,11 +193,11 @@ g_t=d_t+\beta\,F_{t+1}^\top g_{t+1},
 \end{equation}
 computed backwards along each simulated path. In the synthetic cascades, head effects and reservoir noise add further terms, given in \cref{app:adjoint}. On Sira--Kvina the memory of this recursion was also shortened slightly for some networks to limit noise.
 
-\paragraph{What an error costs.} A wrong water value matters only if it changes production. The matrix
+\paragraph{What an error costs.} A wrong water value matters only if it changes a release. The matrix
 \begin{equation}\label{eq:M}
 M_t=-\frac{\partial(\text{net outflow})}{\partial p_t}
 \end{equation}
-measures that response. It is the \emph{economic sensitivity matrix}, called $M_E$ in the code repository. To second order, a price error $e$ costs $\tfrac12e^\top M_te$ (derived in \cref{app:adjoint}). An error made while the turbine runs at full capacity costs nothing. The derivative of expected income $J$ with respect to the weights is
+measures that response. It is the \emph{economic sensitivity matrix}, called $M_E$ in the code repository. To second order, a price error $e$ costs $\tfrac12e^\top M_te$ (derived in \cref{app:adjoint}). An error costs nothing if no release reacts to it. A turbine at full capacity is not enough for that, because the water value of a reservoir also guides the release from the reservoir above. The derivative of expected income $J$ with respect to the weights is
 \begin{equation}\label{eq:grad}
 \frac{\partial J}{\partial\theta}=\E\sum_t\beta^t h\,\Bigl(\frac{\partial p_t}{\partial\theta}\Bigr)^{\!\top}M_t\,g_t .
 \end{equation}
@@ -273,7 +273,7 @@ Seeds & Role & Status\\
 
 \subsection{Locked final test (v1)}
 
-\Cref{tab:locked} shows the main result. Version 1 is better than tuned SDDP on six of seven systems. With 32 reservoirs the result is a tie, because one of the five networks was damaged in stage 2 and ended at $-0.07\pct$.
+\Cref{tab:locked} shows the main result. Version 1 is better than tuned SDDP on six of seven systems. With 32 reservoirs the result is a tie, because one of the five networks was damaged in stage 2 and ended at $-0.07\pct$. \Cref{fig:locked} shows every network before and after its last training step.
 
 \begin{table}[t]
 \centering\small
@@ -294,6 +294,11 @@ Cascade, $n=16$ & 4 & 3,612 & $-0.214$ & $+0.093$ & $+0.091$ & 0.005 & PINN\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.85\linewidth]{fig/fig_locked_test.pdf}
+\caption{Locked final test, every training seed. Open markers are single networks (average of seeds 101 and 103), filled markers are means with two standard errors. ``Before'' is stage 1 for Sira--Kvina and the single-factor cascades, and the discrete Bellman step for the two cascades with 3 and 4 factors. ``After'' is the v1 variant in \cref{tab:locked}.}\label{fig:locked}
+\end{figure}
 
 \paragraph{Refinement is necessary.} Networks from stage 1 alone are ahead on Sira--Kvina ($+0.025\pct$) but behind SDDP on all four single-factor cascades, by 0.030 to 0.056\pct. When these networks receive the same type of 11-parameter correction as SDDP, they are ahead on all four, by 0.010 to 0.025\pct. With 16 reservoirs and 3 or 4 factors, the discrete Bellman step alone gives a tie ($+0.002$ and $+0.004\pct$ on seed 101). The lead there comes from the income polish.
 
@@ -394,7 +399,7 @@ For the single-factor synthetic systems we have older, continuous-time bounds fo
 \subsection{Negative findings}
 
 \begin{itemize}
-\item \textbf{Polish alone is not enough.} With the same income polish on Sira--Kvina, a random start ended at $-13.8\pct$, a simple rule at $-2.45\pct$, a network fitted to the SDDP value function at $-0.03\pct$, and the PINN start at $+0.057\pct$ (seed 71, against SDDP at 6605 seconds). With 16 reservoirs and three factors, the SDDP start reached only $+0.006\pct$ after three times as many rounds, against $+0.073\pct$. The PINN training is essential.
+\item \textbf{Polish alone is not enough.} We applied the same type of income polish to networks that had never seen the HJB equation (\cref{tab:abl}). On Sira--Kvina, a random start ended at $-13.8\pct$ and a simple rule at $-2.45\pct$, both after three times as many rounds as the PINN start. A network fitted to the SDDP value function ended at $-0.03\pct$, and the PINN start at $+0.057\pct$. With 16 reservoirs and three factors, the SDDP start reached $+0.006\pct$ after three times as many rounds, against $+0.073\pct$. Within these budgets, polish did not replace the PINN training.
 \item \textbf{A small residual can mislead.} Networks trained on states from the simple starting rule had a very small residual and still lost 0.65\pct{} in value.
 \item \textbf{Policy iteration} lost 7 to 13\pct{} with 16 reservoirs. Rolling back after instabilities gave false solutions in three of five cases. River-based coordinates gave no gain. A weaker time damping ($\tau=1$) lost 0.075\pct.
 \item \textbf{Mixing policies did not pay.} A mixture chosen from 68 candidate policies gained 0.0063\pct{} over the best single v1 network, the same as mixing only the five v1 networks. SDDP received zero weight.
@@ -416,7 +421,7 @@ A small neural network, trained from random weights on the periodic HJB equation
 
 \clearpage
 \appendix
-\section{Additional results}
+\section{Additional results and parameters}
 
 \begin{table}[!ht]
 \centering\small
@@ -470,6 +475,25 @@ PINN, stage 1 & 300 & $+0.016$ & $+0.016$ & $+0.018$ & $+0.018$\\
 
 \begin{table}[!ht]
 \centering\small
+\caption{Is the PINN training needed? Gain over tuned SDDP (\%) after income polish from different starting networks, control seeds 71 and 73. The reference is SDDP after 6605~s on Sira--Kvina and 3604~s on the cascade. For the simple rule and the SDDP start on Sira--Kvina, the best of three step sizes is shown. The random and simple-rule starts are single networks.}\label{tab:abl}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+System & Starting network & Networks & Rounds & Seed 71 & Seed 73\\
+\midrule
+Sira--Kvina & Random weights & 1 & 60 & $-13.848$ & $-13.810$\\
+ & Fitted to a simple rule & 1 & 60 & $-2.446$ & $-2.453$\\
+ & Fitted to the SDDP value function & 3 & 20 & $-0.029$ & $-0.030$\\
+ & HJB-PINN, stage 1 & 5 & 20 & $+0.057$ & $+0.056$\\
+\addlinespace
+Cascade, $n=16$, 3 factors & Fitted to the SDDP value function & 3 & 60 & $+0.006$ & $+0.005$\\
+ & HJB-PINN, stages 1 and 2 & 5 & 20 & $+0.073$ & $+0.078$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
 \caption{Parameters of the Sira--Kvina model. Rates are per year. The price is normalised to a mean near one, and volumes to the annual flow.}\label{tab:par}
 \begin{tabular}{@{}llr@{}}
 \toprule
@@ -481,6 +505,46 @@ Weather factor: reversion, volatility, variance & $a_y,\sigma_y,v$ & 33.57, 5.01
 Seasonal price amplitude & & 0.109\\
 Own price effect & $\gamma$ & 0.025\\
 Discount rate & $\rho$ & 0.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Reservoirs in the Sira--Kvina model, from the top of the chain to the bottom. The capacity $C_i$, the turbine limit $\bar u_i$ and the share $w_i$ of natural inflow are relative to the annual flow of 5783~million~m$^3$. Volumes are in million~m$^3$.}\label{tab:res}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Reservoir (station) & Volume & $C_i$ & $w_i$ & $\bar u_i$ & $h_i$ & $\varepsilon_i$\\
+\midrule
+Svartevatn (Duge) & 1398 & 0.2417 & 0.0828 & 0.5452 & 0.5773 & 0.1059\\
+Tj{\o}rhom & 353 & 0.0610 & 0.1949 & 0.4916 & 0.3849 & 0.0783\\
+Tonstad & 70 & 0.0121 & 0.3893 & 1.3819 & 1.0943 & 0.0792\\
+{\AA}na-Sira & 161 & 0.0278 & 0.3330 & 2.0484 & 0.1155 & 0.0056\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Parameters of the synthetic cascades. Mountain and coastal reservoirs alternate along each river of four. $w_i$ is the share of natural inflow, and $f_i$ is the sum of these shares from the top of the river down to reservoir $i$. The shares are scaled so that the $f_i$ sum to one. Rates are per year.}\label{tab:casc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Mountain & Coastal\\
+\midrule
+Capacity $C_i/w_i$ (years), repeating & 1.6, 1.0, 2.2, 0.8 & 0.30, 0.45, 0.25, 0.35\\
+Turbine limit $\bar u_i$ & $3f_i$ & $2f_i$\\
+Head coefficient $\eta_i$ & 0.1 & 0.5\\
+Inflow: seasonal amplitude, time of peak & 0.9, 0.45 & 0.5, 0.85\\
+\midrule
+Both types & \multicolumn{2}{l}{$\varepsilon_i=0.2/f_i$, $\nu_i=0.12\,w_i$, $\gamma=0.5$, $\rho=0.05$, $\mu(t)=1+0.3\cos2\pi t$}\\
+\midrule
+Price factor & Reversion $a_k$ & Volatility $\sigma_k(t)$\\
+\midrule
+1. Short-term & 12 & $1.5\,(1+0.4\cos2\pi t)$\\
+2. Long-term level & 1 & $0.2\sqrt2$\\
+3. Zone difference & 6 & $0.15\sqrt{12}$\\
+4. Fuel and CO$_2$ & 3 & $0.15\sqrt6$\\
 \bottomrule
 \end{tabular}
 \end{table}
