@@ -24,11 +24,11 @@
 \begin{abstract}
 \noindent
 A hydropower producer must decide every day whether to use water now or save it. Stochastic dual dynamic programming (SDDP) is the standard tool for this problem. We ask whether a physics-informed neural network (PINN) that solves the periodic Hamilton--Jacobi--Bellman (HJB) equation can deliver equally good water values with less computation.
-The network starts from random weights and is trained by Gauss--Newton steps. It is then refined on the discrete Bellman equation, and finally by an adjoint step that weights each price error by its economic cost.
-We compare it with our own tuned C++ SDDP on a model of the Norwegian Sira--Kvina system and on synthetic cascades with up to 32 reservoirs. All policies face the same simulator, the same random paths and the same value of leftover water.
+A plain PINN minimises the error in an equation for the value function. Operation, however, depends on the water values, and an error there costs money only where it changes production. After Gauss--Newton training from random weights and refinement on the discrete Bellman equation, we therefore train the water values directly, with each error weighted by its economic cost.
+We compare the method with our own tuned C++ SDDP on a model of the Norwegian Sira--Kvina system and on synthetic cascades with up to 32 reservoirs. All policies face the same simulator and random paths.
 In a final test on locked seeds, run once, the first version of the method was better than SDDP on six of seven systems, by 0.01 to 0.09\pct, and tied on the seventh.
 On the same four CPU cores, the network passed the Sira--Kvina SDDP policy of 220 minutes after 5 minutes of training.
-With adjoint training the margin grew to between 0.05 and 0.18\pct{} on separate control seeds, and all five training seeds were ahead on every cascade.
+With this adjoint training the margin was 0.05 to 0.18\pct{} on separate control seeds. In six altered versions of the Sira--Kvina model the networks stayed ahead without retraining, by 0.12 to 0.19\pct{} in four of them and by less in a drier or calmer world.
 A statistical dual bound places one refined Sira--Kvina policy at most 0.16\pct{} (standard error 0.016) below the optimum of a two-year problem.
 The margins are small, and SDDP was not fully converged on the largest systems. We therefore claim comparable or slightly better policies at much lower computing time, not a decisive gain in income.
 \end{abstract}
@@ -41,10 +41,16 @@ Computing them is hard because the reservoirs are coupled, inflow and prices are
 
 This paper studies an alternative. We represent the value function by one small neural network and train it to satisfy the HJB equation, in the spirit of physics-informed neural networks \citep{raissi2019}. The network needs no price grid and gives water values at any state by differentiation.
 
-\paragraph{What we claim.} The question is not whether a neural network ``beats'' SDDP in income. Both methods approach the same optimum, and the differences we measure are at most a few tenths of a per cent. The practical question is how much computation a good policy costs. We make three contributions.
+\paragraph{What we claim.} The question is not whether a neural network ``beats'' SDDP in income. Both methods approach the same optimum, and the differences we measure are at most a few tenths of a per cent. The practical question is how much computation a good policy costs.
+
+\paragraph{Why small percentages matter.} In large-scale hydropower, hundredths of a per cent are real money. The Sira--Kvina model produces 5559~GWh per year. At an illustrative price of 50~EUR/MWh, 0.01\pct{} of its total discounted value is about 0.56~million~EUR. This is modelled value, not realised income.
+
+\paragraph{The central idea.} A standard PINN minimises the squared error in the HJB equation for the value function $V$. Operation is governed by something else: the water value $p$, and how strongly production reacts to it. If $M$ is the sensitivity of net outflow to the water value, an error $e$ in the water value costs $\tfrac12e^\top Me$. The error is expensive where production reacts and free where a limit decides. Our last training stage uses this economic measure in place of the equation error. It joins the physics of the reservoirs to the economics of the decision, and is more than a faster way to solve the same equation.
+
+\paragraph{Contributions.} We make three.
 \begin{enumerate}
 \item \textbf{A controlled comparison.} We compare an HJB-PINN with a tuned periodic SDDP on systems with 4 to 32 reservoirs, using paired paths, five training seeds, rules written in advance and a locked final test. To our knowledge this is the first such comparison on cascades of this size.
-\item \textbf{A training recipe that works, and an account of why.} A network trained on the continuous-time equation alone loses to SDDP on every single-factor cascade. We show which steps close the gap and which did not help.
+\item \textbf{A training recipe that works, and an account of why.} A network trained on the continuous-time equation alone loses to SDDP on every single-factor cascade. We show which steps close the gap, including training on water values weighted by economic sensitivity, and which did not help.
 \item \textbf{An estimate of what remains.} Information relaxation gives a statistical upper bound on the income that any policy could still gain.
 \end{enumerate}
 
@@ -173,7 +179,7 @@ For Sira--Kvina and the cascades with 3 or 4 price factors, v1 also uses a rando
 
 \subsection{Stage 3: adjoint training of water values}\label{sec:adjoint}
 
-A small residual in \eqref{eq:hjb} does not guarantee good decisions, because decisions depend on the water values and not on $V$ itself. Stage 3 therefore works on the water values.
+This stage is the core of the method. Stage 1 minimises the squared error in \eqref{eq:hjb}, an equation for $V$. A small residual there does not guarantee good decisions, because decisions depend on the water values and not on $V$ itself. Nor are all errors in the water values equally important. Stage 3 therefore works on the water values and measures their errors in lost income.
 
 \paragraph{The optimality condition.} If the policy is optimal, water has the same value today as it is expected to have tomorrow, after discounting. Otherwise it would pay to move some. Let $p_t$ be the vector of water values that the policy uses at step $t$, let $L_t$ be the marginal value of water at the start of the step under the resulting decision, and let $\beta=e^{-\rho h}$. The one-step error is
 \begin{equation}\label{eq:d}
@@ -321,6 +327,8 @@ This pilot has clear limits. Factors 5 to 8 are not calibrated, only $n=4$ was t
 
 \Cref{fig:v2,tab:v2} show the effect of stage 3. The margin over SDDP grows on every system, and the spread between training seeds shrinks sharply. On all four cascades, all five networks are ahead of SDDP on both seeds. The weak network with 32 reservoirs has recovered.
 
+\paragraph{What the percentages mean in money.} On Sira--Kvina the gain of $+0.083\pct$ over SDDP after 220 minutes corresponds to about 4.6~million~EUR in present value over the 20 simulated years, at an illustrative mean price of 50~EUR/MWh and the model's discount rate of 5\pct. The percentage is taken of the total SDDP value, which includes the water left at the end. This is modelled value under the model's own assumptions, not realised income.
+
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{fig/fig_adjoint_scaling.pdf}
 \caption{Adjoint training on control seeds 89 and 97. Open circles are single training seeds, filled symbols are means with 95\pct{} intervals. (a) On Sira--Kvina, ``before'' shows five networks of width 28 and ``after'' three networks of width 56. (b) The margin for 32 reservoirs and four factors shrinks as SDDP is given more time.}\label{fig:v2}
@@ -348,7 +356,7 @@ Cascade, $n=32$ & 4 & $-0.181\pm0.110$ & $+0.179\pm0.008$ & 8 min & 121 min\\
 
 \subsection{Wrong models and real history}
 
-A policy will always be used in a world that differs from its model. We therefore simulated the policies, without retraining, in six altered versions of the Sira--Kvina model (\cref{fig:robust}). The adjoint-trained networks are ahead of SDDP in all six, by between $+0.039\pct$ with 20\pct{} less inflow and $+0.189\pct$ with doubled weather variability. SDDP was not retrained either. The numbers are in \cref{tab:robust}.
+A policy will always be used in a world that differs from its model. We therefore simulated the policies, without retraining, in six altered versions of the Sira--Kvina model (\cref{fig:robust}). The adjoint-trained networks are ahead of SDDP in all six. The lead grows from $+0.083\pct$ in the calibrated model to between $+0.119$ and $+0.189\pct$ in four of them: larger price swings, doubled weather variability, more inflow and earlier inflow. It stays about the same with calmer prices ($+0.080\pct$) and shrinks with 20\pct{} less inflow ($+0.039\pct$). SDDP was not retrained either. The numbers are in \cref{tab:robust}.
 
 \begin{figure}[t]
 \centering\includegraphics[width=.8\linewidth]{fig/fig_model_error.pdf}
@@ -399,7 +407,7 @@ The most urgent step is to strengthen the baseline further, with quantised price
 
 \section{Conclusion}
 
-A small neural network, trained from random weights on the periodic HJB equation and refined where price errors cost money, produces water values that match or slightly exceed those of a carefully tuned SDDP. On Sira--Kvina it reached that level in 5 minutes on the same four CPU cores that SDDP used for 220. The approach carried over to 32 coupled reservoirs with four price factors. The gain in income is small, and part of it may disappear against a stronger SDDP. The saving in computing time is the more robust result.
+A small neural network, trained from random weights on the periodic HJB equation and refined where price errors cost money, produces water values that match or slightly exceed those of a carefully tuned SDDP. On Sira--Kvina it reached that level in 5 minutes on the same four CPU cores that SDDP used for 220. The approach carried over to 32 coupled reservoirs with four price factors. What made the difference on the hardest systems was to train the water values themselves, weighted by what their errors cost. On Sira--Kvina the lead held in all six altered models and grew to 0.12 to 0.19\pct{} in four of them. On observed data for 2021--2025 it was $+1.01\pm0.81\pct$, but five years and one price history cannot settle the matter. The gain in income is small, and part of it may disappear against a stronger SDDP. The saving in computing time is the more robust result.
 
 \paragraph{Code and data.} Code, frozen networks, raw results, checksums and the plans written before each test are available at \url{https://github.com/PinnSpace/pinn-vs-sddp}. The locked test corresponds to the tag \texttt{v1-frozen} (commit \texttt{a26b041}). Version 2 and this paper are on the branch \texttt{v2-matte}. The figures are generated from stored raw data by \texttt{report/lag\_figurer.py}. The SDDP cut files are too large for the repository and must be recomputed.
 

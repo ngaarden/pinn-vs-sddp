@@ -50,3 +50,8 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - Nytt tillegg i `report/main.tex`: HJB-operator og periodisk løsning, nettinnganger og KKT for veggproblemet, andreordens tap og adjungert rekursjon, kontroller mot fasit. Hovedteksten har bare fått kryssreferanser. Ingen nye simuleringer.
 - `report/sjekk_formler.py` kontrollerer formlene mot `fp_vegg.h` på 100 000 tilfeldige tilstander: delingen turbin/forbitapping til 1e-14, KKT til 1e-8, tap mot ½eᵀMe innen 0,1 % ved prisfeil 0,002.
 - **Funn:** regelen koden bruker for L_t ved aktive vegger er ikke alltid den eksakte skyggeprisen. Den avviker i ca. 3 % av de (kunstig vegg-tunge) testtilstandene, bare når o=0 eller u=ū med b=0. Hvor ofte det skjer på ekte baner er ikke målt. Det påvirker bare treningsretningen, ikke målte verdier. Står i Appendix B.
+
+## 2026-12-25: justert vinkling i artikkelen (ingen kjøringer)
+- **Euro:** +0,083 % (W1–W3) av samlet SDDP-verdi (20,017 enheter × 5559 GWh × 50 EUR/MWh = 5564 mill. EUR) er 4,6 mill. EUR nåverdi over 20 år. Foreslåtte +0,086 % / 4,85 mill. er ikke brukt: 0,086 er ett utvalgt nett (eW1), og beløpet lot seg ikke gjenskape (0,086 % gir 4,8).
+- **Modellfeil:** forspranget vokser til 0,12–0,19 % i fire av seks verdener, er likt ved roligere priser (0,080) og faller ved 20 % mindre tilsig (0,039). Alle tre står i artikkelen.
+- **Kjernen:** vannverdifeil vektet med M er løftet frem i sammendrag, introduksjon, 3.4 og konklusjon. Det står fortsatt at byggeklossene er kjent.

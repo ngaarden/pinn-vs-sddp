@@ -45,6 +45,11 @@ r=robust();rr=rader('tab:robust')[1:]
 for e,l in zip(J(V/'robust.json')['sim'],rr): har(' & '.join(pm(*ki(r(e['test'],N_))) for N_ in(V1,VS,VW)),l,e['test'])
 for h in J(V/'robust.json')['hist']:
     for N_ in(V1,VW): q=[h['res'][n] for n in N_];har('$%+.2f\\pm%.2f'%(np.mean([z['ekte'] for z in q]),np.mean([z['ki_aar'] for z in q])),T,h['periode'])
+# money (50 EUR/MWh is an illustrative price, one model unit is a year's energy at the mean price) and the range over altered models
+q=J(V/'robust.json')['sim'][0]['froe'];tot=np.mean([z['sddp'] for z in q.values()])*J(R.parent/'data_ekte/sirakvina.json')['E_GWh']*50e3/1e6
+har('about %.1f~million~EUR in present value'%(tot*ki(r('kalibrert',VW))[0]/100),T,'gain in EUR');har('is about %.2f~million~EUR'%(tot*1e-4),T,'0.01 % in EUR')
+m={e['test']:ki(r(e['test'],VW))[0] for e in J(V/'robust.json')['sim']};c=m.pop('kalibrert');u=sorted(x for x in m.values() if x>1.2*c);assert len(m)==6 and len(u)==4 and min(m.values())>0
+har('between $+%.3f$ and $+%.3f'%(u[0],u[-1]),T,'range');har('by %.2f to %.2f{} in four of them'%(u[0],u[-1]),T,'range in abstract');har('grew to %.2f to %.2f{} in four'%(u[0],u[-1]),T,'range in conclusion');har('calmer prices ($+%.3f'%m['pris-sd x0,7'],T,'calm');har('less inflow ($+%.3f'%m['tilsig -20 %'],T,'dry')
 # pilot
 w=lambda kn,ds,t:[-min(J(D/f'skal_{kn}_d{d}.json')['dv'][t]) for d in ds];x=w('kas',(1,2,4,8),'20');har('between %.3f and %.3f'%(min(x),max(x)),T,'pilot cascade');assert round(max(w('par',range(1,9),'5')),2)<=.02
 # Sira-Kvina parameters
