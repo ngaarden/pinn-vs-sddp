@@ -89,7 +89,7 @@ Nei, ikke for n = 16 på frø 7. Startnettene over (`direkte`) brukte SDDP-kutt 
 | n = 16, 3 faktorer | +0,004 ± 0,019 | +0,110 ± 0,005 | **+0,110 ± 0,004** | +0,0005 ± 0,0012 |
 | n = 16, 4 faktorer | +0,006 ± 0,016 | +0,139 ± 0,007 | **+0,138 ± 0,008** | −0,0008 ± 0,0014 |
 
-Treningen tar da ca. 230 s per nett (60 + 60 + 110 s) i stedet for ca. 500 s. **Dette er utforskende:** frø 7 er også brukt til linjesøk i treningen, og resultatet er ikke kontrollert på friske frø.
+Treningen tar da ca. 230 s per nett (60 + 60 + 110 s) i stedet for ca. 500 s. **Dette er utforskende:** oppsettet ble valgt på frø 7, og resultatet er ikke kontrollert på friske frø.
 
 ### Tid per nett
 
