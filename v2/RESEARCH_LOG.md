@@ -45,3 +45,8 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Manglet i v1-notatet:** InFlow, MSNNP, Warin, Shapiro og Ding, Giuliani m.fl. (direkte policysøk).
 - **Adjungert trening:** prinsippet er kjent. TS-DDR beskriver også feilen med utelatt tilstandsavhengighet, som runde 1 hadde.
 - **Åpen svakhet:** SDDP har ikke fått kvantisert prisgitter, selv om `PRISFAKTOR_PLAN.md` krevde det.
+
+## 2026-12-25: Appendix B (matematiske detaljer) i artikkelen
+- Nytt tillegg i `report/main.tex`: HJB-operator og periodisk løsning, nettinnganger og KKT for veggproblemet, andreordens tap og adjungert rekursjon, kontroller mot fasit. Hovedteksten har bare fått kryssreferanser. Ingen nye simuleringer.
+- `report/sjekk_formler.py` kontrollerer formlene mot `fp_vegg.h` på 100 000 tilfeldige tilstander: delingen turbin/forbitapping til 1e-14, KKT til 1e-8, tap mot ½eᵀMe innen 0,1 % ved prisfeil 0,002.
+- **Funn:** regelen koden bruker for L_t ved aktive vegger er ikke alltid den eksakte skyggeprisen. Den avviker i ca. 3 % av de (kunstig vegg-tunge) testtilstandene, bare når o=0 eller u=ū med b=0. Hvor ofte det skjer på ekte baner er ikke målt. Det påvirker bare treningsretningen, ikke målte verdier. Står i Appendix B.

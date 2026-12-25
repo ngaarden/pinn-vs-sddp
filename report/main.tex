@@ -92,11 +92,11 @@ Holding water must earn the same return as money in the bank. That balance is th
 \begin{equation}\label{eq:hjb}
 \rho V=\partial_tV+\mathcal L_xV+\sum_iq_iW_i+\max_{(u,b)\in\mathcal A(S)}\Bigl\{r-\sum_i\bigl(W_i-W_{i+1}\bigr)o_i\Bigr\}.
 \end{equation}
-Here $\mathcal L_x$ collects the drift and variance terms of the random factors, and $W_{i+1}=0$ below the last reservoir in a chain. The set $\mathcal A(S)$ contains the releases that respect \eqref{eq:balance}, including the walls. The random term in the synthetic cascades adds a second derivative in each $S_i$.
+Here $\mathcal L_x$ collects the drift and variance terms of the random factors, and $W_{i+1}=0$ below the last reservoir in a chain. The set $\mathcal A(S)$ contains the releases that respect \eqref{eq:balance}, including the walls. The random term in the synthetic cascades adds a second derivative in each $S_i$. \Cref{app:hjb} writes out both operators.
 
 The maximisation has a simple reading. Water used in turbine $i$ earns income now, costs $W_i$ here, and gives back $W_{i+1}$ downstream.
 
-Every year looks alike, so $V(t+1,x,S)=V(t,x,S)$ and no terminal condition is needed. We build this into the network by letting time enter only through sines and cosines with a period of one year. The seasonal cycle then holds exactly, and no training effort is spent on it.
+Every year looks alike, so $V(t+1,x,S)=V(t,x,S)$ and no terminal condition is needed (\cref{app:hjb} sketches why there is exactly one such solution). We build this into the network by letting time enter only through sines and cosines with a period of one year. The seasonal cycle then holds exactly, and no training effort is spent on it.
 
 \subsection{The Sira--Kvina model}
 
@@ -137,7 +137,7 @@ Training has up to three stages (\cref{fig:pipeline}). Each stage starts from th
 
 \subsection{Stage 1: cold start on the HJB equation}\label{sec:stage1}
 
-The value function is a network $V_\theta$ with three hidden layers of 28 $\tanh$ units, which gives 2213 weights for Sira--Kvina and 4593 for the largest cascade. Its inputs are the seasonal sines and cosines, the random factors, the fillings, and two boundary features per reservoir that change rapidly near full and near empty.
+The value function is a network $V_\theta$ with three hidden layers of 28 $\tanh$ units, which gives 2213 weights for Sira--Kvina and 4593 for the largest cascade. Its inputs are the seasonal sines and cosines, the random factors, the fillings, and two boundary features per reservoir that change rapidly near full and near empty (listed in \cref{app:kkt}).
 
 \paragraph{Gauss--Newton.} Let $R(\theta)$ be the residual of \eqref{eq:hjb} at a batch of states. We want it to be zero everywhere. Gradient descent is slow on such problems, so we solve a small least-squares problem in each step:
 \begin{equation}\label{eq:gn}
@@ -159,7 +159,7 @@ $V_{\text{lag}}$ is a copy of the network that is refreshed every fourth step. W
 
 Every residual requires the best release for given water values, also when some reservoirs are full or empty. With one common market price this is a concave problem along each chain. A little more water sent downstream is worth less and less, so its marginal value is a decreasing, piecewise linear curve.
 
-We build these curves from the bottom of the chain to the top and read the optimal releases off on the way back, much like pulling a string tight between two walls. An outer search finds the market price that is consistent with total production. The result is exact up to rounding: the optimality conditions hold to $2.3\times10^{-14}$ on 200,000 test states, and all 300 cases checked against a general-purpose solver agree. The same routine is used in training and in the simulator.
+We build these curves from the bottom of the chain to the top and read the optimal releases off on the way back, much like pulling a string tight between two walls. An outer search finds the market price that is consistent with total production. The result is exact up to rounding: the optimality conditions hold to $2.3\times10^{-14}$ on 200,000 test states, and all 300 cases checked against a general-purpose solver agree. The same routine is used in training and in the simulator. \Cref{app:kkt} states the problem and its optimality conditions.
 
 \subsection{Stage 2: the discrete Bellman equation}\label{sec:stage2}
 
@@ -179,19 +179,19 @@ A small residual in \eqref{eq:hjb} does not guarantee good decisions, because de
 \begin{equation}\label{eq:d}
 d_t=\beta\,\E_t[L_{t+1}]-p_t .
 \end{equation}
-When a reservoir is full or empty, $L_t$ is set by the wall and not by $p_t$, which the computation takes into account.
+When a reservoir is full or empty, $L_t$ is set by the wall and not by $p_t$, which the computation takes into account (\cref{app:adjoint}).
 
 \paragraph{Carrying errors back in time.} Water saved by mistake today also changes later decisions. Let $F_t$ describe how a little extra water at the start of step $t$ changes storage at its end, under the current policy. The total error is
 \begin{equation}\label{eq:g}
 g_t=d_t+\beta\,F_{t+1}^\top g_{t+1},
 \end{equation}
-computed backwards along each simulated path. In the synthetic cascades, head effects and reservoir noise add further terms. On Sira--Kvina the memory of this recursion was also shortened slightly for some networks to limit noise.
+computed backwards along each simulated path. In the synthetic cascades, head effects and reservoir noise add further terms, given in \cref{app:adjoint}. On Sira--Kvina the memory of this recursion was also shortened slightly for some networks to limit noise.
 
 \paragraph{What an error costs.} A wrong water value matters only if it changes production. The matrix
 \begin{equation}\label{eq:M}
 M_t=-\frac{\partial(\text{net outflow})}{\partial p_t}
 \end{equation}
-measures that response. It is the \emph{economic sensitivity matrix}, called $M_E$ in the code repository. To second order, a price error $e$ costs $\tfrac12e^\top M_te$. An error made while the turbine runs at full capacity costs nothing. The derivative of expected income $J$ with respect to the weights is
+measures that response. It is the \emph{economic sensitivity matrix}, called $M_E$ in the code repository. To second order, a price error $e$ costs $\tfrac12e^\top M_te$ (derived in \cref{app:adjoint}). An error made while the turbine runs at full capacity costs nothing. The derivative of expected income $J$ with respect to the weights is
 \begin{equation}\label{eq:grad}
 \frac{\partial J}{\partial\theta}=\E\sum_t\beta^t h\,\Bigl(\frac{\partial p_t}{\partial\theta}\Bigr)^{\!\top}M_t\,g_t .
 \end{equation}
@@ -476,5 +476,106 @@ Discount rate & $\rho$ & 0.05\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\clearpage
+\section{Mathematical details}\label{app:math}
+\small
+
+\subsection{The HJB operator and the periodic solution}\label{app:hjb}
+
+\paragraph{The operator.} Each random factor is pulled back to zero and shaken by noise, and each effect gives one term:
+\begin{equation}\label{eq:Lx}
+\mathcal L_xV=\sum_k\Bigl(-a_kx_k\,\partial_{x_k}V+\tfrac12\sigma_k(t)^2\,\partial_{x_kx_k}V\Bigr).
+\end{equation}
+On Sira--Kvina the sum includes the weather factor $y$. On the synthetic cascades, random inflow adds the term $2(\nu_i/C_i)\sqrt{S_i(1-S_i)}\,dB_i$ to $dS_i$, and the right-hand side of \eqref{eq:hjb} gains
+\begin{equation}\label{eq:LS}
+\mathcal L_SV=\sum_i\frac{\nu_i^2}{2C_i^2}\,4S_i(1-S_i)\,\partial_{S_iS_i}V .
+\end{equation}
+This diffusion is degenerate: it vanishes at $S_i=0$ and $S_i=1$, so noise alone never pushes a reservoir through a wall. On Sira--Kvina $\nu_i=0$.
+
+\paragraph{Why there is exactly one periodic solution.} Income a year from now is discounted, so the influence of any guessed end value dies out. Let $T$ map an end value $\varphi$ to the best value one year earlier,
+\begin{equation}\label{eq:T}
+(T\varphi)(z)=\sup\,\E\Bigl[\int_0^1e^{-\rho s}r_s\,ds+e^{-\rho}\varphi(Z_1)\,\Big|\,Z_0=z\Bigr],\qquad Z=(x,S).
+\end{equation}
+Prices and inflow are unbounded, so we measure functions relative to a weight $w=1+\delta\Phi(x)$, where $\Phi$ dominates the running income (for example $|x|^2+e^{2y}$). Decisions do not affect the factors, which revert to zero, so $\E[\Phi(x_1)\mid x_0]\le\Phi(x_0)+K$ for a constant $K$. This gives $\|T\varphi-T\psi\|_w\le e^{-\rho}(1+\delta K)\,\|\varphi-\psi\|_w$, a contraction for small $\delta$. Banach's theorem then gives one fixed point. All coefficients have period one, so this fixed point gives the only solution in this growth class with $V(t+1,\cdot)=V(t,\cdot)$. The same argument applies to \eqref{eq:bellman}. This is a sketch: it takes for granted that the controlled process is well posed, and $V$ solves \eqref{eq:hjb} in the viscosity sense.
+
+\subsection{Network inputs and the release problem}\label{app:kkt}
+
+\paragraph{Inputs.} Water values bend sharply close to a wall, so the network is given functions that bend there too. The $4+d+3n$ inputs, with $d$ here counting all random factors, are
+\begin{equation}\label{eq:inputs}
+\begin{gathered}
+\cos2\pi t,\quad \sin2\pi t,\quad \cos4\pi t,\quad \sin4\pi t,\qquad \xi_k\ \ (k=1,\dots,d),\\
+2S_i-1,\qquad \exp\Bigl(\frac{S_i-1}{0.08}\Bigr),\qquad \exp\Bigl(-\frac{S_i}{0.08}\Bigr)\qquad(i=1,\dots,n),
+\end{gathered}
+\end{equation}
+where $\xi_k$ is factor $k$ rescaled to a common spread: $0.35\,x_k/s_k$ on Sira--Kvina and $x_ks_1/s_k$ on the cascades, with $s_k$ the standard deviation of factor $k$. This gives 19 inputs on Sira--Kvina and 104 on the largest cascade.
+
+\paragraph{The release problem.} For given water values $W$ the best release balances income now against water kept. Let $\delta_i$ be the zone price difference at reservoir $i$ (zero on Sira--Kvina) and $\varepsilon_i^b=\varepsilon_i/2$. The problem is
+\begin{equation}\label{eq:qp}
+\begin{aligned}
+\max_{u,b}\quad&PU-\tfrac\gamma2U^2+\sum_i\Bigl(\delta_ih_iu_i-\tfrac{\varepsilon_i}2u_i^2-\tfrac{\varepsilon_i^b}2b_i^2\Bigr)-\sum_iW_i\,(o_i-o_{i-1})\\
+\text{subject to}\quad&l_i\le o_i-o_{i-1}\le m_i,\qquad 0\le u_i\le\bar u_i,\qquad b_i\ge0 .
+\end{aligned}
+\end{equation}
+The walls enter through $l_i$ and $m_i$. For a step of length $h$ they are $l_i=q_i-(1-S_i)C_i/h$ and $m_i=q_i+S_iC_i/h$: the reservoir may end the step neither overfull nor below empty. In continuous time $l_i=q_i$ at a full reservoir, $m_i=q_i$ at an empty one, and otherwise there is no limit. In stage 3, $W$ is $p_t$: the mean of the network's water values at the start of the step and at its expected end.
+
+\paragraph{KKT conditions.} At the optimum no small change of any release pays. Let $\lambda=P-\gamma U$ be the marginal market price, $a_i=h_i(\lambda+\delta_i)$, and let $\mu_i^+,\mu_i^-\ge0$ be the multipliers of the limits $m_i$ and $l_i$. Define the \emph{shadow price} $\omega_i=W_i+\mu_i^+-\mu_i^-$, with $\omega=0$ below the last reservoir of a chain, and $c_i=\omega_i-\omega_{i+1}$. Then
+\begin{equation}\label{eq:kkt}
+\begin{aligned}
+&a_i-\varepsilon_iu_i-c_i\ \begin{cases}\le0,&u_i=0\\=0,&0<u_i<\bar u_i\\\ge0,&u_i=\bar u_i\end{cases}
+\qquad\quad
+-\varepsilon_i^bb_i-c_i\ \begin{cases}\le0,&b_i=0\\=0,&b_i>0\end{cases}\\[3pt]
+&\mu_i^+\,(m_i-o_i+o_{i-1})=0,\qquad \mu_i^-\,(o_i-o_{i-1}-l_i)=0 .
+\end{aligned}
+\end{equation}
+The objective is concave and the constraints are linear, so these conditions are also sufficient.
+
+\paragraph{Turbine or bypass.} Given $\lambda$ and a total release $o_i$, water goes where it earns the most at the margin. Setting $a_i-\varepsilon_iu_i=-\varepsilon_i^bb_i$ with $b_i=o_i-u_i$ gives the exact split
+\begin{equation}\label{eq:split}
+u_i=\min\Bigl\{\max\Bigl(\frac{a_i+\varepsilon_i^bo_i}{\varepsilon_i+\varepsilon_i^b},\,0\Bigr),\,o_i,\,\bar u_i\Bigr\},\qquad b_i=o_i-u_i .
+\end{equation}
+The resulting income $\varphi_i(o_i)$ is concave with a piecewise linear derivative. The chain is then solved from the bottom up by
+\begin{equation}\label{eq:dp}
+\Psi_i(y)=\max_{\max(0,\,y+l_i)\le o\le y+m_i}\bigl\{\varphi_i(o)-(W_i-W_{i+1})\,o+\Psi_{i+1}(o)\bigr\},
+\end{equation}
+where $y=o_{i-1}$ is the release arriving from above. The optimum is the unconstrained maximiser clipped to the interval. The outer search solves $\lambda+\gamma U(\lambda)=P$, which has one root because $U$ does not decrease in $\lambda$.
+
+\subsection{Economic loss and the adjoint recursion}\label{app:adjoint}
+
+\paragraph{Why the loss is of second order.} At the optimum, a small change of the decision has no first-order effect on income, so a price error costs only its square. Let $z_i=o_i-o_{i-1}$ be the net outflow, $\mathcal D$ the set of feasible releases, and
+\begin{equation}\label{eq:G}
+G(p)=\max_{\mathcal D}\{r-p^\top z\},\qquad \nabla G=-z(p),\qquad \nabla^2G=-\frac{\partial z}{\partial p}=M_t\succeq0 .
+\end{equation}
+The gradient is the envelope theorem, and $M_t$ is positive semidefinite because a maximum of linear functions of $p$ is convex. Suppose $p$ is the true water value and the policy uses $p+e$. It then earns $r(p+e)-p^\top z(p+e)=G(p+e)+e^\top z(p+e)$, and the loss per unit of time is
+\begin{equation}\label{eq:loss}
+G(p)-G(p+e)-e^\top z(p+e)=G(p)-G(p+e)+\nabla G(p+e)^\top e=\tfrac12e^\top M_te+o(\|e\|^2).
+\end{equation}
+The expansion holds away from the kinks of $z(p)$. If every release is fixed by a limit, $M_t=0$ and a small error is free. The gradient \eqref{eq:grad} follows in the same way. If the policy uses $p_t$ while water is worth $p_t+g_t$, a price change $\delta p$ changes income by $h\bigl(p_t-(p_t+g_t)\bigr)^\top\delta z=h\,g_t^\top M_t\,\delta p$.
+
+\paragraph{$L_t$ at active walls.} Extra water at the start of a step moves both limits $l_i$ and $m_i$, so its marginal value is the shadow price: $L_{t,i}=\omega_i$ from \eqref{eq:kkt}. If reservoir $i$ ends the step strictly between its walls, both multipliers are zero and $L_{t,i}=p_{t,i}$. If it ends at a wall, the code works from the bottom of the chain upwards:
+\begin{equation}\label{eq:Lrule}
+L_{t,i}=\begin{cases}
+a_i-\varepsilon_iu_i+L_{t,i+1},&0<u_i<\bar u_i\quad\text{(more water through the turbine)}\\
+L_{t,i+1}-\varepsilon_i^bb_i,&u_i\in\{0,\bar u_i\},\ b_i>0\quad\text{(more water past it)}\\
+p_{t,i},&o_i=0\\
+\min\bigl\{\max(p_{t,i},L_{t,i+1}),\,L_{t,i+1}+(a_i-\varepsilon_iu_i)^+\bigr\},&u_i=\bar u_i,\ b_i=0 .
+\end{cases}
+\end{equation}
+The first two lines are the KKT equalities and are exact, given $L_{t,i+1}$. In the last two the release sits at a kink, and the shadow price can be set by a reservoir further up the chain. There the rule is an approximation. It affects only the training direction, since all reported values come from simulation with the exact releases.
+
+\paragraph{$F_t$ at active walls.} Let $v_t$ be the stored volumes. Then $F_t=\partial\E[v_{t+1}]/\partial v_t$, including the policy's own reaction. Between the walls and without head effects, $F_t=I+hM_t\,\partial p_t/\partial v_t$. For a reservoir held at a wall, the row of $F_t$ is zero: an extra unit does not stay there but appears in the next reservoir downstream that has room, or leaves the system. The code computes $F_t$ by central differences through the release routine, which covers all these cases.
+
+\paragraph{Head and noise on the cascades.} A fuller reservoir gives more energy per unit of water. With $h_i(S)=1+\eta_i(S_i-\tfrac12)$, $L_{t,i}$ gains the term $(h/C_i)\,\eta_iu_i(\lambda+\delta_i)$. Noise moves the reservoir after the decision: from the planned filling $\bar S'$ it ends at $S'=\bar S'+\sigma(S)\zeta$, clipped to $[0,1]$, with $\sigma_i(S)=(2\nu_i/C_i)\sqrt{hS_i(1-S_i)}$ and $\zeta$ standard normal. Two diagonal matrices describe this step: $I_t=\partial S'/\partial\bar S'$, which is zero where water is clipped away, and $G_t=\partial S'/\partial S$ through $\sigma$ alone. Equations \eqref{eq:d}--\eqref{eq:g} become
+\begin{equation}\label{eq:noise}
+\begin{aligned}
+d_t&=\beta\,\E_t[I_tL_{t+1}]-p_t,\qquad& g_t&=d_t+\beta\,I_te_{t+1},\\
+n_t&=\beta\,\E_t[G_tL_{t+1}],& e_t&=n_t+F_t^\top g_t+\beta\,G_te_{t+1},
+\end{aligned}
+\end{equation}
+where $e_t$ is the error carried back to the start of step $t$. Without noise, $I_t$ is the identity and $G_t=0$, so $e_t=F_t^\top g_t$ and \eqref{eq:g} is recovered. Since $\sigma'$ is infinite at the walls, $I_t$ and $G_t$ are finite differences, and the elements of $F_t$, $G_t$ and the carried terms are capped to limit variance.
+
+\subsection{Checks against exact solutions}\label{app:exact}
+
+Where an exact or independent answer exists, we compared the Gauss--Newton solver with it; these are development tests. On a linear-quadratic cascade without walls or head effects, the exact solution follows from a Riccati equation. An early version of the solver had relative errors of 0.004\pct{} in water values and 0.007\pct{} in releases for $n=4$ (one training seed). For $n=8$ the errors were 0.012 and 0.008\pct{} in water values and 0.035 and 0.030\pct{} in releases (two seeds), after a first attempt had failed and the scaling and the starting rule had been changed. For one reservoir with hard walls and one price factor, a monotone finite-difference scheme gives $V=15.0819$ and 15.0892 at a fixed starting state with 321 and 641 points in $S$, which extrapolates to 15.0964. The policy of a network from stage 1 earns 15.0964 in simulation, and the upper bound \eqref{eq:dual} is 15.1117. The formulas in \cref{app:kkt,app:adjoint} were also checked against the release routine on 100,000 random states. The split \eqref{eq:split} holds to $10^{-13}$, and for random price errors of size 0.002 the total loss is within 0.2\pct{} of the total of $\tfrac12e^\top M_te$.
 
 \end{document}
