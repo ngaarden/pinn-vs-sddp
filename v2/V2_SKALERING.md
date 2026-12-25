@@ -1,26 +1,28 @@
 # V2-skalering: adjungert trening på større vassdrag
 
-Kjørt 24.12.2026 på RTX 2080. Plan og dommerregel ble skrevet før kontrollfrøene ble brukt (`PLAN_SKALERING.md`).
+Kjørt 24. og 25.12.2026 på RTX 2080. Plan og dommerregel ble skrevet før kontrollfrøene ble brukt (`PLAN_SKALERING.md`).
 
 ## Kort svar
 
 - **v2 er bedre enn tunet SDDP på alle fire kaskader.** Hele 95 %-intervallet ligger over null på begge frø, for alle fem nett.
 - **n = 32 er stabilt nå.** I v1 lå ett nett på −0,07 % og metoden endte uavgjort. Nå ligger de fem på +0,034 til +0,050 %.
 - **Sira–Kvina tåler modellfeil.** v2 er foran i alle sju testene og på ekte historie, også når bare 2021–2025 regnes med.
-- **Tallene er små.** Ledelsen er 0,05–0,18 % av inntekten i en modell, mot en SDDP med begrensninger som står under «Forbehold».
+- **Tallene er små.** Ledelsen er 0,05–0,14 % av inntekten i en modell, mot en SDDP med begrensninger som står under «Forbehold».
 
 ## Kaskader: gevinst mot tunet SDDP
 
 Snitt av fem treningsfrø, i prosent av SDDP-inntekten, med 95 %-intervall. 1024 baner × 40 år per frø. Alle policyer får samme støy og samme verdi på restvannet.
 
-| Kaskade | SDDP, regnetid | Frø 89 | Frø 97 | Samlet | Nett over null på begge frø |
+| Kaskade | SDDP, regnetid | Første frø | Andre frø | Samlet | Nett over null på begge frø |
 |---|---|---|---|---|---|
 | n = 16, 3 prisfaktorer | 3 604 s, 388 sveip | +0,109 ± 0,004 | +0,110 ± 0,003 | **+0,110 ± 0,003** | 5 av 5 |
 | n = 16, 4 prisfaktorer | 3 612 s, 221 sveip | +0,135 ± 0,005 | +0,135 ± 0,005 | **+0,135 ± 0,004** | 5 av 5 |
 | n = 32, 1 prisfaktor | 2 705 s, 362 sveip | +0,046 ± 0,009 | +0,048 ± 0,008 | **+0,047 ± 0,009** | 5 av 5 |
-| n = 32, 4 prisfaktorer | 7 243 s, 126 sveip | +0,178 ± 0,009 | +0,180 ± 0,008 | **+0,179 ± 0,008** | 5 av 5 |
+| n = 32, 4 prisfaktorer | 14 432 s, 235 sveip | +0,146 ± 0,008 | +0,143 ± 0,008 | **+0,144 ± 0,007** | 5 av 5 |
 
-### Hvert treningsfrø, samlet over 89 og 97
+Frøene er 89 og 97, og 107 og 109 for n = 32 med 4 faktorer. Den siste raden ble dømt 25.12 mot en lengre SDDP, etter en plan som ble låst før kjøringen.
+
+### Hvert treningsfrø, samlet over begge kontrollfrø
 
 Banestøyen per nett er ± 0,001 til 0,005.
 
@@ -36,8 +38,8 @@ Banestøyen per nett er ± 0,001 til 0,005.
 | | v1 med korreksjonslag | −0,011 | +0,028 | +0,025 | +0,019 | +0,025 | +0,017 |
 | | v1, bare 60 s, med korreksjonslag | +0,022 | +0,029 | +0,024 | +0,027 | +0,023 | +0,025 |
 | | **v2** | +0,034 | +0,050 | +0,050 | +0,050 | +0,050 | **+0,047** |
-| n = 32, 4 faktorer | startnett (v1-oppskrift) | −0,280 | −0,228 | −0,224 | −0,095 | −0,081 | −0,181 |
-| | **v2** | +0,182 | +0,175 | +0,172 | +0,182 | +0,185 | **+0,179** |
+| n = 32, 4 faktorer | startnett (v1-oppskrift) | −0,313 | −0,263 | −0,260 | −0,130 | −0,114 | −0,216 |
+| | **v2** | +0,146 | +0,140 | +0,138 | +0,147 | +0,151 | **+0,144** |
 
 v2 bruker ikke korreksjonslag og trenger ikke SDDP-kutt i egen trening.
 
@@ -54,13 +56,29 @@ Uten v2-treningen taper altså n = 32 med 4 faktorer klart mot SDDP. Det er der 
 
 ### n = 32 med 4 faktorer: hvor mye skyldes en uferdig SDDP?
 
-| SDDP-regnetid | Sveip | Tunet inntekt, frø 7 | v2 foran med |
+| SDDP-regnetid | Sveip | v2 foran, frø 89 og 97 | v2 foran, frø 107 og 109 |
 |---|---|---|---|
-| 1 818 s (de 30 minuttene i oppdraget) | 36 | 17,9290 | +0,301 ± 0,009 |
-| 3 630 s | 69 | 17,9390 | +0,220 ± 0,008 |
-| 7 243 s | 126 | 17,9446 | +0,179 ± 0,008 |
+| 1 818 s (de 30 minuttene i oppdraget) | 36 | +0,301 ± 0,009 | ikke kjørt |
+| 3 630 s | 69 | +0,220 ± 0,008 | ikke kjørt |
+| 7 243 s | 126 | +0,179 ± 0,008 | +0,179 ± 0,008 |
+| 10 806 s | 179 | ikke kjørt | +0,154 ± 0,008 |
+| **14 432 s** | 235 | ikke kjørt | **+0,144 ± 0,007** |
 
-**SDDP-en er ikke konvergert.** Hver dobling av tiden halverer omtrent forbedringen (0,081, så 0,041 prosentpoeng). Fortsetter det slik, ender ledelsen rundt +0,14 %. Det er et anslag og ikke målt. Bruk tallet mot 7 243 s, ikke mot 30 minutter.
+**SDDP-en er fortsatt ikke konvergert etter 4 timer.** Øvre grense faller ennå (18,177, 18,158 og 18,145 etter 2, 3 og 4 timer).
+
+**Hvor ender ledelsen?** Det er ikke målt, og svaret avhenger av kurven man velger. Tre punkter fra 2 til 4 timer gir omtrent +0,14 % hvis hver time hjelper en fast andel mindre enn den forrige, og omtrent +0,11 % hvis avstanden faller som én delt på tiden. Tre punkter kan ikke skille de to. Et rimelig anslag er +0,11 til +0,14 %.
+
+**Forutsigelsen bommet.** Før kjøringen skrev vi ned ca. +0,16 % mot 4 timer. Målt ble +0,144 %. SDDP hentet altså inn mer enn ventet.
+
+### De andre kaskadene
+
+Der er SDDP langt nærmere ferdig. Tallene er tunet SDDP-inntekt på frø 7, fra v1.
+
+| Kaskade | SDDP-tid | SDDP tjente på den siste økningen | Ledelsen til v2 |
+|---|---|---|---|
+| n = 16, 3 faktorer | 1 805 → 3 604 s | +0,006 % | +0,110 % |
+| n = 16, 4 faktorer | 1 811 → 3 612 s | +0,009 % | +0,135 % |
+| n = 32, 1 faktor | 1 200 → 2 705 s | +0,011 % | +0,047 % |
 
 ### Tid per nett
 
@@ -69,7 +87,7 @@ Uten v2-treningen taper altså n = 32 med 4 faktorer klart mot SDDP. Det er der 
 | n = 16, 3 faktorer | ca. 400 s | 104 s | ca. 8 min | 60 min |
 | n = 16, 4 faktorer | ca. 400 s | 104 s | ca. 8 min | 60 min |
 | n = 32, 1 faktor | 100 s | 328–338 s | ca. 7 min | 45 min |
-| n = 32, 4 faktorer | 120 s | 372–375 s | ca. 8 min | 121 min |
+| n = 32, 4 faktorer | 120 s | 372–375 s | ca. 8 min | 241 min |
 
 PINN bruker GPU og SDDP bruker 4 CPU-kjerner, så dette er tid på denne maskinen og ikke en sammenligning av algoritmer. Valg av oppsett på frø 7 og tuning av SDDP er ikke med i tidene. Minnebruken var høyst 2,8 GB.
 
@@ -121,11 +139,11 @@ Gjenværende avvik for n = 32: skyggeprisen er fortsatt inntil 0,28 feil for ett
 
 ## Forbehold
 
-1. **SDDP er ikke helt konvergert** for n = 32 med 4 faktorer (se over). De andre er de sterkeste kuttene v1 hadde.
+1. **SDDP er ikke konvergert** for n = 32 med 4 faktorer, selv etter 4 timer. Ledelsen mot en ferdig SDDP er trolig lavere enn +0,144 %. For de andre kaskadene er det lite igjen å hente (se over).
 2. **SDDP bruker et grovt prisgitter**, for eksempel 3 nivåer per faktor. En del av ledelsen kan være gitterfeil. Finere gitter ga dårligere resultat for n = 16 på samme tid, men er ikke prøvd for n = 32 med 4 faktorer.
-3. **Ulik tilpasning.** v2-nettene er trent direkte mot inntekt langs simulerte baner, med svært mange parametre. SDDP får en korreksjon med 11 parametre, tunet på frø 7. Den er verdt 0,07 til 0,26 %, så SDDP er ikke stilt svakt, men tilpasningen er ikke like fri.
+3. **Ulik tilpasning.** v2-nettene er trent direkte mot inntekt langs simulerte baner, med svært mange parametre. SDDP får en korreksjon med 11 parametre, tunet på frø 7. Den er verdt 0,07 til 0,28 % for de lengste kjøringene, så SDDP er ikke stilt svakt, men tilpasningen er ikke like fri.
 4. **Startnettene for n = 16 brukte SDDP-kutt som restvannverdi** i v1. v2-treningen gjør det ikke, og n = 32 gjør det ikke i noe ledd.
-5. **89 og 97 er ikke friske for Sira–Kvina.** De ble brukt én gang der i runde 2. For kaskadene var de friske. Etter denne rapporten er de brukt opp overalt.
+5. **89 og 97 er ikke friske for Sira–Kvina.** De ble brukt én gang der i runde 2. For kaskadene var de friske. Etter denne rapporten er de brukt opp overalt, og det samme gjelder 107 og 109.
 6. **Restvannverdien** kommer fra SDDP-kuttene. Med verdien fra et PINN-nett i stedet endres gevinsten med høyst 0,0013 prosentpoeng.
 7. **s0 for n = 32** ble også brukt til å velge straffen. s1–s4 ble ikke brukt til valg og ligger ikke lavere.
 8. **Syntetiske vassdrag.** n = 16 og n = 32 er konstruerte kaskader, ikke ekte anlegg.
@@ -144,4 +162,4 @@ python v2/analysis/kas_tabell.py
 
 - Kaskaderesultater: `results/kasdom_*.json`, logger i `logs/kasdom_*.log`. Sira–Kvina: `results/robust.json` og `analysis/robust_tabell.py`.
 - Nett: `nett/kas/v2_*.npy`, med sjekksummer i `results/frys_kas_sha256.txt`.
-- SDDP-kuttene for n = 32 med 4 faktorer ligger bare lokalt i `kutt/evk/` (68–87 MB per fil), siden mappa ikke er med i git.
+- SDDP-kuttene for n = 32 med 4 faktorer ligger bare lokalt i `kutt/evk/` (68–122 MB per fil), siden mappa ikke er med i git.

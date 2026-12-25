@@ -41,3 +41,9 @@
 - Ferdig: SDDP til 14 432 s, all tuning, dom mot 14 432 s og 10 806 s på frø 107 og 109.
 - Avbrutt uten at noe resultat ble skrevet: dommen mot 7 243 s på de samme banene. Den kan kjøres på nytt uendret (ca. 3 min).
 - `V2_SKALERING.md` er ikke oppdatert ennå. Der står fortsatt +0,179 % mot 7 243 s og anslaget +0,14 %.
+- **Kl. 21:08:** den avbrutte dommen mot 7 243 s er kjørt uendret (+0,179 ± 0,008 %), og `V2_SKALERING.md` er oppdatert.
+
+## Tillegg 25.12.2026 kl. 21:12: n = 16 uten SDDP i noe ledd (skrevet før kjøring)
+- Forbehold 4 i rapporten: `direkte`-startnettene for n = 16 brukte SDDP-kutt som restvannverdi. Her trenes v2 i stedet fra v1 sine diskret Bellman-nett (`b_n16_d*_t60_w28_s0-4`), som ikke har brukt SDDP.
+- Samme frosne oppsett, ingen valg, alle fem nett. Først 4 faktorer, så 3 hvis tiden holder.
+- Dømmes **bare på frø 7** (utforskende). Ingen kontrollfrø brukes nå.
