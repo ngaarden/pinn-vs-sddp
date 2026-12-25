@@ -38,3 +38,10 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Støy ved kant:** den deriverte av sqrt(S(1-S)) er uendelig ved full/tomt magasin. Punktvis derivert ga feil fortegn på steget for n = 32. Endelig differanse over 0,005 løste det.
 - **Straff på prisendring (BR):** nødvendig for n = 16 og 32. For stor straff bremser: n = 32 fikk +0,054 % med BR 10 og +0,078 % med BR 1.
 - **n = 32, 4 faktorer:** ledelsen faller fra 0,301 til 0,220 til 0,179 når SDDP får 30, 60 og 120 minutter. SDDP er ikke konvergert.
+
+## Litteratur i fulltekst (samme dag, ingen kjøringer)
+- Alle tolv arbeider i `LITTERATUR.md` hentet i fulltekst, pluss nye søk. Notat: `v2/LITTERATUR_FULLTEKST.md`.
+- **Nyhetspåstanden er snevret inn:** ingen funnet med HJB-PINN mot SDDP på kaskader, men parede scenarioer (TS-DDR v3) og periodisk HJB mot SDDP (InFlow, sept. 2026) finnes.
+- **Manglet i v1-notatet:** InFlow, MSNNP, Warin, Shapiro og Ding, Giuliani m.fl. (direkte policysøk).
+- **Adjungert trening:** prinsippet er kjent. TS-DDR beskriver også feilen med utelatt tilstandsavhengighet, som runde 1 hadde.
+- **Åpen svakhet:** SDDP har ikke fått kvantisert prisgitter, selv om `PRISFAKTOR_PLAN.md` krevde det.
