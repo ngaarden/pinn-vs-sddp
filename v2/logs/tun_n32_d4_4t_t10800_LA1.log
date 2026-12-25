@@ -1,0 +1,9 @@
+   gen 0 best +0.2016 snitt +0.1993
+   gen 1 best +0.2017 snitt +0.2007
+   gen 2 best +0.2018 snitt +0.2017
+   gen 3 best +0.2029 snitt +0.2023
+   gen 4 best +0.2033 snitt +0.2027
+   gen 5 best +0.2038 snitt +0.2034
+   gen 6 best +0.2048 snitt +0.2038
+   gen 7 best +0.2048 snitt +0.2042
+n32_3x3x3x3_v2lang4t_t10800.npz LA1 10806 s 179 sveip: froe 7 raa 17.8993 tunet 17.9360 (463 s)

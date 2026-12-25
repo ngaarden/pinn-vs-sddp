@@ -36,3 +36,8 @@
 - **Dommerregel:** som før. «PINN best» krever hele KI95 over null på begge frø.
 - **Forutsigelse:** halveringen fortsetter, altså ca. +0,16 % mot 14 400 s. Faller ledelsen klart mer, er anslaget på +0,14 % for en ferdig SDDP for høyt, og det skal stå i rapporten.
 - Frø 99 røres ikke.
+
+### Status 25.12.2026 kl. 18:35: stoppet fordi PC-en trengtes
+- Ferdig: SDDP til 14 432 s, all tuning, dom mot 14 432 s og 10 806 s på frø 107 og 109.
+- Avbrutt uten at noe resultat ble skrevet: dommen mot 7 243 s på de samme banene. Den kan kjøres på nytt uendret (ca. 3 min).
+- `V2_SKALERING.md` er ikke oppdatert ennå. Der står fortsatt +0,179 % mot 7 243 s og anslaget +0,14 %.
