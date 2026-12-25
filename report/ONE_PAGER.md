@@ -1,6 +1,6 @@
 # Water values from a periodic HJB-PINN, compared with tuned SDDP
 
-*One-page summary, 25 December 2026. Paper: [main.pdf](main.pdf). Code and raw data: https://github.com/PinnSpace/pinn-vs-sddp (branch `v2-matte`).*
+*Ole Morten Gården, independent researcher (gardenolemorten@gmail.com). One-page summary, 25 December 2026. Paper: [main.pdf](main.pdf). Code and raw data: https://github.com/PinnSpace/pinn-vs-sddp (branch `v2-matte`).*
 
 **The question.** Hydropower producers use SDDP to compute water values, the price of using a cubic metre now instead of later. Can a small neural network that solves the underlying Hamilton–Jacobi–Bellman equation do the job with less computing?
 
