@@ -26,3 +26,13 @@
 - `n = 32`: BR = 1 (valgt på nett s0, frø 7: BR 10 +0,054 %, BR 3 +0,064 %, BR 1 +0,078 % mot startnettet). Samme verdi brukes for 1 og 4 prisfaktorer. Alt annet er uendret.
 - s0 fra valget av BR er det endelige s0-nettet, siden oppsettet er identisk (ingen ny trening av s0).
 - s1–s4 har ikke vært brukt til noe valg.
+
+## Tillegg 25.12.2026: lengre SDDP for n = 32 med 4 faktorer (skrevet før kjøring)
+- **Spørsmål:** hvor mye av ledelsen på +0,179 % forsvinner når SDDP får 4 timer i stedet for 2?
+- **SDDP:** fortsetter fra kuttene på 7 243 s til 14 400 s, samme gitter (3x3x3x3), mellomstopp 10 800 s. Nytt trekkfrø (`seed=2`), så scenarioene ikke gjentas.
+- **Tuning på frø 7:** 14 400 s med LA 1 og LA -3, og 10 800 s med LA 1. Start i de beste parametrene fra 7 243 s. Felles restvannverdi fra 14 400 s.
+- **Nett:** de fem frosne `v2_n32_d4_s0-4` (se `results/frys_kas_sha256.txt`). Ingen trening og ingen valg.
+- **Kontroll:** nye frø **107** og **109**, 1024 baner, én gang. Hoveddommen er mot den 14 400 s-SDDP-en som er best på frø 7. 10 800 s og 7 243 s dømmes på de samme banene for å vise trenden.
+- **Dommerregel:** som før. «PINN best» krever hele KI95 over null på begge frø.
+- **Forutsigelse:** halveringen fortsetter, altså ca. +0,16 % mot 14 400 s. Faller ledelsen klart mer, er anslaget på +0,14 % for en ferdig SDDP for høyt, og det skal stå i rapporten.
+- Frø 99 røres ikke.

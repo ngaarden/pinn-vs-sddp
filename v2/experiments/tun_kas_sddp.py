@@ -6,7 +6,7 @@ from ev import *
 from hale import *
 exec(open('ntun.py',encoding='utf8').read().split('def start_av')[0].replace('from gpuk import *','').replace('def sys_av','def _sys_av'))
 n,d,f,la,hf,pf=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],int(sys.argv[4]),sys.argv[5],sys.argv[6];t0=time.time();sy=fpsys(n,True,d);D=Dommer(sy,True);c=KuttZ(f,sy);VS=sddp_v(KuttZ(hf,sy),sy);p=json.load(open(pf)) if os.path.exists(pf) else dict(sddp=[],nett={})
-st=p['sddp'][-1]['par'] if p['sddp'] else json.load(open('natt/tun_kas_n%d_K5_W52_250.json'%n))['par']
+SP=os.environ.get('STARTPAR');st=max((q for q in json.load(open(SP))['sddp']),key=lambda q:q['tunet7'])['par'] if SP else p['sddp'][-1]['par'] if p['sddp'] else json.load(open('natt/tun_kas_n%d_K5_W52_250.json'%n))['par']
 class DT:
     @classmethod
     def run(c_,pol,P=256,years=40,seed=7,LA=1): assert seed==7;return medhale(D,D.run(pol,P=256,years=20,seed=7,my=100,LA=la),20,VS)
