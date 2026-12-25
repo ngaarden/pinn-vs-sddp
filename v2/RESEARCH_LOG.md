@@ -43,3 +43,5 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Frø 107+109:** v2 foran med +0,179/+0,154/+0,144 % mot 2/3/4 timer. Alle fem nett over null på begge frø. Forutsigelsen var +0,16 % mot 4 timer, altså for høy.
 - **LA -3 er ikke bedre enn LA 1** mot 4-timerskuttene (17,9345 mot 17,9374 på frø 7).
 - **Ferdig SDDP:** anslag +0,11 til +0,14 %, avhengig av kurveform. Ikke målt.
+- **n = 16 uten SDDP i noe ledd (bare frø 7):** v2 fra diskret Bellman gir +0,110/+0,138 % med 3/4 faktorer, likt v2 fra `direkte` innen 0,002 %. `direkte`-steget er unødvendig. Neste gang: kontroll på friske frø.
+- **SDDP videre til 15 824 s** (249 sveip, øvre grense 18,1414): `kutt/evk/n32_3x3x3x3_v2lang5t_slutt.npz`, ikke tunet og ikke dømt.

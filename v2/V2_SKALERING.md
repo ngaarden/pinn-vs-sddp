@@ -80,6 +80,17 @@ Der er SDDP langt nærmere ferdig. Tallene er tunet SDDP-inntekt på frø 7, fra
 | n = 16, 4 faktorer | 1 811 → 3 612 s | +0,009 % | +0,135 % |
 | n = 32, 1 faktor | 1 200 → 2 705 s | +0,011 % | +0,047 % |
 
+### Trenger metoden SDDP i det hele tatt?
+
+Nei, ikke for n = 16 på frø 7. Startnettene over (`direkte`) brukte SDDP-kutt som restvannverdi i v1. Her er v2 i stedet trent fra diskret Bellman-nett som aldri har brukt SDDP, med samme oppsett og de samme fem treningsfrøene. 512 baner på frø 7:
+
+| Kaskade | Startnett uten SDDP | v2 fra `direkte` | v2 uten SDDP | Forskjell, parvis |
+|---|---|---|---|---|
+| n = 16, 3 faktorer | +0,004 ± 0,019 | +0,110 ± 0,005 | **+0,110 ± 0,004** | +0,0005 ± 0,0012 |
+| n = 16, 4 faktorer | +0,006 ± 0,016 | +0,139 ± 0,007 | **+0,138 ± 0,008** | −0,0008 ± 0,0014 |
+
+Treningen tar da ca. 230 s per nett (60 + 60 + 110 s) i stedet for ca. 500 s. **Dette er utforskende:** frø 7 er også brukt til linjesøk i treningen, og resultatet er ikke kontrollert på friske frø.
+
 ### Tid per nett
 
 | Kaskade | Startnett | v2-trening | Sum | SDDP |
@@ -142,7 +153,7 @@ Gjenværende avvik for n = 32: skyggeprisen er fortsatt inntil 0,28 feil for ett
 1. **SDDP er ikke konvergert** for n = 32 med 4 faktorer, selv etter 4 timer. Ledelsen mot en ferdig SDDP er trolig lavere enn +0,144 %. For de andre kaskadene er det lite igjen å hente (se over).
 2. **SDDP bruker et grovt prisgitter**, for eksempel 3 nivåer per faktor. En del av ledelsen kan være gitterfeil. Finere gitter ga dårligere resultat for n = 16 på samme tid, men er ikke prøvd for n = 32 med 4 faktorer.
 3. **Ulik tilpasning.** v2-nettene er trent direkte mot inntekt langs simulerte baner, med svært mange parametre. SDDP får en korreksjon med 11 parametre, tunet på frø 7. Den er verdt 0,07 til 0,28 % for de lengste kjøringene, så SDDP er ikke stilt svakt, men tilpasningen er ikke like fri.
-4. **Startnettene for n = 16 brukte SDDP-kutt som restvannverdi** i v1. v2-treningen gjør det ikke, og n = 32 gjør det ikke i noe ledd.
+4. **Startnettene for n = 16 brukte SDDP-kutt som restvannverdi** i v1. v2-treningen gjør det ikke, og n = 32 gjør det ikke i noe ledd. På frø 7 gir n = 16 helt uten SDDP samme resultat (se over).
 5. **89 og 97 er ikke friske for Sira–Kvina.** De ble brukt én gang der i runde 2. For kaskadene var de friske. Etter denne rapporten er de brukt opp overalt, og det samme gjelder 107 og 109.
 6. **Restvannverdien** kommer fra SDDP-kuttene. Med verdien fra et PINN-nett i stedet endres gevinsten med høyst 0,0013 prosentpoeng.
 7. **s0 for n = 32** ble også brukt til å velge straffen. s1–s4 ble ikke brukt til valg og ligger ikke lavere.
