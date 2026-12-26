@@ -70,3 +70,8 @@ Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny t
 **D. Hardere tuning av SDDP-korreksjonen** (lagt til kl. 16:52)
 - Forbehold 3 i rapporten: er SDDP tunet for svakt? De 11 parametrene tunes på nytt på frø 7 med dobbelt så mange generasjoner og dobbelt så mange baner (GEN = 16, 512 baner), start i v1 sine beste verdier. Gjelder n = 16 (3 og 4 faktorer) og n = 32 (1 faktor), samme kutt som før.
 - De nye verdiene dømmes på 131 og 137 uansett om de er bedre på frø 7. Rapporten viser begge, og den SDDP-en som er sterkest på kontrollfrøene, brukes i hovedtabellen. Det er til fordel for SDDP.
+
+**E. SDDP-korreksjon per magasin, tunet til den flater ut** (lagt til kl. 17:15)
+- D viste at v1 hadde tunet SDDP for svakt for n = 16. Ledelsen falt 0,005 (3 faktorer) og 0,012 (4 faktorer) prosentpoeng på 131/137. Tuningen steg ennå, og «knekk» lå på den nedre grensen 0,40 som v1 hadde satt.
+- Nytt: 2 + 3n parametre (egen verdi per magasin) i stedet for 11, knekk får gå ned til 0,05, og gradient med parede differanser på treningsfrø 5000+. Steg godtas bare hvis de også er bedre på et annet treningsfrø (9000+), som i v2-treningen. Stopper når to steg på rad gir under 0,0005 %.
+- Gjelder alle fire kaskadene. Dømmes på 131 og 137. Disse frøene brukes ikke til noe valg. **Den sterkeste SDDP-en på 131/137 blir hovedtallet i rapporten.**

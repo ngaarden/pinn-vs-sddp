@@ -7,7 +7,7 @@ from scipy.stats import t as tf
 me,n,d,FR,P,pf=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),[int(q) for q in sys.argv[4].split(',')],int(sys.argv[5]),sys.argv[6];sy=fpsys(n,True,d);D=Dommer(sy,True);p=json.load(open(pf));t0=time.time();ov=lambda f:f if os.path.exists(f) else str(V1/f)
 if 'sddp' in p: b=max(p['sddp'],key=lambda q:q['tunet7']);fil,la,par=b['fil'],b['LA'],b['par'];KR={k:v['korr'] for k,v in p['nett'].items()}
 else: S={k:v for k,v in p.items() if k.startswith('SDDP')};k=max(S,key=lambda q:S[q]['tunet7']);fil,la,par='kutt/evk/%s.npz'%k.split()[1],1,S[k]['par'];KR={m:v['par'] for m,v in p.items() if m.startswith('nett')}
-c=KuttZ(ov(fil),sy);VS=sddp_v(c,sy);pol,nm,fl=[('kutt',c,c.par([par,[0,.85,1]+[0]*8]))],['SDDP'],[None];LA=[la]
+c=KuttZ(ov(fil),sy);VS=sddp_v(c,sy);pol,nm,fl=[('kutt',c,torch.cat([c.par([par]),c.par([[0,.85,1]+[0]*8])]))],['SDDP'],[None];LA=[la]
 for a in sys.argv[7:]:
     navn,m=a.split('=',1);kr=m.endswith('+korr');m=m.removesuffix('+korr');f=sorted(glob.glob(m));assert f,m;th=torch.stack([torch.tensor(np.load(q),device='cuda').float() for q in f]).contiguous();pol.append(('nettk',medkorr(th,KR[m],n)) if kr else ('nett',th));nm.append(navn);fl.append(f);LA.append(1)
 VP=pinn_v(sy,True,fl[-1][0]);ut=dict(n=n,d=d,baner=P,sddp=dict(fil=fil,sek=c.sek,sveip=c.it,LA=la),nett=dict(zip(nm[1:],fl[1:])),froe={});raa={};print('n=%d, %d faktorer. SDDP %s %.0f s, %d sveip, LA %d'%(n,d,os.path.basename(fil),c.sek,c.it,la),flush=True)
