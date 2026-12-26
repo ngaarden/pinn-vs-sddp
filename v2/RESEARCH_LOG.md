@@ -52,3 +52,25 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **n = 16 uten SDDP i noe ledd** er like god på friske frø.
 - **n = 32 med 4 faktorer, 8 timers SDDP:** +0,109 %. Begge forutsigelsene (+0,126/+0,139) var for høye. SDDP er ikke konvergert.
 - **Ikke gjort:** dom mot 6 timer og finere gitter (`kutt/evk/n32_3x5x3x3_v2fin_slutt.npz`). `kjede_n32_d4.sh` ble stoppet fordi PC-en trengtes.
+
+## Litteratur i fulltekst (samme dag, ingen kjøringer)
+- Alle tolv arbeider i `LITTERATUR.md` hentet i fulltekst, pluss nye søk. Notat: `v2/LITTERATUR_FULLTEKST.md`.
+- **Nyhetspåstanden er snevret inn:** ingen funnet med HJB-PINN mot SDDP på kaskader, men parede scenarioer (TS-DDR v3) og periodisk HJB mot SDDP (InFlow, sept. 2026) finnes.
+- **Manglet i v1-notatet:** InFlow, MSNNP, Warin, Shapiro og Ding, Giuliani m.fl. (direkte policysøk).
+- **Adjungert trening:** prinsippet er kjent. TS-DDR beskriver også feilen med utelatt tilstandsavhengighet, som runde 1 hadde.
+- **Åpen svakhet:** SDDP har ikke fått kvantisert prisgitter, selv om `PRISFAKTOR_PLAN.md` krevde det.
+
+## 2026-12-25: Appendix B (matematiske detaljer) i artikkelen
+- Nytt tillegg i `report/main.tex`: HJB-operator og periodisk løsning, nettinnganger og KKT for veggproblemet, andreordens tap og adjungert rekursjon, kontroller mot fasit. Hovedteksten har bare fått kryssreferanser. Ingen nye simuleringer.
+- `report/sjekk_formler.py` kontrollerer formlene mot `fp_vegg.h` på 100 000 tilfeldige tilstander: delingen turbin/forbitapping til 1e-14, KKT til 1e-8, tap mot ½eᵀMe innen 0,1 % ved prisfeil 0,002.
+- **Funn:** regelen koden bruker for L_t ved aktive vegger er ikke alltid den eksakte skyggeprisen. Den avviker i ca. 3 % av de (kunstig vegg-tunge) testtilstandene, bare når o=0 eller u=ū med b=0. Hvor ofte det skjer på ekte baner er ikke målt. Det påvirker bare treningsretningen, ikke målte verdier. Står i Appendix B.
+
+## 2026-12-25: justert vinkling i artikkelen (ingen kjøringer)
+- **Euro:** +0,083 % (W1–W3) av samlet SDDP-verdi (20,017 enheter × 5559 GWh × 50 EUR/MWh = 5564 mill. EUR) er 4,6 mill. EUR nåverdi over 20 år. Foreslåtte +0,086 % / 4,85 mill. er ikke brukt: 0,086 er ett utvalgt nett (eW1), og beløpet lot seg ikke gjenskape (0,086 % gir 4,8).
+- **Modellfeil:** forspranget vokser til 0,12–0,19 % i fire av seks verdener, er likt ved roligere priser (0,080) og faller ved 20 % mindre tilsig (0,039). Alle tre står i artikkelen.
+- **Kjernen:** vannverdifeil vektet med M er løftet frem i sammendrag, introduksjon, 3.4 og konklusjon. Det står fortsatt at byggeklossene er kjent.
+
+## 2026-12-25: rettet M-setning, og tre ting hentet inn i artikkelen (ingen kjøringer)
+- **Rettet feil:** «en feil koster ingenting når turbinen går for fullt» gjaldt ikke generelt. Vannverdien styrer også tappingen fra magasinet ovenfor. På tilfeldige tilstander koster feilen i 72 % av tilfellene når tappingen ovenfor kan endres, og 0 % ellers (`report/sjekk_formler.py`, punkt 5).
+- **Nytt:** figur med alle treningsfrø i den låste testen, tabell over startnett før inntektsfinpuss, tabeller med magasin- og kaskadeparametere.
+- **Presisert:** tilfeldig start og enkel regel fikk 60 runder finpuss på Sira–Kvina (ett nett hver), PINN og SDDP-start fikk 20. Sto ikke tydelig før. Kilde: `natt/ev/ko_abl*.sh` og treningsloggene.
