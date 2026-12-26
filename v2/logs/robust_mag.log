@@ -1,0 +1,45 @@
+SDDP kutt/ev/Y13200_slutt.npz 13201 s, LA -3, 1024 baner
+kalibrert                utunet -0.036 | v1 snitt +0.052 [0.059 0.064 0.032 0.058 0.05 ] | v2 smale +0.078 [0.081 0.083 0.07  0.081 0.076] | W1 +0.0869 (se 0.0010, PINN-hale +0.0875) W2 +0.0848 (se 0.0010, PINN-hale +0.0853) W3 +0.0841 (se 0.0011, PINN-hale +0.0848) eW1 +0.0880 (se 0.0010, PINN-hale +0.0886) eW2 +0.0860 (se 0.0009, PINN-hale +0.0866) eW3 +0.0854 (se 0.0010, PINN-hale +0.0860) (98 s)
+pris-sd x1,5             utunet -0.058 | v1 snitt +0.091 [0.084 0.099 0.076 0.102 0.093] | v2 smale +0.131 [0.136 0.139 0.111 0.137 0.131] | W1 +0.1430 (se 0.0016, PINN-hale +0.1439) W2 +0.1478 (se 0.0016, PINN-hale +0.1487) W3 +0.1346 (se 0.0016, PINN-hale +0.1355) eW1 +0.1444 (se 0.0016, PINN-hale +0.1453) eW2 +0.1471 (se 0.0016, PINN-hale +0.1480) eW3 +0.1369 (se 0.0015, PINN-hale +0.1378) (199 s)
+pris-sd x0,7             utunet -0.028 | v1 snitt +0.060 [0.071 0.075 0.037 0.067 0.054] | v2 smale +0.078 [0.076 0.081 0.081 0.08  0.072] | W1 +0.0855 (se 0.0009, PINN-hale +0.0862) W2 +0.0772 (se 0.0008, PINN-hale +0.0778) W3 +0.0869 (se 0.0009, PINN-hale +0.0876) eW1 +0.0858 (se 0.0009, PINN-hale +0.0864) eW2 +0.0786 (se 0.0008, PINN-hale +0.0792) eW3 +0.0864 (se 0.0009, PINN-hale +0.0871) (289 s)
+tilsig -20 %             utunet -0.003 | v1 snitt +0.023 [0.027 0.028 0.005 0.027 0.029] | v2 smale +0.033 [0.037 0.041 0.016 0.038 0.033] | W1 +0.0432 (se 0.0008, PINN-hale +0.0435) W2 +0.0447 (se 0.0007, PINN-hale +0.0450) W3 +0.0361 (se 0.0008, PINN-hale +0.0365) eW1 +0.0453 (se 0.0008, PINN-hale +0.0456) eW2 +0.0463 (se 0.0007, PINN-hale +0.0467) eW3 +0.0391 (se 0.0008, PINN-hale +0.0395) (385 s)
+tilsig +20 %             utunet -0.075 | v1 snitt +0.120 [0.129 0.132 0.103 0.127 0.108] | v2 smale +0.164 [0.162 0.169 0.162 0.172 0.154] | W1 +0.1803 (se 0.0015, PINN-hale +0.1813) W2 +0.1640 (se 0.0013, PINN-hale +0.1648) W3 +0.1794 (se 0.0015, PINN-hale +0.1804) eW1 +0.1795 (se 0.0014, PINN-hale +0.1805) eW2 +0.1635 (se 0.0012, PINN-hale +0.1644) eW3 +0.1787 (se 0.0014, PINN-hale +0.1797) (483 s)
+tilsig 1 mnd tidligere   utunet +0.042 | v1 snitt +0.103 [0.117 0.11  0.101 0.089 0.1  ] | v2 smale +0.121 [0.119 0.112 0.124 0.129 0.119] | W1 +0.1134 (se 0.0014, PINN-hale +0.1142) W2 +0.1151 (se 0.0013, PINN-hale +0.1158) W3 +0.1277 (se 0.0015, PINN-hale +0.1285) eW1 +0.1189 (se 0.0013, PINN-hale +0.1197) eW2 +0.1184 (se 0.0013, PINN-hale +0.1191) eW3 +0.1305 (se 0.0015, PINN-hale +0.1313) (577 s)
+vaer-CV x2               utunet -0.102 | v1 snitt +0.110 [0.116 0.127 0.077 0.122 0.11 ] | v2 smale +0.181 [0.182 0.183 0.177 0.184 0.18 ] | W1 +0.1926 (se 0.0017, PINN-hale +0.1938) W2 +0.1914 (se 0.0016, PINN-hale +0.1925) W3 +0.1904 (se 0.0017, PINN-hale +0.1916) eW1 +0.1916 (se 0.0017, PINN-hale +0.1928) eW2 +0.1895 (se 0.0016, PINN-hale +0.1905) eW3 +0.1900 (se 0.0017, PINN-hale +0.1911) (675 s)
+HISTORIE 2013-25      SDDP         259.6 mill. euro/aar | ekte +0.000 % (KI95 over aar +-0.000) | 35 rekkefoelger +0.000 (+0.00 til +0.00), positiv i 0 %
+HISTORIE 2013-25      SDDP utunet  259.2 mill. euro/aar | ekte -0.150 % (KI95 over aar +-0.383) | 35 rekkefoelger -0.152 (-0.39 til +0.06), positiv i 6 %
+HISTORIE 2013-25      v1 s0        260.1 mill. euro/aar | ekte +0.203 % (KI95 over aar +-0.655) | 35 rekkefoelger +0.755 (-0.52 til +2.09), positiv i 97 %
+HISTORIE 2013-25      v1 s1        260.0 mill. euro/aar | ekte +0.139 % (KI95 over aar +-0.728) | 35 rekkefoelger +0.627 (-0.73 til +1.59), positiv i 91 %
+HISTORIE 2013-25      v1 s2        260.3 mill. euro/aar | ekte +0.269 % (KI95 over aar +-0.864) | 35 rekkefoelger +0.675 (-0.61 til +1.96), positiv i 94 %
+HISTORIE 2013-25      v1 s3        261.0 mill. euro/aar | ekte +0.527 % (KI95 over aar +-0.547) | 35 rekkefoelger +0.769 (-0.59 til +2.11), positiv i 97 %
+HISTORIE 2013-25      v1 s4        260.7 mill. euro/aar | ekte +0.400 % (KI95 over aar +-0.519) | 35 rekkefoelger +0.643 (-0.59 til +1.69), positiv i 97 %
+HISTORIE 2013-25      v2 S0        261.1 mill. euro/aar | ekte +0.575 % (KI95 over aar +-0.434) | 35 rekkefoelger +0.868 (-0.38 til +1.96), positiv i 97 %
+HISTORIE 2013-25      v2 S1        260.9 mill. euro/aar | ekte +0.498 % (KI95 over aar +-0.413) | 35 rekkefoelger +0.790 (-0.57 til +1.98), positiv i 94 %
+HISTORIE 2013-25      v2 S2        261.5 mill. euro/aar | ekte +0.734 % (KI95 over aar +-0.680) | 35 rekkefoelger +0.839 (-0.46 til +1.89), positiv i 97 %
+HISTORIE 2013-25      v2 S3        261.5 mill. euro/aar | ekte +0.711 % (KI95 over aar +-0.710) | 35 rekkefoelger +0.945 (-0.37 til +2.26), positiv i 97 %
+HISTORIE 2013-25      v2 S4        261.6 mill. euro/aar | ekte +0.777 % (KI95 over aar +-1.032) | 35 rekkefoelger +0.918 (-0.27 til +2.02), positiv i 97 %
+HISTORIE 2013-25      W1           261.3 mill. euro/aar | ekte +0.647 % (KI95 over aar +-0.489) | 35 rekkefoelger +0.885 (-0.45 til +1.96), positiv i 94 %
+HISTORIE 2013-25      W2           261.8 mill. euro/aar | ekte +0.838 % (KI95 over aar +-0.780) | 35 rekkefoelger +0.967 (-0.30 til +2.14), positiv i 97 %
+HISTORIE 2013-25      W3           261.2 mill. euro/aar | ekte +0.627 % (KI95 over aar +-0.516) | 35 rekkefoelger +0.965 (-0.42 til +2.17), positiv i 97 %
+HISTORIE 2013-25      eW1          261.3 mill. euro/aar | ekte +0.645 % (KI95 over aar +-0.481) | 35 rekkefoelger +0.891 (-0.50 til +2.01), positiv i 94 %
+HISTORIE 2013-25      eW2          261.8 mill. euro/aar | ekte +0.836 % (KI95 over aar +-0.775) | 35 rekkefoelger +0.962 (-0.31 til +2.14), positiv i 97 %
+HISTORIE 2013-25      eW3          261.2 mill. euro/aar | ekte +0.631 % (KI95 over aar +-0.504) | 35 rekkefoelger +0.968 (-0.41 til +2.17), positiv i 97 %
+HISTORIE 2021-25      SDDP         436.1 mill. euro/aar | ekte +0.000 % (KI95 over aar +-0.000) | 5 rekkefoelger +0.000 (+0.00 til +0.00), positiv i 0 %
+HISTORIE 2021-25      SDDP utunet  435.5 mill. euro/aar | ekte -0.133 % (KI95 over aar +-0.759) | 5 rekkefoelger -0.218 (-0.37 til -0.10), positiv i 0 %
+HISTORIE 2021-25      v1 s0        437.4 mill. euro/aar | ekte +0.295 % (KI95 over aar +-1.418) | 5 rekkefoelger +0.816 (+0.30 til +1.67), positiv i 100 %
+HISTORIE 2021-25      v1 s1        437.1 mill. euro/aar | ekte +0.235 % (KI95 over aar +-1.833) | 5 rekkefoelger +0.639 (+0.24 til +1.02), positiv i 100 %
+HISTORIE 2021-25      v1 s2        437.9 mill. euro/aar | ekte +0.411 % (KI95 over aar +-1.994) | 5 rekkefoelger +0.804 (+0.41 til +1.73), positiv i 100 %
+HISTORIE 2021-25      v1 s3        440.0 mill. euro/aar | ekte +0.905 % (KI95 over aar +-0.845) | 5 rekkefoelger +1.098 (+0.48 til +1.94), positiv i 100 %
+HISTORIE 2021-25      v1 s4        438.9 mill. euro/aar | ekte +0.652 % (KI95 over aar +-0.774) | 5 rekkefoelger +0.878 (+0.47 til +1.67), positiv i 100 %
+HISTORIE 2021-25      v2 S0        439.5 mill. euro/aar | ekte +0.781 % (KI95 over aar +-0.407) | 5 rekkefoelger +1.083 (+0.69 til +1.87), positiv i 100 %
+HISTORIE 2021-25      v2 S1        439.1 mill. euro/aar | ekte +0.690 % (KI95 over aar +-0.611) | 5 rekkefoelger +1.005 (+0.61 til +1.88), positiv i 100 %
+HISTORIE 2021-25      v2 S2        440.5 mill. euro/aar | ekte +1.011 % (KI95 over aar +-0.917) | 5 rekkefoelger +1.176 (+0.66 til +1.96), positiv i 100 %
+HISTORIE 2021-25      v2 S3        440.6 mill. euro/aar | ekte +1.038 % (KI95 over aar +-1.169) | 5 rekkefoelger +1.280 (+0.92 til +2.15), positiv i 100 %
+HISTORIE 2021-25      v2 S4        440.8 mill. euro/aar | ekte +1.092 % (KI95 over aar +-1.836) | 5 rekkefoelger +1.292 (+0.86 til +2.04), positiv i 100 %
+HISTORIE 2021-25      W1           440.2 mill. euro/aar | ekte +0.936 % (KI95 over aar +-0.627) | 5 rekkefoelger +1.127 (+0.72 til +2.04), positiv i 100 %
+HISTORIE 2021-25      W2           441.2 mill. euro/aar | ekte +1.176 % (KI95 over aar +-1.114) | 5 rekkefoelger +1.282 (+0.81 til +2.03), positiv i 100 %
+HISTORIE 2021-25      W3           439.9 mill. euro/aar | ekte +0.885 % (KI95 over aar +-0.702) | 5 rekkefoelger +1.248 (+0.79 til +2.24), positiv i 100 %
+HISTORIE 2021-25      eW1          440.2 mill. euro/aar | ekte +0.937 % (KI95 over aar +-0.622) | 5 rekkefoelger +1.131 (+0.76 til +2.00), positiv i 100 %
+HISTORIE 2021-25      eW2          441.2 mill. euro/aar | ekte +1.180 % (KI95 over aar +-1.092) | 5 rekkefoelger +1.292 (+0.83 til +2.03), positiv i 100 %
+HISTORIE 2021-25      eW3          439.9 mill. euro/aar | ekte +0.883 % (KI95 over aar +-0.687) | 5 rekkefoelger +1.254 (+0.81 til +2.24), positiv i 100 %
+695 s

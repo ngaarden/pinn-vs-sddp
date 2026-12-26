@@ -1,0 +1,3 @@
+  it 0 73 s: +0.0000 % (se 0.0001), sum +0.0000, tint 0.72 knekk 0.86
+  it 1 146 s: -0.0004 % (se 0.0003), sum +0.0000, tint 0.72 knekk 0.86
+FERDIG Y13200_slutt.npz: froe 7 (ikke brukt i tuningen) raa 20.0509, start 20.0553, ny 20.0552 = -0.0003 % (167 s)

@@ -1,0 +1,2 @@
+SDDP kutt/ev/Y13200_slutt.npz 13201 s, LA -3, 1024 baner
+kalibrert                utunet -0.036 | v1 snitt +0.052 [0.059 0.064 0.032 0.057 0.05 ] | v2 smale +0.078 [0.08  0.082 0.07  0.081 0.075] | W1 +0.0867 (se 0.0010, PINN-hale +0.0874) W2 +0.0846 (se 0.0010, PINN-hale +0.0852) W3 +0.0840 (se 0.0011, PINN-hale +0.0846) eW1 +0.0878 (se 0.0010, PINN-hale +0.0885) eW2 +0.0858 (se 0.0009, PINN-hale +0.0864) eW3 +0.0853 (se 0.0010, PINN-hale +0.0859) (98 s)
