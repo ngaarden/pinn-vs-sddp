@@ -47,3 +47,16 @@
 - Forbehold 4 i rapporten: `direkte`-startnettene for n = 16 brukte SDDP-kutt som restvannverdi. Her trenes v2 i stedet fra v1 sine diskret Bellman-nett (`b_n16_d*_t60_w28_s0-4`), som ikke har brukt SDDP.
 - Samme frosne oppsett, ingen valg, alle fem nett. Først 4 faktorer, så 3 hvis tiden holder.
 - Dømmes **bare på frø 7** (utforskende). Ingen kontrollfrø brukes nå.
+
+## Tillegg 26.12.2026: to siste kontroller (skrevet før kjøring)
+Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny trening og ingen valg. Frø 99 røres ikke.
+
+**A. n = 16 uten SDDP i noe ledd** (`v2_n16_d3_utensddp_s0-4`, `v2_n16_d4_utensddp_s0-4`)
+- Dømmes mot 3 600 s-SDDP-ene med v1 sin tuning, sammen med v2 fra `direkte`.
+- «PINN best» krever hele KI95 over null på begge frø. «Like god» krever at den parede forskjellen til v2 fra `direkte` er mindre enn 0,005 prosentpoeng, medregnet intervallet.
+
+**B. n = 32 med 4 faktorer mot 8 timers SDDP**
+- SDDP fortsetter fra 15 824 s til 28 800 s, mellomstopp 21 600 s, nytt trekkfrø (`seed=4`), samme gitter.
+- Tuning på frø 7 med LA 1 for begge tidene, start i de beste parametrene fra 14 432 s, felles restvannverdi fra 28 800 s. LA -3 tas ikke med: den var svakere på 1 818, 7 243 og 14 432 s.
+- 14 432, 21 600 og 28 800 s dømmes på de samme banene.
+- **Forutsigelse mot 28 800 s:** +0,126 % hvis avstanden faller som én delt på tiden, +0,139 % hvis hver time hjelper en fast andel mindre. Målingen skal kunne skille de to.
