@@ -80,3 +80,8 @@ Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny t
 - E senket ledelsen til v2 med 0,007 til 0,022 prosentpoeng. Derfor får `Y13200` på Sira–Kvina samme tuning (14 parametre, LA -3, 365 steg per år), og alle Sira–Kvina-tester kjøres på nytt på 131 og 137. Gammel tuning dømmes også på de samme banene for den kalibrerte modellen.
 - v1-nettene for n = 16 og n = 32 dømmes mot SDDP fra E, slik at v1-tallene kan rettes.
 - n = 32 med 4 faktorer: korreksjonen tunes først på 14 432 s-kuttene og brukes som start for 21 600 og 28 800 s og for det finere gitteret.
+
+**G. De små kaskadene, n = 4, 8 og 16 med 1 faktor** (lagt til kl. 19:30)
+- v1 ledet med bare 0,010 til 0,014 % der, og E viste at SDDP var tunet for svakt. SDDP tunes per magasin som i E, og v1 sine hovednett (`dbell_kas4_P`, `b_kas8_P`, `dbell_kas16_T`) dømmes på nytt.
+- v2 trenes fra de samme nettene med det frosne oppsettet (BR = 1, 8 runder, SA = 10 + s, siste iterat), alle fem nett, ingen valg.
+- Dømmes én gang på 131 og 137. Faller v1 til uavgjort eller tap, skal det stå rett ut.
