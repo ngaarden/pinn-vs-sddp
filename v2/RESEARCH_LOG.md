@@ -81,4 +81,4 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Hovedtabell, figur 6 og 7, modellfeil og historie** bruker nå frø 131 og 137 mot sterkere SDDP, for alle åtte systemer.
 - **Fjernet:** anslaget på +0,14 % for n = 32 med 4 faktorer. De to forutsigelsene som bommet, er nevnt i teksten.
 - `report/sjekk_tall.py` regner ut alle nye tall fra rådata: 304 kontroller, 0 feil. Ettsideren kontrolleres nå mot rådata og ikke bare mot artikkelen.
-- **Ikke gjort:** `report/main.pdf` er fortsatt den gamle. LaTeX-pakkene `newtx`, `microtype`, `enumitem`, `caption` og `cleveref` mangler på PC-en. En prøvebygging med erstatninger ga ingen manglende referanser.
+- **`report/main.pdf` er bygget på nytt** (22 sider, ingen feil eller manglende referanser) med pdflatex fra TinyTeX og `newtx`, `txfonts`, `tex-gyre`, `microtype`, `enumitem`, `caption`, `cleveref` med avhengigheter fra CTAN i en midlertidig TEXMFHOME. Trenger `\pdfmapfile` for `newtx.map`, `txfonts.map` og `qtm.map`.
