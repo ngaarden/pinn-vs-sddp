@@ -1,0 +1,8 @@
+  it 0 16 s: +0.0009 % (se 0.0003), sum +0.0009, tint 0.62 knekk 0.68
+  it 1 23 s: +0.0008 % (se 0.0002), sum +0.0017, tint 0.44 knekk 0.68
+  it 2 30 s: +0.0005 % (se 0.0002), sum +0.0022, tint 0.38 knekk 0.66
+  it 3 36 s: +0.0004 % (se 0.0001), sum +0.0026, tint 0.43 knekk 0.67
+  it 4 43 s: +0.0006 % (se 0.0001), sum +0.0031, tint 0.46 knekk 0.61
+  it 5 49 s: +0.0000 % (se 0.0001), sum +0.0031, tint 0.46 knekk 0.61
+  it 6 56 s: +0.0001 % (se 0.0001), sum +0.0032, tint 0.46 knekk 0.61
+FERDIG kas_n4_d1_5_800.json: froe 7 (ikke brukt i tuningen) raa 16.4586, start 16.4605, ny 16.4614 = +0.0053 % (57 s)

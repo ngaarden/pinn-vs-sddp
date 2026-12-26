@@ -6,7 +6,7 @@ from ev import *
 from hale import *
 import fp_gpuk
 SK=sys.argv[1]=='sk';n,d,f,hf,sp,ut=4 if SK else int(sys.argv[1]),int(sys.argv[2]),*sys.argv[3:7];IT=int(sys.argv[7]) if len(sys.argv)>7 else 12;la=int(sys.argv[8]) if len(sys.argv)>8 else 1;PG,PV,AAR,MK=[int(os.environ.get(a,b)) for a,b in(('PG','384'),('PV','768'),('AAR','20'),('MAKSS','3600'))]
-t0=time.time();sy=ev_sy() if SK else fpsys(n,True,d);MY=365 if SK else 100;D=Dommer(sy,True);c=KuttZ(f,sy);VS=sddp_v(KuttZ(hf,sy) if hf!=f else c,sy);q=json.load(open(sp))['sddp'];q=dict(par=q) if SK else max(q,key=lambda a:a['tunet7']);x=fp_gpuk.utvid([q['par']],n)[0].cpu().numpy().astype(float);m=len(x);x0=x.copy()
+t0=time.time();sy=ev_sy() if SK else fpsys(n,True,d);MY=365 if SK else 100;D=Dommer(sy,True);KT=lambda a:KuttZ(a,sy) if a.endswith('npz') else KuttG(a,sy);c=KT(f);VS=sddp_v(KT(hf) if hf!=f else c,sy);q=json.load(open(sp))['sddp'];q=dict(par=q) if SK else max(q,key=lambda a:a['tunet7']);x=fp_gpuk.utvid([q['par']],n)[0].cpu().numpy().astype(float);m=len(x);x0=x.copy()
 def ev(X,seed,P,AAR=AAR):
     assert seed not in(99,101,103,131,137);X=torch.tensor(np.asarray(X),dtype=torch.float32,device='cuda');u=[]
     for i in range(0,len(X),64): u.append(medhale(D,D.run([('kutt',c,X[i:i+64])],P=P,years=AAR,seed=seed,my=MY,LA=la),AAR,VS)[0])

@@ -1,0 +1,7 @@
+  it 0 40 s: +0.0015 % (se 0.0003), sum +0.0015, tint 0.63 knekk 0.41
+  it 1 75 s: +0.0013 % (se 0.0001), sum +0.0029, tint 0.60 knekk 0.40
+  it 2 110 s: +0.0007 % (se 0.0001), sum +0.0036, tint 0.59 knekk 0.38
+  it 3 145 s: +0.0008 % (se 0.0001), sum +0.0044, tint 0.59 knekk 0.36
+  it 4 180 s: +0.0003 % (se 0.0001), sum +0.0047, tint 0.59 knekk 0.35
+  it 5 215 s: +0.0002 % (se 0.0001), sum +0.0048, tint 0.59 knekk 0.34
+FERDIG n16_5_lang_slutt.npz: froe 7 (ikke brukt i tuningen) raa 16.5437, start 16.5479, ny 16.5487 = +0.0048 % (217 s)
