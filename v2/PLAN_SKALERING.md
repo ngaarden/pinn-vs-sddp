@@ -85,3 +85,4 @@ Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny t
 - v1 ledet med bare 0,010 til 0,014 % der, og E viste at SDDP var tunet for svakt. SDDP tunes per magasin som i E, og v1 sine hovednett (`dbell_kas4_P`, `b_kas8_P`, `dbell_kas16_T`) dømmes på nytt.
 - v2 trenes fra de samme nettene med det frosne oppsettet (BR = 1, 8 runder, SA = 10 + s, siste iterat), alle fem nett, ingen valg.
 - Dømmes én gang på 131 og 137. Faller v1 til uavgjort eller tap, skal det stå rett ut.
+- **Kl. 20:27:** det finere gitteret (C) fikk bare rundt 70 sveip på 2 kjerner. Det fortsetter til 36 000 s på 4 kjerner (`v2fin2`) mens GPU-en tuner. Tunes og dømmes på samme måte. Lagt til før noe er dømt for det finere gitteret.
