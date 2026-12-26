@@ -74,3 +74,11 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Rettet feil:** «en feil koster ingenting når turbinen går for fullt» gjaldt ikke generelt. Vannverdien styrer også tappingen fra magasinet ovenfor. På tilfeldige tilstander koster feilen i 72 % av tilfellene når tappingen ovenfor kan endres, og 0 % ellers (`report/sjekk_formler.py`, punkt 5).
 - **Nytt:** figur med alle treningsfrø i den låste testen, tabell over startnett før inntektsfinpuss, tabeller med magasin- og kaskadeparametere.
 - **Presisert:** tilfeldig start og enkel regel fikk 60 runder finpuss på Sira–Kvina (ett nett hver), PINN og SDDP-start fikk 20. Sto ikke tydelig før. Kilde: `natt/ev/ko_abl*.sh` og treningsloggene.
+
+## 2026-12-26: artikkelen rettet til sterkere SDDP (ingen kjøringer)
+- **Nytt avsnitt 6.2:** SDDP i den låste testen var for svakt tunet på kaskadene. Tabell over v2-ledelsen med tre tuninger på de samme banene. Den låste tabellen står uendret, som en riktig måling mot den SDDP-en vi hadde.
+- **v1 er rettet til 5 av 7.** n = 8 gir +0,007 ± 0,008 %. Med den mildere regelen fra den låste testen (to standardfeil per frø) ville det fortsatt telt som seier. Begge deler står i artikkelen.
+- **Hovedtabell, figur 6 og 7, modellfeil og historie** bruker nå frø 131 og 137 mot sterkere SDDP, for alle åtte systemer.
+- **Fjernet:** anslaget på +0,14 % for n = 32 med 4 faktorer. De to forutsigelsene som bommet, er nevnt i teksten.
+- `report/sjekk_tall.py` regner ut alle nye tall fra rådata: 304 kontroller, 0 feil. Ettsideren kontrolleres nå mot rådata og ikke bare mot artikkelen.
+- **Ikke gjort:** `report/main.pdf` er fortsatt den gamle. LaTeX-pakkene `newtx`, `microtype`, `enumitem`, `caption` og `cleveref` mangler på PC-en. En prøvebygging med erstatninger ga ingen manglende referanser.

@@ -19,7 +19,7 @@ def ki(X):
     return m.mean(),((tf.ppf(.975,K-1)*m.std(ddof=1)/K**.5)**2+(1.96*b)**2)**.5
 def kas(n): z=np.load(V/f'kasdom_{n}.npz');return {k:z[k].astype(float) for k in z.files}
 def robust():
-    Z=np.load(V/'robust_baner.npz');return lambda test,nett:np.stack([np.concatenate([Z[f'{test}|{s}|{q}'] for s in(89,97)]) for q in nett])
+    Z=np.load(V/'robust_baner_mag.npz');return lambda test,nett:np.stack([np.concatenate([Z[f'{test}|{s}|{q}'] for s in(131,137)]) for q in nett])
 V1=[f'v1 s{i}' for i in range(5)];VS=[f'v2 S{i}' for i in range(5)];VW=['W1','W2','W3']
 
 def tid():
@@ -41,26 +41,32 @@ def fig_faktor():
         a.set_yscale('log');a.set_xticks(list(ds));a.set_xlabel('number of stochastic price factors');a.set_title(ti);a.xaxis.grid(False);a.minorticks_off()
         a.legend(loc='lower right' if kn=='par' else 'lower left')
     ax[0].set_yticks([.001,.01,.1,1],['0.001','0.01','0.1','1']);ax[0].set_ylim(4e-4,1);ax[0].set_ylabel('distance to long-trained\nPINN, worst seed (%)');f.tight_layout(w_pad=1.2);lagre(f,'fig_price_factors')
-SYS=[('Sira–Kvina\n4 res., 3 factors',None),('cascade\n16 res., 3 factors','n16_d3'),('cascade\n16 res., 4 factors','n16_d4'),('cascade\n32 res., 1 factor','n32_d1'),('cascade\n32 res., 4 factors','n32_d4')]
-def par(m):
-    if m is None: r=robust();return r('kalibrert',V1),r('kalibrert',VW)
-    z=kas(m);n=[k for k in z if k!='v2' and 'korr' not in k and '60' not in k];assert len(n)==1,list(z);return z[n[0]],z['v2']
-def kurve(): return [(J(V/f'kasdom_{m}.json')['sddp']['sek'],J(V/f'kasdom_{m}.json')['sddp']['sveip'],*ki(kas(m)['v2'])) for m in('n32_d4_30min','n32_d4_60min','n32_d4')]
+# (label, tag, verdict file with the v1 networks, verdict file with the v2 networks): all against SDDP with separate tuned values per reservoir, seeds 131 and 137
+SYS=[('Sira–Kvina, 4 res., 3 factors',None,None,None),('cascade, 4 res., 1 factor','n4_d1','n4_d1_mag','n4_d1_mag'),('cascade, 8 res., 1 factor','n8_d1','n8_d1_mag','n8_d1_mag'),('cascade, 16 res., 1 factor','n16_d1','n16_d1_mag','n16_d1_mag'),('cascade, 32 res., 1 factor','n32_d1','n32_d1_v1mag','n32_d1_mag'),('cascade, 16 res., 3 factors','n16_d3','n16_d3_v1mag','n16_d3_mag'),('cascade, 16 res., 4 factors','n16_d4','n16_d4_v1mag','n16_d4_mag'),('cascade, 32 res., 4 factors','n32_d4',None,'n32_d4_480min_mag_f131')]
+def par(s):
+    """(v1, v2) for one row of SYS, nets x paths; v1 is None where no v1 network exists"""
+    if s[1] is None: r=robust();return r('kalibrert',V1),r('kalibrert',VW)
+    for m in s[2:]: assert m is None or set(J(V/f'kasdom_{m}.json')['froe'])=={'131','137'}
+    return kas(s[2])['v1'] if s[2] else None,kas(s[3])['v2']
+K11=('n32_d4_30min','n32_d4_60min','n32_d4','n32_d4_180min_f107','n32_d4_240min_f107','n32_d4_480min_f131');KMAG=('n32_d4_240min_mag_f131','n32_d4_480min_mag_f131')
+def kurve(M=K11): return [(J(V/f'kasdom_{m}.json')['sddp']['sek'],J(V/f'kasdom_{m}.json')['sddp']['sveip'],*ki(kas(m)['v2'])) for m in M]
 def fig_v2():
-    f,(a,b)=plt.subplots(1,2,figsize=(6.6,3.0),gridspec_kw=dict(width_ratios=[2.5,1]),sharey=True)
-    for i,(nm,m) in enumerate(SYS):
-        for X,dx,c,mk in zip(par(m),(-.16,.16),(OR,BL),'so'):
-            g,h=ki(X);a.plot(i+dx+np.linspace(-.05,.05,len(X)),X.mean(1),'o',mfc='none',mec=c,ms=3.6,mew=.8,alpha=.8);a.errorbar(i+dx+.12*np.sign(dx),g,h,fmt=mk,color=c,ms=5,capsize=2.5,lw=1.3,label={-1:'before adjoint training',1:'after adjoint training'}[int(np.sign(dx))] if i==0 else None)
-    a.axhline(0,color=GRAY,lw=1);a.set_xticks(range(5),[s[0] for s in SYS],fontsize=7.2);a.set_ylabel('gain over tuned SDDP (%)');a.legend(loc='lower left');a.xaxis.grid(False);a.set_title('(a) all systems')
-    k=kurve();b.axhline(0,color=GRAY,lw=1);b.errorbar([q[0]/60 for q in k],[q[2] for q in k],[q[3] for q in k],fmt='-o',color=BL,ms=5,capsize=2.5,lw=1.3);b.set_xlim(0,135);b.set_xticks([30,60,121]);b.set_xlabel('SDDP time (min)');b.xaxis.grid(False);b.set_title('(b) 32 res., 4 factors')
-    for q in k: b.annotate('+%.3f'%q[2],(q[0]/60,q[2]),xytext=(0,8),textcoords='offset points',ha='center',fontsize=8)
-    a.set_ylim(-.3,.36);f.tight_layout(w_pad=1);lagre(f,'fig_adjoint_scaling')
+    f,(a,b)=plt.subplots(1,2,figsize=(6.6,3.3),gridspec_kw=dict(width_ratios=[1.45,1]));y=np.arange(len(SYS))[::-1]
+    for i,s in enumerate(SYS):
+        for X,dy,c,mk,l in zip(par(s),(.17,-.17),(OR,BL),'so',('before (v1)','after (v2)')):
+            if X is None: continue
+            g,h=ki(X);a.plot(X.mean(1),[y[i]+dy]*len(X),mk,mfc='none',mec=c,ms=3.6,mew=.8,alpha=.75);a.errorbar(g,y[i]+dy,xerr=h,fmt=mk,color=c,ms=5,capsize=2.5,lw=1.3,label=l if i==0 else None)
+    a.axvline(0,color=GRAY,lw=1);a.set_yticks(y,[s[0] for s in SYS],color=INK);a.set_xlabel('gain over the stronger SDDP (%)');a.yaxis.grid(False);a.legend(loc='lower left',bbox_to_anchor=(-.02,.1),handletextpad=.3);a.set_title('(a) all systems')
+    for M,c,mk,l,fmt in((K11,GRAY,'D','11 parameters','--'),(KMAG,BL,'o','separate values\nper reservoir','-')):
+        k=kurve(M);b.errorbar([q[0]/60 for q in k],[q[2] for q in k],[q[3] for q in k],fmt=fmt+mk,color=c,ms=4.5,capsize=2.5,lw=1.3,label=l)
+    b.axhline(0,color=GRAY,lw=1);b.set_xscale('log');b.set_xticks([30,60,120,240,480],['0.5','1','2','4','8']);b.minorticks_off();b.set_xlim(25,600);b.set_ylim(0,.34);b.set_xlabel('SDDP time (hours)');b.set_ylabel('gain over SDDP (%)');b.xaxis.grid(False);b.set_title('(b) 32 res., 4 factors');b.legend(loc='upper right',title='SDDP correction',title_fontsize=8.5)
+    f.tight_layout(w_pad=1);lagre(f,'fig_adjoint_scaling')
 TEST={'kalibrert':'calibrated model'};NAVN=['calibrated model','price volatility × 1.5','price volatility × 0.7','inflow −20 %','inflow +20 %','inflow one month earlier','weather variability × 2']
 def fig_robust():
-    r=robust();T=[e['test'] for e in J(V/'robust.json')['sim']];f,a=plt.subplots(figsize=(5.6,2.9));y=np.arange(len(T))[::-1]
+    r=robust();T=[e['test'] for e in J(V/'robust_mag.json')['sim']];f,a=plt.subplots(figsize=(5.6,2.9));y=np.arange(len(T))[::-1]
     for N,dy,c,mk,l in((V1,.15,OR,'s','before adjoint training (five nets)'),(VW,-.15,BL,'o','after adjoint training (three wide nets)')):
         q=np.array([ki(r(t,N)) for t in T]);a.errorbar(q[:,0],y+dy,xerr=q[:,1],fmt=mk,color=c,ms=5,capsize=2.5,lw=1.3,label=l)
-    a.axvline(0,color=GRAY,lw=1);a.set_yticks(y,NAVN,color=INK);a.set_xlabel('gain over tuned SDDP (%)');a.yaxis.grid(False);a.set_xlim(-.005,.21);a.legend(loc='upper center',bbox_to_anchor=(.42,1.2),ncol=2,columnspacing=1,handletextpad=.3);print(T);lagre(f,'fig_model_error')
+    a.axvline(0,color=GRAY,lw=1);a.set_yticks(y,NAVN,color=INK);a.set_xlabel('gain over the stronger SDDP (%)');a.yaxis.grid(False);a.set_xlim(-.005,.21);a.legend(loc='upper center',bbox_to_anchor=(.42,1.2),ncol=2,columnspacing=1,handletextpad=.3);print(T);lagre(f,'fig_model_error')
 LS=[('Sira–Kvina, 4 res., 3 factors','Sira-Kvina'),('cascade, 4 res., 1 factor','n=4, 1 faktor'),('cascade, 8 res., 1 factor','n=8, 1 faktor'),('cascade, 16 res., 1 factor','n=16, 1 faktor'),('cascade, 32 res., 1 factor','n=32, 1 faktor'),('cascade, 16 res., 3 factors','n=16, 3 faktorer'),('cascade, 16 res., 4 factors','n=16, 4 faktorer')]
 def laast(s):
     """locked test: [(five networks averaged over seeds 101 and 103, larger of the two standard errors)] before and after the last v1 step"""
@@ -80,5 +86,5 @@ def fig_vaer():
 if __name__=='__main__':
     for g in(fig_vaer,fig_tid,fig_faktor,fig_v2,fig_robust,fig_laast): g()
     sd,pi,sh=tid();print('reference shift %.4f'%sh,sd.round(4).tolist(),[(t,q.mean().round(4)) for t,q in pi]);print('R2 %.4f'%r2()[3])
-    for s,m in SYS: print(s.replace('\n',' '),*('%+.3f ± %.3f'%ki(X) for X in par(m)))
-    print([('%.0f s'%q[0],q[1],'%+.3f ± %.3f'%q[2:]) for q in kurve()])
+    for s in SYS: print(s[0],*('%+.3f ± %.3f'%ki(X) if X is not None else 'no v1' for X in par(s)))
+    for M in(K11,KMAG): print([('%.0f s'%q[0],q[1],'%+.3f ± %.3f'%q[2:]) for q in kurve(M)])
