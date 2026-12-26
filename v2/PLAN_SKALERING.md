@@ -75,3 +75,8 @@ Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny t
 - D viste at v1 hadde tunet SDDP for svakt for n = 16. Ledelsen falt 0,005 (3 faktorer) og 0,012 (4 faktorer) prosentpoeng på 131/137. Tuningen steg ennå, og «knekk» lå på den nedre grensen 0,40 som v1 hadde satt.
 - Nytt: 2 + 3n parametre (egen verdi per magasin) i stedet for 11, knekk får gå ned til 0,05, og gradient med parede differanser på treningsfrø 5000+. Steg godtas bare hvis de også er bedre på et annet treningsfrø (9000+), som i v2-treningen. Stopper når to steg på rad gir under 0,0005 %.
 - Gjelder alle fire kaskadene. Dømmes på 131 og 137. Disse frøene brukes ikke til noe valg. **Den sterkeste SDDP-en på 131/137 blir hovedtallet i rapporten.**
+
+**F. Samme sterke SDDP-tuning for Sira–Kvina og for v1-nettene** (lagt til kl. 18:15)
+- E senket ledelsen til v2 med 0,007 til 0,022 prosentpoeng. Derfor får `Y13200` på Sira–Kvina samme tuning (14 parametre, LA -3, 365 steg per år), og alle Sira–Kvina-tester kjøres på nytt på 131 og 137. Gammel tuning dømmes også på de samme banene for den kalibrerte modellen.
+- v1-nettene for n = 16 og n = 32 dømmes mot SDDP fra E, slik at v1-tallene kan rettes.
+- n = 32 med 4 faktorer: korreksjonen tunes først på 14 432 s-kuttene og brukes som start for 21 600 og 28 800 s og for det finere gitteret.

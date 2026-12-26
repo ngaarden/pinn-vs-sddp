@@ -1,0 +1,9 @@
+  it 0 174 s: +0.0023 % (se 0.0003), sum +0.0023, tint 0.53 knekk 0.37
+  it 1 350 s: +0.0017 % (se 0.0004), sum +0.0040, tint 0.56 knekk 0.36
+  it 2 524 s: +0.0010 % (se 0.0002), sum +0.0049, tint 0.57 knekk 0.36
+  it 3 700 s: +0.0011 % (se 0.0003), sum +0.0060, tint 0.56 knekk 0.34
+  it 4 874 s: +0.0006 % (se 0.0002), sum +0.0066, tint 0.56 knekk 0.34
+  it 5 1050 s: +0.0007 % (se 0.0002), sum +0.0073, tint 0.56 knekk 0.34
+  it 6 1226 s: +0.0002 % (se 0.0001), sum +0.0075, tint 0.56 knekk 0.34
+  it 7 1401 s: +0.0005 % (se 0.0002), sum +0.0080, tint 0.54 knekk 0.33
+FERDIG n16_3x3x3x3_lang3600_slutt.npz: froe 7 (ikke brukt i tuningen) raa 17.8598, start 17.8891, ny 17.8905 = +0.0074 % (1412 s)
