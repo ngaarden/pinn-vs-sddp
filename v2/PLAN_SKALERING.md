@@ -60,3 +60,9 @@ Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny t
 - Tuning på frø 7 med LA 1 for begge tidene, start i de beste parametrene fra 14 432 s, felles restvannverdi fra 28 800 s. LA -3 tas ikke med: den var svakere på 1 818, 7 243 og 14 432 s.
 - 14 432, 21 600 og 28 800 s dømmes på de samme banene.
 - **Forutsigelse mot 28 800 s:** +0,126 % hvis avstanden faller som én delt på tiden, +0,139 % hvis hver time hjelper en fast andel mindre. Målingen skal kunne skille de to.
+
+**C. Finere prisgitter i SDDP, n = 32 med 4 faktorer** (lagt til kl. 16:50, før noe er dømt for n = 32 på 131/137)
+- Forbehold 2 i rapporten. Gitter 3x5x3x3 (135 noder mot 81), samme valg som v1 brukte for n = 16. Varm start fra 15 824 s-kuttene, 2 kjerner ved siden av B, til B er ferdig.
+- Tunes på frø 7 med LA 1 som i B og dømmes på 131 og 137 på de samme banene. Er den bedre enn 28 800 s-SDDP-en på frø 7, blir den hoveddommen.
+- Færre sveip og halvparten av kjernene, så et dårlig resultat viser ikke at finere gitter ikke hjelper.
+- B og C deler maskinen med GPU-jobber. Sveip er derfor et riktigere mål på SDDP-arbeid enn sekunder.
