@@ -10,4 +10,4 @@ SP=os.environ.get('STARTPAR');st=max((q for q in json.load(open(SP))['sddp']),ke
 class DT:
     @classmethod
     def run(c_,pol,P=256,years=40,seed=7,LA=1): assert seed==7;return medhale(D,D.run(pol,P=256,years=20,seed=7,my=100,LA=la),20,VS)
-r=tun(DT,c,True,gen=int(os.environ.get('GEN','8')),K=32,P=256,start=st,log=True);p['sddp'].append(dict(fil=f,LA=la,par=r['par'],tunet7=r['verdi'],raa7=r['raa'],sek=c.sek,sveip=c.it));json.dump(p,open(pf,'w'),indent=1);print('%s LA%d %.0f s %d sveip: froe 7 raa %.4f tunet %.4f (%.0f s)'%(os.path.basename(f),la,c.sek,c.it,r['raa'],r['verdi'],time.time()-t0),flush=True)
+r=tun(DT,c,True,gen=int(os.environ.get('GEN','8')),K=32,P=int(os.environ.get('PT','256')),start=st,log=True);p['sddp'].append(dict(fil=f,LA=la,par=r['par'],tunet7=r['verdi'],raa7=r['raa'],sek=c.sek,sveip=c.it));json.dump(p,open(pf,'w'),indent=1);print('%s LA%d %.0f s %d sveip: froe 7 raa %.4f tunet %.4f (%.0f s)'%(os.path.basename(f),la,c.sek,c.it,r['raa'],r['verdi'],time.time()-t0),flush=True)

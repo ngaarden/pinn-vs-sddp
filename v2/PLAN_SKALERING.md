@@ -66,3 +66,7 @@ Nye kontrollfrø for begge: **131** og **137**, 1024 baner, én gang. Ingen ny t
 - Tunes på frø 7 med LA 1 som i B og dømmes på 131 og 137 på de samme banene. Er den bedre enn 28 800 s-SDDP-en på frø 7, blir den hoveddommen.
 - Færre sveip og halvparten av kjernene, så et dårlig resultat viser ikke at finere gitter ikke hjelper.
 - B og C deler maskinen med GPU-jobber. Sveip er derfor et riktigere mål på SDDP-arbeid enn sekunder.
+
+**D. Hardere tuning av SDDP-korreksjonen** (lagt til kl. 16:52)
+- Forbehold 3 i rapporten: er SDDP tunet for svakt? De 11 parametrene tunes på nytt på frø 7 med dobbelt så mange generasjoner og dobbelt så mange baner (GEN = 16, 512 baner), start i v1 sine beste verdier. Gjelder n = 16 (3 og 4 faktorer) og n = 32 (1 faktor), samme kutt som før.
+- De nye verdiene dømmes på 131 og 137 uansett om de er bedre på frø 7. Rapporten viser begge, og den SDDP-en som er sterkest på kontrollfrøene, brukes i hovedtabellen. Det er til fordel for SDDP.
