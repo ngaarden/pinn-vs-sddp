@@ -1,0 +1,14 @@
+  sveip 5 17328.2s (bakover 152.68s) endring/aar +0.0007 V0 18.2212 kutt/node 32 omloest 13 forkastet 0
+  sveip 10 18116.1s (bakover 162.41s) endring/aar -0.0033 V0 18.2662 kutt/node 50 omloest 26 forkastet 0
+  sveip 15 18949.2s (bakover 163.42s) endring/aar -0.0022 V0 18.2586 kutt/node 54 omloest 66 forkastet 0
+  sveip 20 19802.0s (bakover 169.41s) endring/aar -0.0023 V0 18.2527 kutt/node 61 omloest 99 forkastet 0
+  sveip 25 20650.5s (bakover 169.14s) endring/aar -0.0010 V0 18.2453 kutt/node 61 omloest 133 forkastet 0
+  sveip 30 21502.8s (bakover 169.57s) endring/aar -0.0009 V0 18.2383 kutt/node 63 omloest 153 forkastet 1
+  sveip 35 22353.1s (bakover 169.09s) endring/aar -0.0011 V0 18.2306 kutt/node 63 omloest 177 forkastet 1
+  sveip 40 23221.2s (bakover 170.59s) endring/aar -0.0016 V0 18.2254 kutt/node 64 omloest 199 forkastet 1
+  sveip 45 24073.9s (bakover 175.49s) endring/aar -0.0005 V0 18.2189 kutt/node 72 omloest 229 forkastet 1
+  sveip 50 24981.5s (bakover 176.79s) endring/aar -0.0011 V0 18.2152 kutt/node 72 omloest 267 forkastet 1
+  sveip 55 25855.3s (bakover 173.60s) endring/aar -0.0006 V0 18.2115 kutt/node 68 omloest 288 forkastet 1
+  sveip 60 26751.7s (bakover 179.86s) endring/aar -0.0003 V0 18.2087 kutt/node 79 omloest 318 forkastet 2
+  sveip 65 27693.1s (bakover 188.49s) endring/aar -0.0003 V0 18.2062 kutt/node 93 omloest 370 forkastet 2
+  sveip 70 28624.1s (bakover 189.01s) endring/aar -0.0005 V0 18.2014 kutt/node 79 omloest 406 forkastet 2

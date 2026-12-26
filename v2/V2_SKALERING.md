@@ -8,7 +8,7 @@ Kjørt 24.–26.12.2026 på RTX 2080. Plan og dommerregel ble skrevet før kontr
 - **SDDP var tunet for svakt i v1.** Vi fant det selv og rettet det. Ledelsen på kaskadene falt med 0,005 til 0,022 prosentpoeng. Alle hovedtall under er mot den sterkere SDDP-en.
 - **v1 må rettes:** v1 er ikke lenger sikkert best på n = 8. Med strengere SDDP er v1 best på 5 av 7 systemer, ikke 6.
 - **Metoden trenger ikke SDDP.** n = 16 trent helt uten SDDP gir samme resultat på friske frø.
-- **Tallene er små:** 0,007 til @@MAKS@@ % av inntekten, i en modell.
+- **Tallene er små:** 0,007 til 0,113 % av inntekten, i en modell.
 
 ## Hovedtabell: v2 mot sterkest tunet SDDP
 
@@ -23,7 +23,7 @@ Frø 131 og 137, 1024 baner per frø. Snitt av fem treningsfrø (tre brede nett 
 | n = 32, 1 faktor | 2 705 s | −0,010 ± 0,046 (uavgjort) | **+0,040 ± 0,009** | 5 av 5 |
 | n = 16, 3 faktorer | 3 604 s | +0,060 ± 0,005 | **+0,094 ± 0,002** | 5 av 5 |
 | n = 16, 4 faktorer | 3 612 s | +0,069 ± 0,012 | **+0,113 ± 0,004** | 5 av 5 |
-| n = 32, 4 faktorer | 28 864 s | finnes ikke | @@D4@@ |
+| n = 32, 4 faktorer | 28 864 s | finnes ikke | **+0,109 ± 0,007** (SDDP ikke konvergert) | 5 av 5 |
 
 v1 er hovednettene uten korreksjonslag. Forskjellen for n = 4 er statistisk sikker, men i praksis nær null.
 
@@ -37,7 +37,7 @@ v1 er hovednettene uten korreksjonslag. Forskjellen for n = 4 er statistisk sikk
 | n = 32, 1 faktor | +0,028 | +0,043 | +0,043 | +0,043 | +0,043 |
 | n = 16, 3 faktorer | +0,095 | +0,095 | +0,093 | +0,094 | +0,093 |
 | n = 16, 4 faktorer | +0,110 | +0,113 | +0,114 | +0,114 | +0,113 |
-| n = 32, 4 faktorer | @@D4N@@ |
+| n = 32, 4 faktorer | +0,111 | +0,105 | +0,102 | +0,112 | +0,115 |
 
 ## Hvor mye betydde bedre hjelp til SDDP?
 
@@ -50,14 +50,27 @@ v2 foran med, i prosent, på de samme banene:
 | n = 16, 3 faktorer | +0,108 | +0,103 | **+0,094** |
 | n = 16, 4 faktorer | +0,135 | +0,123 | **+0,113** |
 | n = 32, 1 faktor | +0,047 | +0,047 | **+0,040** |
-| n = 32, 4 faktorer | @@D4H@@ |
+| n = 32, 4 faktorer | +0,114 | ikke kjørt | **+0,109** |
 
 - **Sira–Kvina:** samme tuning fant ingenting mer (to steg på rad uten gevinst). v1 sin tuning var god nok der.
 - **Stopp:** tuningen stoppet når to steg på rad ga under 0,0005 %. Litt kan fortsatt gjenstå for SDDP, trolig noen få tusendeler.
 
 ## n = 32 med 4 faktorer: lengre SDDP og finere gitter
 
-@@D4T@@
+| SDDP-regnetid | Sveip | Korreksjon | v2 foran | Frø |
+|---|---|---|---|---|
+| 7 243 s | 126 | 11 parametre | +0,179 ± 0,008 | 107, 109 |
+| 10 806 s | 179 | 11 parametre | +0,154 ± 0,008 | 107, 109 |
+| 14 432 s | 235 | 11 parametre | +0,144 ± 0,007 | 107, 109 |
+| 28 864 s | 424 | 11 parametre | +0,114 ± 0,007 | 131, 137 |
+| 14 432 s | 235 | per magasin | +0,135 ± 0,007 | 131, 137 |
+| **28 864 s** | 424 | **per magasin** | **+0,109 ± 0,007** | 131, 137 |
+
+**SDDP-en er fortsatt ikke konvergert etter 8 timer.** Fra 4 til 8 timer falt ledelsen med 0,026 prosentpoeng, og øvre grense faller ennå (18,145 til 18,114).
+
+**Begge forutsigelsene bommet.** Vi skrev ned +0,126 og +0,139 % mot 8 timer med 11 parametre. Målt ble +0,114 %. Det tidligere anslaget på +0,11 til +0,14 % mot en ferdig SDDP er dermed ikke holdbart. Vi vet at v2 slår 8 timers SDDP, men **vi vet ikke hvor mye som er igjen mot en ferdig SDDP**, og oppgir ikke noe nytt anslag.
+
+**Gjenstår:** dom mot 6 timer (21 608 s) og mot det finere gitteret. Kuttene er lagret.
 
 ## Trenger metoden SDDP i det hele tatt?
 
@@ -147,8 +160,8 @@ Gjenværende avvik for n = 32: skyggeprisen er fortsatt inntil 0,28 feil for ett
 
 ## Forbehold
 
-1. **SDDP er ikke helt konvergert** for n = 32 med 4 faktorer (se egen del). For de andre kaskadene ga den siste økningen i regnetid SDDP bare 0,006 til 0,011 %.
-2. **SDDP bruker et grovt prisgitter**, for eksempel 3 nivåer per faktor. @@D4G@@
+1. **SDDP er ikke konvergert** for n = 32 med 4 faktorer, selv etter 8 timer (se egen del). Ledelsen der er trolig for høy. For de andre kaskadene ga den siste økningen i regnetid SDDP bare 0,006 til 0,011 %.
+2. **SDDP bruker et grovt prisgitter**, for eksempel 3 nivåer per faktor. For n = 32 med 4 faktorer er et finere gitter (3x5x3x3) regnet i rundt 70 sveip, men ikke tunet eller dømt ennå. For n = 16 ga finere gitter dårligere resultat på samme tid.
 3. **Ulik tilpasning.** Begge metoder får nå gradientbasert tuning mot inntekt med samme regel. v2-nettene har likevel langt flere parametre enn SDDP-korreksjonen. SDDP kunne fått en rikere korreksjon.
 4. **Startnett:** n = 16 med 1 faktor startet fra `dbell_kas16_T`. Hovednettene for n = 16 med 3 og 4 faktorer startet fra nett som brukte SDDP i v1, men uten SDDP blir resultatet det samme.
 5. **Brukte frø:** 89, 97, 107, 109, 131 og 137 er brukt opp. 131 og 137 ble dømt flere ganger underveis i arbeidet med SDDP-tuningen. Ingen valg ble gjort på dem, og hver endring gjorde SDDP sterkere, ikke v2.
@@ -220,7 +233,7 @@ Uten v2-treningen taper altså n = 32 med 4 faktorer klart mot SDDP. Det er der 
 
 **SDDP-en er fortsatt ikke konvergert etter 4 timer.** Øvre grense faller ennå (18,177, 18,158 og 18,145 etter 2, 3 og 4 timer).
 
-**Hvor ender ledelsen?** Det er ikke målt, og svaret avhenger av kurven man velger. Tre punkter fra 2 til 4 timer gir omtrent +0,14 % hvis hver time hjelper en fast andel mindre enn den forrige, og omtrent +0,11 % hvis avstanden faller som én delt på tiden. Tre punkter kan ikke skille de to. Et rimelig anslag er +0,11 til +0,14 %.
+**Hvor ender ledelsen?** Det er ikke målt, og svaret avhenger av kurven man velger. Tre punkter fra 2 til 4 timer gir omtrent +0,14 % hvis hver time hjelper en fast andel mindre enn den forrige, og omtrent +0,11 % hvis avstanden faller som én delt på tiden. Tre punkter kan ikke skille de to. Et rimelig anslag er +0,11 til +0,14 %. (**Tilbakevist 26.12:** mot 8 timer ble ledelsen +0,109 til +0,114 %, og SDDP er fortsatt ikke ferdig.)
 
 **Forutsigelsen bommet.** Før kjøringen skrev vi ned ca. +0,16 % mot 4 timer. Målt ble +0,144 %. SDDP hentet altså inn mer enn ventet.
 

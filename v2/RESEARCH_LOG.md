@@ -45,3 +45,10 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Ferdig SDDP:** anslag +0,11 til +0,14 %, avhengig av kurveform. Ikke målt.
 - **n = 16 uten SDDP i noe ledd (bare frø 7):** v2 fra diskret Bellman gir +0,110/+0,138 % med 3/4 faktorer, likt v2 fra `direkte` innen 0,002 %. `direkte`-steget er unødvendig. Neste gang: kontroll på friske frø.
 - **SDDP videre til 15 824 s** (249 sveip, øvre grense 18,1414): `kutt/evk/n32_3x3x3x3_v2lang5t_slutt.npz`, ikke tunet og ikke dømt.
+
+### 26.12.2026: sterkere SDDP
+- **v1 tunet SDDP for svakt på kaskadene.** Korreksjon per magasin med gradient (`tun_sddp_mag.py`) senket v2-ledelsen med 0,005 til 0,022 prosentpoeng. Sira-Kvina: ingen gevinst.
+- **v2 er best på alle åtte systemer på 131/137.** v1 faller til uavgjort på n = 8.
+- **n = 16 uten SDDP i noe ledd** er like god på friske frø.
+- **n = 32 med 4 faktorer, 8 timers SDDP:** +0,109 %. Begge forutsigelsene (+0,126/+0,139) var for høye. SDDP er ikke konvergert.
+- **Ikke gjort:** dom mot 6 timer og finere gitter (`kutt/evk/n32_3x5x3x3_v2fin_slutt.npz`). `kjede_n32_d4.sh` ble stoppet fordi PC-en trengtes.
