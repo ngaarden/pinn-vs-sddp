@@ -30,10 +30,13 @@ def tid():
     sd=sorted((P[k]['sek'],np.mean([np.mean(P[k]['froe%d'%s]) for s in(71,73)])-sh) for k in ks)+[(K['sddp']['sek'],0.)]
     pi=[(t,np.array([K['froe'][str(s)][k]['alle'] for s in(71,73)]).mean(0)) for t,k in zip((60,300),c)];return np.array(sd),pi,sh
 def fig_tid():
-    sd,pi,sh=tid();f,a=plt.subplots(figsize=(5.4,3.0));a.axhline(0,color=AX,lw=1);a.plot(sd[:,0],sd[:,1],'-o',color=OR,ms=5.5,label='tuned SDDP')
-    a.plot([p[0] for p in pi],[p[1].mean() for p in pi],'-s',color=BL,ms=6,label='HJB-PINN, mean of five seeds')
-    for t,q in pi: a.plot([t]*5,q,'o',mfc='none',mec=BL,ms=4,mew=.8,alpha=.75,label='HJB-PINN, single seeds' if t==60 else None)
-    a.set_xscale('log');a.set_xlim(45,18000);a.set_xticks([60,300,800,2500,6600,13200],['1 min','5 min','13 min','42 min','110 min','220 min']);a.minorticks_off();a.set_ylabel('value relative to SDDP\nafter 220 min (%)');a.set_xlabel('computing time on the same four CPU cores');a.legend(loc='lower right');a.xaxis.grid(False);lagre(f,'fig_time_to_quality')
+    sd,pi,sh=tid();f,a=plt.subplots(figsize=(6.4,3.7));x1,xr=pi[-1][0],sd[-1,0];assert (pi[0][1]<-1e-3).sum()==4 and (pi[-1][1]>0).all()
+    a.axhline(0,color=GRAY,lw=1,ls='--');a.plot(sd[:,0],sd[:,1],'-o',color=OR,ms=6,lw=2,label='tuned SDDP');a.plot([p[0] for p in pi],[p[1].mean() for p in pi],'-s',color=BL,ms=6.5,lw=2,label='HJB-PINN (stage 1), mean of five seeds')
+    for t,q in pi: a.plot([t]*5,q,'o',mfc='none',mec=BL,ms=4.5,mew=.9,alpha=.8,label='HJB-PINN, single seeds' if t==60 else None)
+    a.annotate('after 5 min all five seeds\nare above the reference',(x1,pi[-1][1].max()),(x1*1.35,.0335),va='center',fontsize=8.5,arrowprops=dict(arrowstyle='-',color=GRAY,lw=.8,shrinkB=4))
+    a.annotate('',(xr,.008),(x1,.008),arrowprops=dict(arrowstyle='<->',color=GRAY,lw=1,shrinkA=0,shrinkB=0));a.text((x1*xr)**.5,.0095,'%.0f times the computing time'%(xr/x1),ha='center',va='bottom',fontsize=8.5)
+    a.text(48,.0012,'SDDP after 220 min',fontsize=8.5,color=GRAY,va='bottom')
+    a.set_xscale('log');a.set_xlim(45,18000);a.set_ylim(-.065,.04);a.set_xticks([60,300,800,2500,6600,13200],['1 min','5 min','13 min','42 min','110 min','220 min']);a.minorticks_off();a.set_ylabel('value relative to SDDP\nafter 220 min (%)');a.set_xlabel('computing time on the same four CPU cores (logarithmic)');a.legend(loc='lower right');a.xaxis.grid(False);lagre(f,'fig_time_to_quality')
 def fig_faktor():
     f,ax=plt.subplots(1,2,figsize=(6.6,2.75),sharey=True);C=['#84b9f3','#257de0','#0e3d7e'];M='o^s'
     for a,kn,ds,ts,ti in((ax[0],'par',range(1,9),('2','5','10'),'(a) four parallel reservoirs'),(ax[1],'kas',(1,2,4,8),('4','10','20'),'(b) four-reservoir cascade')):

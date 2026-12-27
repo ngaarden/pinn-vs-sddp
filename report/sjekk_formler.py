@@ -1,7 +1,7 @@
 """Checks the formulas of Appendix B against the release routine fp_vegg.h on random states (double precision, CPU, a few seconds, needs g++).
  1 constraints and the closed-form split between turbine and bypass   2 the KKT system, with the shadow price measured as a derivative of the optimal value
  3 the branch rule for L_t used in training, against that shadow price     4 the second-order loss 1/2 e'Me
- 5 a turbine at capacity does not make a price error free: the reservoir above may react"""
+ 5 a turbine at capacity does not make a price error free: the reservoir above may react   6 the forward operator and its reverse pass (Appendix C) against automatic differentiation"""
 import ctypes as C,subprocess,tempfile
 from pathlib import Path
 import numpy as np
@@ -35,3 +35,22 @@ for s in(.02,.002):
     k2=.5*np.einsum('ni,nij,nj->n',E,M,E);j=k2>1e-12;print('4 price error of size %.3f: total loss / total of 1/2 eMe = %.4f, median ratio %.6f, smallest loss %.0e'%(s,tap.sum()/k2.sum(),np.median(tap[j]/k2[j]),tap.min()))
 kap=(u>=ub-t)&(b<=t)&(z>l+1e-6)&(z<m-1e-6);v2=np.einsum('nii->ni',M)>1e-6;ovf=np.c_[np.zeros(N,bool),((u<ub-t)|(b>t))[:,:-1]&(o[:,:-1]>t)]
 print('5 turbine at capacity, no bypass, off the walls: a price error still costs in %.0f %% of cases when the release above can move, %.0f %% when it cannot'%(100*v2[kap&ovf].mean(),100*v2[kap&~ovf].mean()))
+print('  when it cannot: %d of %d cases cost anything'%(v2[kap&~ovf].sum(),(kap&~ovf).sum()))
+# 6 the forward operator and its reverse pass as printed in Appendix C, against automatic differentiation (tanh network, linear inputs, float64)
+import torch;torch.set_default_dtype(torch.float64);torch.manual_seed(0);nz,H,rho=7,28,.05;e1=e2=0.
+for _ in range(20):
+    z=torch.randn(nz);be=torch.randn(nz);a=torch.rand(nz);a[0]=0;be[0]=1;sz=[nz,H,H,H];W=[torch.randn(sz[i+1],sz[i])/sz[i]**.5 for i in range(3)]+[torch.randn(H)/H**.5];b=[torch.randn(H) for _ in range(3)]+[torch.randn(())]
+    def V(z,W,b):
+        h=z
+        for i in range(3): h=torch.tanh(W[i]@h+b[i])
+        return W[3]@h+b[3]
+    def Rf(W,b): g=torch.func.grad(V)(z,W,b);Hs=torch.func.hessian(V)(z,W,b);return rho*V(z,W,b)-be@g-.5*(a*Hs.diagonal()).sum()
+    R0=Rf(W,b);gW,gb=torch.func.grad(Rf,argnums=(0,1))(W,b)
+    h=[z];G_=[torch.eye(nz)];l_=[be];m=[];Q=[];Y=[]
+    for i in range(3): Y.append(W[i]@G_[i]);m.append(W[i]@l_[i]);Q.append(.5*(Y[i]**2*a).sum(1));x=torch.tanh(W[i]@h[i]+b[i]);d1=1-x*x;d2=-2*x*d1;h.append(x);G_.append(d1[:,None]*Y[i]);l_.append(d1*m[i]+d2*Q[i])
+    e1=max(e1,abs(rho*(W[3]@h[3]+b[3])-W[3]@l_[3]-R0).item()/abs(R0).item());hb,lb,Gb=rho*W[3],-W[3],torch.zeros(H,nz);er=[(rho*h[3]-l_[3]-gW[3]).abs().max()/gW[3].abs().max()]
+    for i in(2,1,0):
+        x=h[i+1];d1=1-x*x;d2=-2*x*d1;d3=(6*x*x-2)*d1;fb=hb*d1+lb*(d2*m[i]+d3*Q[i])+(Gb*Y[i]).sum(1)*d2;Yb=(lb*d2)[:,None]*a*Y[i]+Gb*d1[:,None];mb=lb*d1
+        gr_=torch.outer(fb,h[i])+torch.outer(mb,l_[i])+Yb@G_[i].T;er+=[(gr_-gW[i]).abs().max()/gW[i].abs().max(),(fb-gb[i]).abs().max()/gb[i].abs().max()];hb,lb,Gb=W[i].T@fb,W[i].T@mb,W[i].T@Yb
+    e2=max(e2,max(er).item())
+print('6 forward operator against automatic differentiation: relative error %.0e, reverse pass %.0e'%(e1,e2))

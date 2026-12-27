@@ -82,3 +82,11 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Fjernet:** anslaget på +0,14 % for n = 32 med 4 faktorer. De to forutsigelsene som bommet, er nevnt i teksten.
 - `report/sjekk_tall.py` regner ut alle nye tall fra rådata: 304 kontroller, 0 feil. Ettsideren kontrolleres nå mot rådata og ikke bare mot artikkelen.
 - **`report/main.pdf` er bygget på nytt** (22 sider, ingen feil eller manglende referanser) med pdflatex fra TinyTeX og `newtx`, `txfonts`, `tex-gyre`, `microtype`, `enumitem`, `caption`, `cleveref` med avhengigheter fra CTAN i en midlertidig TEXMFHOME. Trenger `\pdfmapfile` for `newtx.map`, `txfonts.map` og `qtm.map`.
+
+## 2026-12-27: ni formidlingsløft i artikkelen (ingen kjøringer)
+- **Nytt i `report/main.tex`:** «Main contributions», «Computational architecture and operator-aware differentiation», «Constructing a competitive SDDP baseline», likningsfeil mot økonomisk tap med tabell, «Economic significance», dimensjonalitet, og appendiks C (operator, reverspassering, SDDP-løser) og D (Lean).
+- **To resultater holdt adskilt:** +0,085 % (4,7 mill. EUR) er v2 med adjungert trening på GPU. 5 mot 220 min på fire CPU-kjerner er trinn 1 alene og gir +0,016 til +0,018 %.
+- **Dimensjonstrenden** (+0,022/+0,094/+0,113 % med 1/3/4 prisfaktorer, n = 16) står med forbehold: tre systemer av én størrelse, og grovere gitter med flere faktorer.
+- **Lean-filene finnes ikke i repoet.** Appendiks D bygger på forfatterens egen beskrivelse, lister ikke forutsetningene og sier at ingenting i artikkelen bygger på dem.
+- **Presisert:** 48 tilstander per uke gjelder SDDP i utviklingstestene. De lange kjøringene med n = 16 brukte 32. Halv Gram-matrise brukes bare i CPU-versjonen. Etter 1 minutt på CPU ligger ett av fem nett likt med SDDP, de fire andre under.
+- `report/sjekk_formler.py` kontrollerer nå formlene i appendiks C mot autodiff (relativ feil høyst 1e-14). `report/sjekk_tall.py`: 368 kontroller, 0 feil.
