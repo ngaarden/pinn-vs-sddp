@@ -12,11 +12,11 @@
 \emergencystretch=1.5em
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\pct}{\,\%}
-\hypersetup{pdftitle={Water values from a periodic HJB-PINN: a locked-seed comparison with tuned SDDP on reservoir cascades},pdfauthor={Ole Morten Gården}}
+\hypersetup{pdftitle={Water values from a periodic HJB-PINN: policy value and computing cost against tuned SDDP},pdfauthor={Ole Morten Gården}}
 
-\title{\textbf{Water values from a periodic HJB-PINN:\\ a locked-seed comparison with tuned SDDP\\ on reservoir cascades}}
+\title{\textbf{Water values from a periodic HJB-PINN:\\ policy value and computing cost\\ against tuned SDDP}}
 \author{Ole Morten Gården\\ \small Independent researcher\\ \small\href{mailto:gardenolemorten@gmail.com}{\texttt{gardenolemorten@gmail.com}}}
-\date{27 December 2026}
+\date{28 December 2026}
 
 \begin{document}
 \maketitle
@@ -24,12 +24,12 @@
 \begin{abstract}
 \noindent
 A hydropower producer must decide every day whether to use water now or save it. Stochastic dual dynamic programming (SDDP) is the standard tool. We ask whether a small physics-informed neural network (PINN) that solves the periodic Hamilton--Jacobi--Bellman (HJB) equation can deliver equally good water values with less computation.
-A small equation error does not ensure good operation, because a wrong water value costs money only where it changes the releases. After Gauss--Newton training from random weights and refinement on the discrete Bellman equation, we therefore train the water values directly, with each error weighted by its economic cost.
+A wrong water value costs money only where it changes the releases. After training on the HJB equation and refinement on the discrete Bellman equation, we therefore train the water values directly, weighting each error by its economic cost.
 The baseline is our own tuned C++ SDDP. All policies face the same simulator and random paths, on a model of the Norwegian Sira--Kvina system and on synthetic cascades with up to 32 reservoirs.
-In a final test on locked seeds, run once, the first version was better than SDDP on six of seven systems, by 0.01 to 0.09\pct. Against a more strongly tuned SDDP it is clearly ahead on five.
-The second version, with adjoint training, is ahead of the stronger SDDP on all eight systems tested, by 0.007 to 0.113\pct. With 16 reservoirs its margin is 0.022, 0.094 and 0.113\pct{} for one, three and four price factors.
+In a final test on locked seeds, run once, the first version beat SDDP on six of seven systems, by 0.01 to 0.09\pct. We later found that this SDDP had been tuned too weakly on the cascades. Against a stronger SDDP, on separate control seeds, the first version is clearly ahead on five.
+The second version, with adjoint training, is ahead of the stronger SDDP on all eight systems tested, by 0.007 to 0.113\pct. With 16 reservoirs its margin is 0.022, 0.094 and 0.113\pct{} for one, three and four price factors. It also stays ahead under all six model errors tested on Sira--Kvina, without retraining, by 0.04 to 0.19\pct.
 On the same four CPU cores, a network from the first training stage passed the Sira--Kvina SDDP policy of 220 minutes after 5 minutes.
-A statistical dual bound places one refined Sira--Kvina policy at most 0.16\pct{} (standard error 0.016) below the optimum of a two-year problem.
+One refined policy has an estimated dual upper bound of 0.16\pct{} (standard error 0.016) on its gap to the optimum of a two-year problem.
 The margins are small, and on the largest system SDDP had not converged after eight hours. We claim comparable or slightly better policies at much lower computing time, not a decisive gain in income.
 \end{abstract}
 
@@ -41,23 +41,29 @@ Computing them is hard because the reservoirs are coupled, inflow and prices are
 
 This paper studies an alternative. We represent the value function by one small neural network and train it to satisfy the HJB equation, in the spirit of physics-informed neural networks \citep{raissi2019}. The network needs no price grid and gives water values at any state by differentiation.
 
-\paragraph{What we claim.} The question is not whether a neural network ``beats'' SDDP in income. Both methods approach the same optimum, and the differences we measure are at most a few tenths of a per cent. The practical question is how much computation a good policy costs. The clearest answer comes from equal hardware: on four CPU cores, a network trained from random weights passed the Sira--Kvina policy that SDDP had reached after 220 minutes. It took 5 minutes (\cref{fig:time}).
+\paragraph{What we claim.} The question is not whether a neural network ``beats'' SDDP in income. Both methods target the same economic objective under a common evaluation simulator, and the differences we measure are at most a few tenths of a per cent. The practical question is how much computation a good policy costs. The clearest answer comes from equal hardware: on four CPU cores, a network trained from random weights passed the Sira--Kvina policy that SDDP had reached after 220 minutes. It took 5 minutes (\cref{fig:time}).
 
 \paragraph{Why small percentages matter.} The Sira--Kvina model produces 5559~GWh per year. At an illustrative price of 50~EUR/MWh, 0.01\pct{} of its total discounted value is about 0.56~million~EUR. This is modelled value, not realised income (\cref{sec:econ}).
 
 \paragraph{The central idea.} A standard PINN minimises the squared error in the HJB equation for the value function $V$. Operation is governed by something else: the water value $p$, and how strongly the releases react to it. If $M$ is the sensitivity of net outflow to the water value, an error $e$ in the water value costs $\tfrac12e^\top Me$. The error is expensive where releases react strongly, and free where no release reacts at all. Our last training stage uses this economic measure in place of the equation error. It joins the physics of the reservoirs to the economics of the decision, and is more than a faster way to solve the same equation.
 
+\paragraph{What it takes.} A network trained on the continuous-time equation alone loses to SDDP on every single-factor cascade. We show which steps close the gap, including training on water values weighted by economic sensitivity, and which did not help (\cref{sec:results,sec:negative}).
+
 \subsection{Main contributions}\label{sec:contrib}
 
+The three core contributions are scientific:
 \begin{enumerate}
 \item \textbf{A periodic HJB-PINN for long-term hydropower scheduling.} One small network represents the value function of coupled reservoirs with hard limits on storage. The yearly cycle is built in, and the releases at full and empty reservoirs are solved exactly (\cref{sec:problem,sec:method}).
 \item \textbf{Training in three stages.} The stages are the continuous HJB equation, the discrete Bellman equation, and adjoint training of water values weighted by economic sensitivity. With all three, the networks are $0.085\pct$ ahead of the 220-minute SDDP on Sira--Kvina. That is about 4.7~million~EUR of modelled present value (\cref{sec:adjoint,sec:v2,sec:econ}).
+\item \textbf{A controlled comparison} on up to 32 reservoirs and four price factors, with paired paths, five training seeds, rules written in advance and a locked final test. We also report how much of the lead disappeared when we tuned the baseline harder. To our knowledge this is the first such comparison on cascades of this size. On four CPU cores, stage 1 alone needed 5 minutes to pass 220 minutes of SDDP (\cref{sec:results}).
+\end{enumerate}
+Three technical and methodological contributions support them:
+\begin{enumerate}[resume]
 \item \textbf{A specialised differentiation engine.} The HJB operator is carried forward through the network, and a hand-written reverse pass gives the Jacobian (\cref{sec:engine}).
 \item \textbf{A competitive SDDP baseline.} In development tests, our C++ SDDP needed 57 and 99 seconds for a quality that took \texttt{SDDP.jl} 5394 and 7149 seconds (\cref{sec:baseline}).
-\item \textbf{A controlled comparison} on up to 32 reservoirs and four price factors, with paired paths, five training seeds, rules written in advance and a locked final test. We also report how much of the lead disappeared when we tuned the baseline harder. To our knowledge this is the first such comparison on cascades of this size. On four CPU cores, stage 1 alone needed 5 minutes to pass 220 minutes of SDDP (\cref{sec:results}).
 \item \textbf{A statistical upper bound} on what any policy could still gain on Sira--Kvina (\cref{sec:dual}).
 \end{enumerate}
-The money in item 2 and the time in item 5 are separate results. The 5-minute network has only been through stage 1 and leads by 0.016 to 0.018\pct. The lead of 0.085\pct{} comes from wider networks with adjoint training on a graphics card.
+The money in item 2 and the time in item 3 are separate results. The 5-minute network has only been through stage 1 and leads by 0.016 to 0.018\pct. The lead of 0.085\pct{} comes from wider networks with adjoint training on a graphics card.
 
 \subsection{Related work}
 
@@ -178,7 +184,7 @@ Equation \eqref{eq:hjb} assumes that decisions are revised continuously. The sim
 \begin{equation}\label{eq:bellman}
 V(t,x,S)=\max_{(u,b)}\Bigl\{h\,r+e^{-\rho h}\,\E\bigl[V(t+h,x',S')\bigr]\Bigr\}.
 \end{equation}
-The expectation over the $d$ random factors uses $2d$ points. When \eqref{eq:bellman} is differentiated, the decision is held fixed, which is justified because it is optimal.
+The expectation over the $d$ random factors uses $2d$ points. The decision is computed with a finite number of look-ahead steps, so it need not attain the maximum in \eqref{eq:bellman} exactly. When \eqref{eq:bellman} is differentiated, we hold the computed release fixed. This is an approximation to the envelope derivative, which would be exact only at the true maximum.
 
 For Sira--Kvina and the cascades with 3 or 4 price factors, v1 also uses a random search directly on simulated income, on its own training seeds. We call this the \emph{income polish}. It keeps the best intermediate network as measured on the tuning seed.
 
@@ -254,7 +260,7 @@ Each neuron therefore passes on three things: its value, its $d+n$ first derivat
 
 \paragraph{Order of calculation.} The drift depends on the releases, and the releases depend on the water values. The first derivatives are therefore computed first. They give the water values, the exact release routine gives the drift, and only then is $\mathcal L$ carried through.
 
-\paragraph{A hand-written reverse pass.} The release is held fixed when $R$ is differentiated, for the reason given in \cref{sec:stage2}. $R$ is then linear in $V$, and one reverse pass per state gives a whole row of $J$. The pass is written by hand for the whole batch, so nothing is traced or compiled during training.
+\paragraph{A hand-written reverse pass.} The release is held fixed when $R$ is differentiated. In \eqref{eq:hjb} the release routine solves the maximisation itself, so this is the envelope theorem, once the blending with the simple starting rule has been phased out. $R$ is then linear in $V$, and one reverse pass per state gives a whole row of $J$. The pass is written by hand for the whole batch, so nothing is traced or compiled during training.
 
 \paragraph{Gram matrix and precision.} $J^\top J$ is symmetric, so half of it is enough. The CPU version computes one triangle, while the GPU version forms the full product. $J$, $J^\top J$ and the solve use single precision, and the weights are stored in double. Squaring $J$ makes rounding errors worse, but three things limit the harm. The matrix is scaled to unit diagonal and damped. The residual is computed afresh in every step, so an inexact solve only changes the direction. A step is accepted only if the loss falls. In our tests the solve took 4~ms in single precision against 27~ms in double, with no measurable loss of quality.
 
@@ -458,19 +464,19 @@ This pilot has clear limits. Factors 5 to 8 are not calibrated, only $n=4$ was t
 
 \begin{table}[t]
 \centering\small
-\caption{Main results. Gain over the stronger SDDP (\%) before and after adjoint training, seeds 131 and 137 pooled, with 95\pct{} intervals. ``Stage 3'' is GPU time per network for the adjoint training alone. SDDP time is on four CPU cores, so the two columns are not the same hardware.}\label{tab:v2}
-\begin{tabular}{@{}lrrrrr@{}}
+\caption{Main results. Gain over the stronger SDDP (\%) before and after adjoint training, seeds 131 and 137 pooled, with 95\pct{} intervals. ``Stage 3'' is GPU time per network for the adjoint training alone, and ``All stages'' adds stages 1 and 2, including the income polish where it was used. Stage 2 time was not logged for the smallest cascade. SDDP time is on four CPU cores, so PINN and SDDP times are not on the same hardware.}\label{tab:v2}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-System & Factors & Before (v1) & After (v2) & Stage 3 & SDDP time\\
+System & Factors & Before (v1) & After (v2) & Stage 3 & All stages & SDDP time\\
 \midrule
-Sira--Kvina, $n=4$ & 3 & $+0.052\pm0.016$ & $+0.085\pm0.004$ & see text & 220 min\\
-Cascade, $n=4$ & 1 & $+0.005\pm0.001$ & $+0.007\pm0.001$ & 0.3 min & 10 min\\
-Cascade, $n=8$ & 1 & $+0.007\pm0.008$ & $+0.016\pm0.001$ & 0.6 min & 45 min\\
-Cascade, $n=16$ & 1 & $+0.006\pm0.004$ & $+0.022\pm0.002$ & 1.6 min & 45 min\\
-Cascade, $n=32$ & 1 & $-0.010\pm0.046$ & $+0.040\pm0.009$ & 5.5 min & 45 min\\
-Cascade, $n=16$ & 3 & $+0.060\pm0.005$ & $+0.094\pm0.002$ & 1.7 min & 60 min\\
-Cascade, $n=16$ & 4 & $+0.069\pm0.012$ & $+0.113\pm0.004$ & 1.7 min & 60 min\\
-Cascade, $n=32$ & 4 & none & $+0.109\pm0.007$ & 6.2 min & 481 min\\
+Sira--Kvina, $n=4$ & 3 & $+0.052\pm0.016$ & $+0.085\pm0.004$ & see text & see text & 220 min\\
+Cascade, $n=4$ & 1 & $+0.005\pm0.001$ & $+0.007\pm0.001$ & 0.3 min & not logged & 10 min\\
+Cascade, $n=8$ & 1 & $+0.007\pm0.008$ & $+0.016\pm0.001$ & 0.6 min & 1.6 min & 45 min\\
+Cascade, $n=16$ & 1 & $+0.006\pm0.004$ & $+0.022\pm0.002$ & 1.6 min & 2.9 min & 45 min\\
+Cascade, $n=32$ & 1 & $-0.010\pm0.046$ & $+0.040\pm0.009$ & 5.5 min & 8.7 min & 45 min\\
+Cascade, $n=16$ & 3 & $+0.060\pm0.005$ & $+0.094\pm0.002$ & 1.7 min & 7.4 min & 60 min\\
+Cascade, $n=16$ & 4 & $+0.069\pm0.012$ & $+0.113\pm0.004$ & 1.7 min & 7.6 min & 60 min\\
+Cascade, $n=32$ & 4 & none & $+0.109\pm0.007$ & 6.2 min & 8.2 min & 481 min\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -498,7 +504,7 @@ We also ran the policies on observed prices and inflows. For 2021--2025, which w
 
 \subsection{How far from the optimum?}
 
-For a Sira--Kvina network with adjoint training and a small analytical correction, the bound \eqref{eq:dual} gives a gap of at most 0.16\pct{} of operating income (standard error 0.016). For the same network without the correction it is 0.17\pct{} (0.018), and for the best v1 network 0.25\pct{} (0.026).
+For a Sira--Kvina network with adjoint training and a small analytical correction, \eqref{eq:dual} gives an estimated dual upper bound of 0.16\pct{} of operating income (standard error 0.016) on the gap to the optimum. For the same network without the correction the estimate is 0.17\pct{} (0.018), and for the best v1 network 0.25\pct{} (0.026).
 
 The bound is about twice the measured lead over SDDP, so it cannot tell how much of the gap is real. Three observations suggest that little remains in this model. Wide networks from different starting points end within 0.003\pct{} of each other, further corrections add almost nothing, and the cross-validated gain has fallen to zero. This is an indication, not a proof.
 
@@ -531,7 +537,7 @@ A producer does not have unlimited time to compute. Let $C(\pi)$ be the computin
 \begin{equation}\label{eq:budget}
 \max_{\pi:\ C(\pi)\le B}\ J(\pi).
 \end{equation}
-With unlimited $B$, both methods should approach the same optimum. With a tight $B$, the faster method can use the time for other things: more frequent updates of the water values, more scenarios, stress tests, alternative price forecasts, studies of model uncertainty, or a new optimisation when the outlook changes. \Cref{fig:time} shows the trade-off in \eqref{eq:budget} for one system. We have not measured what these uses are worth. Until someone does, they are a potential and not a result.
+Both methods target the same economic objective under a common evaluation simulator, so what differs is how good a policy each finds within $B$. With a tight $B$, the faster method can use the time for other things: more frequent updates of the water values, more scenarios, stress tests, alternative price forecasts, studies of model uncertainty, or a new optimisation when the outlook changes. \Cref{fig:time} shows the trade-off in \eqref{eq:budget} for one system. We have not measured what these uses are worth. Until someone does, they are a potential and not a result.
 
 \section{Limitations, negative findings and future work}\label{sec:limits}
 
@@ -574,6 +580,8 @@ The margin over SDDP grows with the number of uncertain price factors. With 16 r
 On Sira--Kvina the lead held in all six altered models and grew to 0.12 to 0.19\pct{} in four of them. On observed data for 2021--2025 it was $+1.00\pm0.81\pct$, but five years and one price history cannot settle the matter. The gain in income is small. Part of it disappeared when we tuned SDDP harder, one of the six wins in the locked test became a tie, and more may disappear against a still stronger SDDP. The saving in computing time is the more robust result.
 
 \paragraph{Code and data.} Code, frozen networks, raw results, checksums and the plans written before each test are available at \url{https://github.com/PinnSpace/pinn-vs-sddp}. The locked test corresponds to the tag \texttt{v1-frozen} (commit \texttt{a26b041}). Version 2 and this paper are on the branch \texttt{v2-matte}. The figures are generated from stored raw data by \texttt{report/lag\_figurer.py}. The SDDP cut files are too large for the repository and must be recomputed.
+
+\paragraph{Use of AI tools.} AI assistants were used for coding, assistance with the experiments and editing. The author takes full responsibility for the method, the results and the text.
 
 \setlength{\bibsep}{2pt plus 1pt}
 \bibliographystyle{plainnat}

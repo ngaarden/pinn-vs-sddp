@@ -1,6 +1,6 @@
 # Water values from a periodic HJB-PINN, compared with tuned SDDP
 
-*Ole Morten Gården, independent researcher (gardenolemorten@gmail.com). One-page summary, 26 December 2026. Paper: [main.pdf](main.pdf). Code and raw data: https://github.com/PinnSpace/pinn-vs-sddp (branch `v2-matte`).*
+*Ole Morten Gården, independent researcher (gardenolemorten@gmail.com). One-page summary, 28 December 2026. Paper: [main.pdf](main.pdf). Code and raw data: https://github.com/PinnSpace/pinn-vs-sddp (branch `v2-matte`).*
 
 **The question.** Hydropower producers use SDDP to compute water values, the price of using a cubic metre now instead of later. Can a small neural network that solves the underlying Hamilton–Jacobi–Bellman equation do the job with less computing?
 
@@ -18,7 +18,7 @@
 | 16 reservoirs, 3 / 4 price factors (v2) | +0.094 ± 0.002 % / +0.113 ± 0.004 % |
 | 32 reservoirs, 4 price factors (v2) | +0.109 ± 0.007 % against 8 hours of SDDP |
 | Six kinds of model error, Sira–Kvina (v2) | ahead in all six, +0.041 to +0.191 % |
-| Distance to the optimum, Sira–Kvina (v2) | at most 0.16 % (SE 0.016), a statistical bound over two years |
+| Distance to the optimum, Sira–Kvina (v2) | estimated dual upper bound 0.16 % (SE 0.016), two-year problem |
 
 **What we claim.** Comparable or slightly better policies in minutes instead of hours. On Sira–Kvina the network passed the SDDP policy with 1/44 of its computing budget on the same processor cores. We do not claim a decisive gain in income.
 

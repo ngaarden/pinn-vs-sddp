@@ -90,3 +90,12 @@ Alle tall er parede prosent mot nett s1 (`t60_w28dir_s1`, beste v1-nett) hvis ik
 - **Lean-filene finnes ikke i repoet.** Appendiks D bygger på forfatterens egen beskrivelse, lister ikke forutsetningene og sier at ingenting i artikkelen bygger på dem.
 - **Presisert:** 48 tilstander per uke gjelder SDDP i utviklingstestene. De lange kjøringene med n = 16 brukte 32. Halv Gram-matrise brukes bare i CPU-versjonen. Etter 1 minutt på CPU ligger ett av fem nett likt med SDDP, de fire andre under.
 - `report/sjekk_formler.py` kontrollerer nå formlene i appendiks C mot autodiff (relativ feil høyst 1e-14). `report/sjekk_tall.py`: 368 kontroller, 0 feil.
+
+## 2026-12-28: språklig finpuss før fagfellevurdering (ingen kjøringer)
+- **Ny tittel:** «policy value and computing cost against tuned SDDP». Hovedresultatet (v2) er målt på kontrollfrø og ikke i den låste testen.
+- **Hentet tilbake fra `fc8bc30`:** at SDDP i den låste testen var for svakt tunet på kaskadene, at v2 er foran under alle seks modellfeil, og at trening på den kontinuerlige likningen alene taper på alle kaskader med én faktor. Bidragene er delt i tre hovedbidrag og tre støttende.
+- **Envelope-setningen i 3.3** er rettet: tappingen regnes ut med endelig fremsyn og holdes fast som en tilnærming. I seksjon 4 gjelder argumentet den kontinuerlige likningen, og begrunnelsen står nå der.
+- **Dualgrensen** kalles et anslag. «Approach the same optimum» er byttet ut to steder. Erklæring om bruk av KI-verktøy er lagt til.
+- **Tabell 7 har fått samlet treningstid**, regnet fra logger og skript: 1,6 / 2,9 / 8,7 / 7,4 / 7,6 / 8,2 min. Steg 2 for n = 4 er ikke logget, og det står i tabellen.
+- **Avvik funnet:** `V2_SKALERING.md` oppgir 100 s for startnettet med n = 32 og 1 faktor. Treningsloggene (`natt/slutt/tren_kas32_P_s*.json`) viser 150 s i steg 1, og skriptet (`natt/ev/ko_skala.sh`) 40 s i steg 2, altså 190 s. Artikkelen bruker 190 s.
+- `report/sjekk_tall.py`: 379 kontroller, 0 feil. 26 sider.
