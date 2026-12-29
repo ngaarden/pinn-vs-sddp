@@ -30,16 +30,21 @@ A small physics-informed neural network (PINN) trained on the periodic Hamiltonâ
 | [`report/main.pdf`](report/main.pdf) | Full 26-page paper (all methods, proofs, tables, limitations and negative findings) |
 | [`report/lag_figurer.py`](report/lag_figurer.py) | Regenerates all paper figures directly from stored raw result files |
 | [`v2/`](v2/) | Version 2 adjoint-training code, stronger SDDP tuning and control-seed results |
-| [`FORHAANDSPLAN.md`](FORHAANDSPLAN.md) | Pre-registered experimental protocol written before the locked test (Norwegian) |
-| [`PUBLISERING_KLAR.md`](PUBLISERING_KLAR.md) | Consolidated Norwegian summary of results and caveats |
+| [`archive/FORHAANDSPLAN.md`](archive/FORHAANDSPLAN.md) | Pre-registered experimental protocol written before the locked test (Norwegian) |
+| [`archive/PUBLISERING_KLAR.md`](archive/PUBLISERING_KLAR.md) | Consolidated Norwegian summary of results and caveats |
 
-> **Note on repository layout:** All original research scripts, batch logs, pre-registered plans and historical experiment files are organized under [rchive/](archive/) on main to keep the top level clean. To run scripts in place with their original relative paths, check out branch [2-matte](https://github.com/PinnSpace/pinn-vs-sddp/tree/v2-matte) (or tag [1-frozen](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) for the locked v1 test). Tag [`v1-frozen`](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) (`a26b041`) corresponds to the locked v1 test; branch `v2-matte` contains version 2 and the current paper.
+> **Note on repository layout:** On `main`, all original root scripts, batch logs, pre-registered plans and historical experiment files are organized under [`archive/`](archive/) to keep the top level clean. **To run or reproduce any v2 or v1 experiment in place with original relative paths**, check out branch [`v2-matte`](https://github.com/PinnSpace/pinn-vs-sddp/tree/v2-matte) (or tag [`v1-frozen`](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen), commit `a26b041`, for the locked v1 test).
+2-matte](https://github.com/PinnSpace/pinn-vs-sddp/tree/v2-matte) (or tag [
+1-frozen](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen), commit 26b041, for the locked v1 test).
+2-matte](https://github.com/PinnSpace/pinn-vs-sddp/tree/v2-matte) (or tag [
+1-frozen](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) for the locked v1 test). Tag [`v1-frozen`](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) (`a26b041`) corresponds to the locked v1 test; branch `v2-matte` contains version 2 and the current paper.
 
 ## Running locally
 
 Requires Windows, an NVIDIA GPU, `g++` on `PATH` (MSYS2 `ucrt64`), and Python with `torch` (CUDA), `jax`, `numpy`, and `scipy`. The C++ and CUDA kernels compile on first run:
 
 ```powershell
+git checkout v2-matte
 python bygg.py
 python test_frittstaaende.py
 ```
