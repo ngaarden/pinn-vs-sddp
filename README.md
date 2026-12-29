@@ -33,7 +33,7 @@ A small physics-informed neural network (PINN) trained on the periodic Hamiltonâ
 | [`FORHAANDSPLAN.md`](FORHAANDSPLAN.md) | Pre-registered experimental protocol written before the locked test (Norwegian) |
 | [`PUBLISERING_KLAR.md`](PUBLISERING_KLAR.md) | Consolidated Norwegian summary of results and caveats |
 
-> **Note on repository layout:** The root directory preserves the complete, unmodified research archive (including Norwegian script names, batch logs, pre-registered plans and historical experiment files) exactly as executed for full reproducibility and checksum verification. Tag [`v1-frozen`](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) (`a26b041`) corresponds to the locked v1 test; branch `v2-matte` contains version 2 and the current paper.
+> **Note on repository layout:** All original research scripts, batch logs, pre-registered plans and historical experiment files are organized under [rchive/](archive/) on main to keep the top level clean. To run scripts in place with their original relative paths, check out branch [2-matte](https://github.com/PinnSpace/pinn-vs-sddp/tree/v2-matte) (or tag [1-frozen](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) for the locked v1 test). Tag [`v1-frozen`](https://github.com/PinnSpace/pinn-vs-sddp/tree/v1-frozen) (`a26b041`) corresponds to the locked v1 test; branch `v2-matte` contains version 2 and the current paper.
 
 ## Running locally
 
